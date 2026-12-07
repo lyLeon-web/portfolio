@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LI YANG — 李飏</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap">
+<style>
+/* ============ 基础 ============ */
+:root{
+  --ink:#0B0B0B;
+  --paper:#FFFFFF;
+  --line:#E6E6E6;
+  --mute:#8A8A8A;
+  --pad:clamp(20px,4vw,56px);
+  --hdr:56px;
+  --sub:56px;
+  --ease:cubic-bezier(.19,1,.22,1);
+  --sans:'Archivo','Helvetica Neue',Helvetica,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:clip;
+}
+::selection{background:var(--ink);color:var(--paper)}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+
+/* ============ 顶栏 ============ */
+.hdr{
+  position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--pad);
+  background:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+.hdr__l{display:flex;align-items:baseline;gap:10px;font-weight:500;letter-spacing:.16em}
+.hdr__l em{font-style:normal;color:var(--mute);font-size:10px;letter-spacing:.2em}
+.hdr__r{display:flex;gap:26px}
+.hdr__r a,.hdr__r button{position:relative;padding:2px 0}
+.hdr__r a::after,.hdr__r button::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .4s var(--ease)}
+.hdr__r a:hover::after,.hdr__r button:hover::after{width:100%}
+
+/* ============ 页面切换 ============ */
+.page{display:none}
+.page.on{display:block}
+
+/* ============ 首页 = 类别清单 ============ */
+.home{
+  position:relative;
+  min-height:100svh;
+  padding:var(--hdr) var(--pad) 0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+/* 漂浮泡泡（放大镜式） */
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.bubble{position:absolute;top:0;left:0;will-change:transform}
+.bubble__sq{position:absolute;inset:0;will-change:transform}
+.bubble__lens{
+  position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;
+  box-shadow:inset 0 0 18px rgba(255,255,255,.95);
+}
+.bubble__lens::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle at 22% 20%,rgba(255,222,244,.30) 0%,rgba(255,222,244,0) 46%),
+    radial-gradient(circle at 78% 82%,rgba(206,236,255,.26) 0%,rgba(206,236,255,0) 48%);
+}
+.bubble__cv{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 10px 28px rgba(140,175,230,.22),0 2px 8px rgba(140,175,230,.14),inset 0 0 26px rgba(178,205,240,.30),inset 0 -10px 20px rgba(190,215,248,.28)}
+.bubble__mask{
+  position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle closest-side,#000 98%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(circle closest-side,#000 98%,rgba(0,0,0,0) 100%);
+}
+.bubble__copy{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;user-select:none;-webkit-user-select:none}
+.bubble__copy .cat{pointer-events:none}
+.bubble__rim{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 205deg,#ffc6ea,#bfe4ff,#ffe3a4,#f3c2ff,#a8f0e0,#ffd6ea,#ffc6ea);
+  -webkit-mask:radial-gradient(closest-side,rgba(0,0,0,0) calc(100% - 4px),#000 calc(100% - 3px));
+  mask:radial-gradient(closest-side,rgba(0,0,0,0) calc(100% - 4px),#000 calc(100% - 3px));
+  opacity:.95;filter:blur(.25px);
+}
+.bubble__sheen{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(circle at 72% 76%,rgba(255,206,238,.42) 0%,rgba(255,206,238,0) 38%),
+    radial-gradient(circle at 24% 70%,rgba(172,226,255,.36) 0%,rgba(172,226,255,0) 36%),
+    radial-gradient(circle at 60% 18%,rgba(255,238,190,.30) 0%,rgba(255,238,190,0) 34%);
+}
+.bubble__gloss{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.38) 0%,rgba(255,255,255,.10) 20%,rgba(255,255,255,0) 44%);
+}
+.bubble__spec{
+  position:absolute;left:24%;top:19%;width:17%;height:10%;border-radius:50%;
+  background:#fff;filter:blur(4px);opacity:.85;transform:rotate(-26deg);pointer-events:none;
+}
+.bubble__spec2{
+  position:absolute;right:21%;bottom:22%;width:8%;height:5%;border-radius:50%;
+  background:#fff;filter:blur(3px);opacity:.55;pointer-events:none;
+}
+.cats{position:relative;z-index:1;list-style:none;width:100%}
+.row{position:relative}
+.cat{
+  display:block;width:100%;text-align:center;white-space:nowrap;
+  font-size:var(--catfit,clamp(19px,calc((100svh - 150px)/var(--catrows,9)),112px));
+  line-height:.96;letter-spacing:-.05em;
+}
+.cat__en{
+  display:inline-block;font-weight:800;text-transform:uppercase;
+  transform-origin:50% 55%;will-change:transform;
+  transition:filter .5s var(--ease);
+}
+.cat__cn{display:none}
+@media (hover:hover){
+  .row:hover .cat__en{filter:blur(3.5px)}
+}
+
+/* 右下角悬停预览 */
+.preview{
+  position:fixed;right:var(--pad);bottom:calc(var(--pad) + 6px);z-index:60;
+  width:clamp(120px,15vw,250px);aspect-ratio:3/4;
+  background:#F1F1F1;overflow:hidden;pointer-events:none;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .38s var(--ease),transform .5s var(--ease);
+}
+.preview.on{opacity:1;transform:none}
+.preview img{width:100%;height:100%;object-fit:cover}
+
+/* ============ 子页顶条 ============ */
+.bar{
+  position:sticky;top:var(--hdr);z-index:90;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  height:var(--sub);padding:0 var(--pad);
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+.bar button{position:relative;padding-bottom:2px}
+#cvCount{white-space:nowrap}
+.bar button::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .4s var(--ease)}
+.bar button:hover::after{width:100%}
+.bar__mid{color:var(--mute);text-align:center;flex:1}
+
+/* ============ 个人介绍页 ============ */
+#about{padding-top:var(--hdr)}
+.tabs{display:flex;gap:clamp(10px,1.6vw,26px);justify-content:center;flex:1;flex-wrap:wrap}
+.tab{
+  position:relative;padding:2px 0;color:var(--mute);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  transition:color .3s var(--ease);
+}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink)}
+.tab.on::after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;background:var(--ink)}
+.abpane{display:none}
+.abpane.on{display:block}
+
+.bio{padding:clamp(28px,5vh,56px) var(--pad) clamp(40px,7vh,80px);max-width:1500px}
+.bio__head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(20px,4vw,64px);
+  padding-bottom:clamp(22px,4vh,40px);border-bottom:1px solid var(--line);
+}
+.bio__name{font-size:clamp(30px,4.4vw,64px);font-weight:800;line-height:1.02;letter-spacing:-.045em}
+.bio__name em{font-style:normal;font-weight:700;font-size:.56em;color:var(--mute);letter-spacing:-.02em;margin-left:.2em}
+.bio__role{
+  margin-top:clamp(12px,2vh,20px);
+  font-family:var(--mono);font-size:clamp(10px,1vw,12px);letter-spacing:.16em;text-transform:uppercase;color:#4A4A4A;
+}
+.bio__portrait{width:clamp(110px,14vw,196px);aspect-ratio:4/5;overflow:hidden;background:#F1F1F1;flex:none}
+.bio__portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+
+.bio__text{margin-top:clamp(26px,4vh,46px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4.4vw,76px);align-items:start}
+.bio__col{max-width:50ch}
+.bio__col p{font-size:clamp(14px,1.05vw,16px);line-height:2;color:#1C1C1C}
+.bio__col p+p{margin-top:1.15em}
+.bio__col .cn p{color:#333}
+.bio__colhd{
+  margin-bottom:clamp(16px,2.4vh,24px);padding-bottom:12px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);
+}
+@media (max-width:1000px){
+  .bio__text{grid-template-columns:1fr;gap:clamp(28px,4vh,40px)}
+  .bio__col{max-width:none}
+}
+
+.bio__certs{
+  margin-top:clamp(38px,6vh,74px);padding-top:clamp(26px,4vh,44px);border-top:1px solid var(--line);
+  display:flex;gap:clamp(18px,2.6vw,36px);flex-wrap:wrap;align-items:flex-start;
+}
+.bio__certs figure{width:clamp(190px,21vw,290px)}
+.bio__certs img{width:100%;height:auto;background:#F6F6F6;border:1px solid #ECECEC}
+.bio__certs figcaption{
+  margin-top:10px;font-family:var(--mono);font-size:10px;line-height:1.65;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
+}
+
+/* About · Press */
+.bio__press{
+  margin-top:clamp(34px,5vh,64px);padding-top:clamp(24px,3.4vh,40px);border-top:1px solid var(--line);
+}
+.bio__presshd{margin-bottom:clamp(18px,2.6vh,30px)}
+.press{border-top:1px solid var(--line)}
+.press__item{
+  display:flex;justify-content:space-between;align-items:baseline;gap:clamp(14px,3vw,40px);
+  padding:clamp(14px,2.2vh,20px) 0;border-bottom:1px solid var(--line);
+}
+.press__main{display:block;min-width:0}
+.press__out{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.press__ttl{display:block;margin-top:7px;font-size:15px;line-height:1.45;transition:opacity .35s var(--ease)}
+.press__item:hover .press__ttl{opacity:.5}
+.press__date{flex:0 0 auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mute);white-space:nowrap}
+.press__date i{font-style:normal;margin-left:8px}
+
+/* ============ 毕业设计页 ============ */
+.grad{position:relative;isolation:isolate;overflow:hidden;padding-bottom:2vh}
+.grad__bg{
+  position:absolute;inset:-2% -2% 0 -2%;z-index:-1;
+  background:url("assets/grad_bg.jpg") center 46%/cover no-repeat;
+  opacity:.38;filter:grayscale(.25) contrast(.95);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0px,#000 120px,#000 calc(100% - 460px),rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0px,#000 120px,#000 calc(100% - 460px),rgba(0,0,0,0) 100%);
+}
+.grad__bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.86) 0px,rgba(255,255,255,.62) 420px,rgba(255,255,255,.30) 1050px,rgba(255,255,255,.40) calc(100% - 700px),rgba(255,255,255,.90) 100%);
+}
+.grad__in{position:relative;padding:clamp(6px,2vh,18px) 0 clamp(40px,8vh,90px)}
+.grad__top{display:flex;align-items:center;gap:clamp(12px,2vw,22px);flex-wrap:wrap}
+.grad__tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--ink);border-radius:99px;padding:5px 12px 4px;
+}
+.grad__meta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.grad__title{
+  margin-top:clamp(18px,3vh,34px);
+  font-size:clamp(30px,4.6vw,72px);font-weight:800;line-height:1.02;letter-spacing:-.04em;
+}
+.grad__titleen{display:block;margin-top:8px;font-size:clamp(15px,1.6vw,26px);font-weight:500;letter-spacing:-.01em;color:var(--mute)}
+.grad__lede{margin-top:clamp(18px,3vh,30px);max-width:62ch;font-size:clamp(15px,1.1vw,18px);line-height:1.78}
+.grad__poster{margin-top:clamp(38px,6vh,78px);max-width:min(900px,100%)}
+.grad__poster img{width:100%;height:auto;border:1px solid var(--line)}
+.grad__poster figcaption{margin-top:12px;font-family:var(--mono);font-size:10px;line-height:1.7;letter-spacing:.05em;color:var(--mute)}
+.grad__licence{
+  margin-top:clamp(38px,6vh,80px);padding-top:clamp(22px,3.4vh,36px);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:start;
+}
+.grad__logos{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.grad__logos img{width:clamp(130px,14vw,190px);height:auto;object-fit:contain}
+.grad__liczh{font-size:clamp(14px,1.1vw,17px);line-height:1.7;font-weight:500}
+.grad__licen{margin-top:4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.grad__disc{margin-top:clamp(20px,3vh,30px);font-size:13px;line-height:1.85;color:#3A3A3A;max-width:74ch}
+.grad__discen{margin-top:10px;font-size:11px;line-height:1.8;color:var(--mute);max-width:74ch}
+@media (max-width:900px){
+  .grad__licence{grid-template-columns:1fr;gap:22px}
+  .grad__logos{flex-direction:row;flex-wrap:wrap;gap:20px}
+}
+
+/* 列表型面板（publication / award / contact） */
+.panel{padding:clamp(30px,6vh,70px) var(--pad) clamp(48px,9vh,110px);max-width:1500px}
+.panel__label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);
+  padding-bottom:16px;border-bottom:1px solid var(--line);
+}
+.panel__list{list-style:none}
+.panel__item{
+  display:grid;grid-template-columns:clamp(56px,7vw,90px) 1fr auto;gap:clamp(12px,2.4vw,32px);
+  align-items:baseline;padding:clamp(16px,2.2vh,24px) 0;border-bottom:1px solid var(--line);
+}
+.panel__year{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.panel__main{min-width:0;display:block}
+.panel__title{display:block;font-size:clamp(16px,1.7vw,26px);font-weight:700;letter-spacing:-.025em;line-height:1.25}
+.panel__sub{display:block;margin-top:6px;font-size:clamp(12px,1vw,14px);line-height:1.7;color:#5C5C5C}
+.panel__tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);
+  text-align:right;white-space:nowrap;
+}
+.panel__item--link:hover .panel__title{opacity:.5}
+
+/* Award 列表 */
+.awd{display:grid;grid-template-columns:1fr auto;gap:clamp(12px,2vw,28px);align-items:baseline;
+  padding:clamp(9px,1.3vh,14px) 0;border-bottom:1px solid var(--line)}
+.awd__name{font-size:clamp(13px,1.2vw,17px);font-weight:600;letter-spacing:-.015em;line-height:1.45}
+.awd__res{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:right;white-space:nowrap}
+.awdgroup__hd{
+  margin:clamp(24px,3.6vh,40px) 0 6px;padding-top:clamp(14px,2vh,22px);border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);
+}
+.awdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:clamp(6px,.9vw,10px);margin-top:20px}
+.awdgrid a{display:block;aspect-ratio:3/4;overflow:hidden;background:#F6F6F6;border:1px solid #EFEFEF}
+.awdgrid img{width:100%;height:100%;object-fit:contain;padding:4px;background:#fff;transition:transform .7s var(--ease)}
+.awdgrid a:hover img{transform:scale(1.05)}
+@media (max-width:900px){
+  .awd{grid-template-columns:1fr;gap:3px;padding:12px 0}
+  .awd__res{text-align:left;white-space:normal}
+  .awdgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+}
+.pub{display:block}
+.pub+.pub{margin-top:clamp(30px,5.4vh,64px)}
+.pub__hd{
+  display:grid;grid-template-columns:clamp(56px,7vw,90px) 1fr auto;gap:clamp(12px,2.4vw,32px);
+  align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.pub__year{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute)}
+.pub__title{font-size:clamp(17px,1.8vw,28px);font-weight:700;letter-spacing:-.025em;line-height:1.25}
+.pub__tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:right;white-space:nowrap}
+.pub__sub{margin-top:12px;font-size:clamp(12px,1vw,14px);line-height:1.75;color:#5C5C5C;max-width:72ch}
+.pub__imgs{margin-top:clamp(16px,2.4vh,26px);display:flex;gap:clamp(10px,1.4vw,18px);flex-wrap:wrap;align-items:flex-start}
+.pub__imgs img{
+  height:clamp(150px,22vw,310px);width:auto;max-width:100%;object-fit:cover;
+  background:#F6F6F6;border:1px solid #EFEFEF;
+}
+@media (max-width:700px){
+  .pub__hd{grid-template-columns:1fr;gap:6px}
+  .pub__tag{text-align:left}
+  .pub__imgs img{height:auto;width:100%;max-height:420px}
+}
+
+@media (max-width:700px){
+  .panel__item{grid-template-columns:1fr;gap:6px}
+  .panel__tag{text-align:left}
+}
+
+/* ============ 类别页 ============ */
+#catview{padding-top:var(--hdr)}
+.cv__head{padding:clamp(34px,7vh,76px) var(--pad) clamp(24px,4vh,44px)}
+.cv__title{font-size:clamp(30px,5.2vw,76px);font-weight:800;line-height:1.04;letter-spacing:-.045em;text-transform:uppercase}
+.cv__sub{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.cv__grid{
+  display:none;
+  grid-template-columns:repeat(12,1fr);
+  column-gap:clamp(18px,3vw,52px);
+  row-gap:clamp(44px,7vh,110px);
+  padding:0 var(--pad) 14vh;
+  align-items:start;
+}
+.cv__grid.on{display:grid}
+
+/* ============ 展览：列表 + 图集 ============ */
+.cv__grid.cv__list.on{display:block;min-height:64svh}
+.exh{border-top:1px solid var(--ink)}
+.exh__row{
+  display:grid;grid-template-columns:76px minmax(0,1.5fr) minmax(0,1fr);
+  gap:clamp(10px,2vw,28px);align-items:baseline;
+  padding:clamp(11px,1.35vh,17px) 0;border-bottom:1px solid var(--line);
+}
+.exh__y{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute)}
+.exh__t{font-size:clamp(14px,1.15vw,18px);font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.exh__v{font-size:12px;line-height:1.45;color:var(--mute);text-align:right}
+.exh__row:hover .exh__t{opacity:.45}
+.exh__t{transition:opacity .5s var(--ease)}
+
+/* ============ 研究：可展开列表 ============ */
+.rs{border-top:1px solid var(--ink)}
+.rs__row{
+  display:grid;grid-template-columns:64px minmax(0,1.7fr) minmax(0,.9fr) auto;
+  gap:clamp(10px,2vw,28px);align-items:baseline;width:100%;
+  padding:clamp(16px,2.4vh,26px) 0;border-bottom:1px solid var(--line);
+  text-align:left;font:inherit;color:inherit;background:none;cursor:pointer;
+}
+.rs__y{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute)}
+.rs__t{font-size:clamp(15px,1.35vw,21px);font-weight:500;line-height:1.3;letter-spacing:-.012em}
+.rs__meta{font-size:12px;line-height:1.4;color:var(--mute)}
+.rs__tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  border:1px solid var(--ink);border-radius:99px;padding:5px 11px 4px}
+.rs__row:hover .rs__t{opacity:.45}
+.rs__t{transition:opacity .5s var(--ease)}
+.rs__body{padding:clamp(20px,3vh,34px) 0 clamp(24px,4vh,44px);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:.9fr 1.4fr;gap:clamp(24px,4vw,64px)}
+.rs__facts div + div{margin-top:16px}
+.rs__facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.38;margin-bottom:3px}
+.rs__facts dd{font-size:15px}
+.rs__note{font-size:clamp(14px,1.05vw,17px);line-height:1.75;max-width:64ch}
+
+.exhgrid{columns:3;column-gap:clamp(8px,1.2vw,14px);margin-top:clamp(40px,7vh,90px)}
+.exhgrid a{display:block;margin:0 0 clamp(8px,1.2vw,14px);overflow:hidden}
+.exhgrid img{width:100%;height:auto;display:block;transition:transform .9s var(--ease)}
+.exhgrid a:hover img{transform:scale(1.03)}
+.exhgrid__cert{break-inside:avoid}
+.exhcert{margin-top:clamp(34px,6vh,72px);max-width:440px}
+.exhcert img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.exhcert__cap{margin-top:10px;font-family:var(--mono);font-size:10px;line-height:1.7;letter-spacing:.04em;color:var(--mute);text-transform:uppercase}
+@media (max-width:900px){
+  .exh__row{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .exh__v{text-align:left;margin-top:2px}
+  .exhgrid{columns:2}
+  .rs__row{grid-template-columns:1fr;gap:6px}
+  .rs__body{grid-template-columns:1fr;gap:22px}
+}
+.card{display:block}
+.card__img{display:block;overflow:hidden;background:none}
+.card__img img{width:100%;height:auto;transition:transform 1.1s var(--ease)}
+.card:hover .card__img img{transform:scale(1.015)}
+.card__meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:14px}
+.card__name{font-size:clamp(13px,1.05vw,15px);font-weight:600;letter-spacing:-.01em}
+.card__year{font-family:var(--mono);font-size:11px;opacity:.42;white-space:nowrap}
+.card:hover .card__name{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* 错落排布：12 栏，六件一循环的宽窄与上下错位 */
+.cv__grid .card:nth-child(6n+1){grid-column:1/span 5}
+.cv__grid .card:nth-child(6n+2){grid-column:7/span 4;margin-top:clamp(50px,14vh,190px)}
+.cv__grid .card:nth-child(6n+3){grid-column:2/span 4;margin-top:clamp(0px,3vh,34px)}
+.cv__grid .card:nth-child(6n+4){grid-column:7/span 5;margin-top:clamp(20px,7vh,96px)}
+.cv__grid .card:nth-child(6n+5){grid-column:1/span 4;margin-top:clamp(20px,7vh,110px)}
+.cv__grid .card:nth-child(6n+6){grid-column:6/span 5}
+.cv__grid[data-cat="animation"] .card:nth-child(1){grid-column:1/span 6}
+.cv__grid[data-cat="animation"] .card:nth-child(2){grid-column:8/span 4;margin-top:clamp(40px,12vh,140px)}
+.cv__grid[data-cat="animation"] .card:nth-child(3){grid-column:2/span 5;margin-top:clamp(24px,7vh,86px)}
+.cv__grid[data-cat="animation"] .card:nth-child(4){grid-column:8/span 5;margin-top:clamp(90px,20vh,210px)}
+.cv__grid[data-cat="animation"] .card:nth-child(5){grid-column:1/span 6;margin-top:clamp(30px,8vh,90px)}
+.cv__grid[data-cat="installation"] .card:nth-child(1){grid-column:1/span 6}
+.cv__grid[data-cat="installation"] .card:nth-child(2){grid-column:8/span 5;margin-top:clamp(60px,17vh,220px)}
+.cv__grid[data-cat="installation"] .card:nth-child(3){grid-column:1/span 7;margin-top:clamp(40px,12vh,150px)}
+
+/* 类别页：暂不开放 */
+.cv__soon{
+  min-height:54svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(16px,2.4vh,26px);text-align:center;
+  border:1px solid var(--line);padding:clamp(28px,6vh,64px) clamp(20px,4vw,56px);
+}
+.cv__soon__h{font-size:clamp(26px,4.4vw,64px);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+.cv__soon__p{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--mute);line-height:2;max-width:46ch;
+}
+
+/* 平面设计：三个子类别入口 */
+.cv__grid.cv__pick.on{display:block;min-height:52svh}
+.pick{
+  display:grid;grid-template-columns:auto 1fr auto;
+  column-gap:clamp(12px,2.4vw,34px);row-gap:8px;align-items:baseline;
+  padding:clamp(18px,3.2vh,34px) 0;border-bottom:1px solid var(--line);
+  text-decoration:none;color:inherit;
+}
+.pick:first-of-type{border-top:1px solid var(--ink)}
+.pick__n{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute);padding-top:.5em}
+.pick__t{font-size:clamp(26px,4.8vw,64px);font-weight:800;letter-spacing:-.045em;line-height:1;
+  transition:transform .55s var(--ease),opacity .4s var(--ease)}
+.pick__c{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pick__d{grid-column:2/4;font-size:clamp(12.5px,1.05vw,16px);line-height:1.55;color:var(--mute);max-width:58ch}
+.pick:hover .pick__t{transform:translateX(clamp(6px,1vw,16px));opacity:.5}
+
+/* ============ 项目详情页（杂志式） ============ */
+#detailview{padding-top:var(--hdr)}
+.dt{padding:0 0 12vh;--heroH:82svh}
+.dt__hero{
+  padding:clamp(16px,3vh,40px) var(--pad) clamp(24px,4vh,52px);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,26px);
+}
+/* 详情页所有图片统一为同一尺寸的方框（contain 不裁切） */
+.dt__hero img{width:min(860px,100%);aspect-ratio:1/1;height:auto;max-height:none;object-fit:contain;background:#F4F4F2;display:block}
+.dt__hero img.dt__extra{width:min(860px,100%);max-height:none}
+.dt__hero img.dt__extra.dt__extra--tall{width:min(860px,100%);max-height:none}
+.dt__hero.ar169 img,.dt__hero.ar169 img.dt__extra{aspect-ratio:16/9}
+.dt__video{position:relative;width:min(1120px,100%);aspect-ratio:16/9;background:#000}
+.dt__video iframe{width:100%;height:100%;border:0;display:block}
+.dt__head{padding:clamp(24px,4vh,44px) var(--pad) 0;border-top:1px solid var(--ink)}
+.dt__title{font-size:clamp(32px,4.8vw,84px);font-weight:800;line-height:.99;letter-spacing:-.045em}
+.dt__sub{margin-top:clamp(12px,2vw,20px);font-family:var(--mono);font-size:12px;letter-spacing:.05em;opacity:.5}
+.dt__cols{
+  display:grid;grid-template-columns:.42fr 1fr;gap:clamp(24px,5vw,80px);
+  padding:clamp(24px,5vh,60px) var(--pad) 0;
+}
+.dt__facts{font-size:14px;line-height:1.75}
+.dt__facts div + div{margin-top:18px}
+.dt__facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.38;margin-bottom:3px}
+.dt__facts dd{font-size:15px}
+.dt__desc{font-size:clamp(15px,1.1vw,18px);line-height:1.78;max-width:68ch}
+.dt__link{display:inline-block;margin-top:clamp(20px,3vh,32px);font-size:15px;border-bottom:1px solid currentColor;padding-bottom:4px}
+.dt__link:hover{opacity:.5}
+.dt__link[hidden]{display:none}
+.dt__nav{
+  margin:clamp(46px,9vh,110px) var(--pad) 0;padding-top:24px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:20px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+}
+.dt__nav button:hover{opacity:.5}
+
+/* ============ 详情页长文（作品深页） ============ */
+.dtx{max-width:1180px;margin:0 auto;padding:clamp(44px,8vh,96px) var(--pad) 0}
+.dtx__sec{padding-top:clamp(44px,7.5vh,96px)}
+.dtx__sec:first-child{padding-top:0}
+.dtx__num{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  opacity:.36;display:block;
+}
+.dtx__h{
+  margin-top:12px;font-size:clamp(21px,2.2vw,32px);font-weight:700;
+  letter-spacing:-.032em;line-height:1.16;
+}
+.dtx__p{margin-top:18px;font-size:clamp(15px,1.06vw,17px);line-height:1.82;max-width:64ch}
+.dtx__p + .dtx__p{margin-top:14px}
+.dtx__p em{font-style:italic}
+.dtx__spec a,.dtx__inline{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.dtx__p b{font-weight:600}
+.dtx__fig{margin:clamp(24px,4vh,44px) 0 0}
+.dtx__fig img{width:100%;height:auto;display:block;background:#EFEFEF}
+.dtx__fig--full{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+.dtx__fig--full img{background:#EFEFEF}
+.dtx__fig--center{max-width:min(720px,100%);margin-left:auto;margin-right:auto}
+.dtx__cap{
+  margin-top:11px;font-family:var(--mono);font-size:10.5px;line-height:1.65;
+  letter-spacing:.035em;opacity:.45;max-width:72ch;
+}
+.dtx__two,.dtx__three{
+  display:grid;gap:clamp(14px,2.2vw,30px);margin-top:clamp(24px,4vh,44px);
+}
+.dtx__two{grid-template-columns:1fr 1fr}
+.dtx__three{grid-template-columns:repeat(3,1fr)}
+.dtx__two .dtx__fig,.dtx__three .dtx__fig{margin-top:0}
+.dtx__two .dtx__fig img{aspect-ratio:3/2;object-fit:cover;height:auto}
+.dtx__three .dtx__fig img{aspect-ratio:3/2;object-fit:cover;height:auto}
+.dtx__spec{
+  margin-top:clamp(24px,4vh,40px);padding-top:22px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px 32px;
+}
+/* 图片墙（少量文字 + 多图的作品） */
+.ktk__grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,22px);
+  margin-top:clamp(26px,4vh,46px);
+}
+.ktk__grid img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;display:block;background:#F4F4F2}
+@media (max-width:520px){.ktk__grid{grid-template-columns:1fr}}
+.dtx__spec dt{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.4;
+}
+.dtx__spec dd{margin-top:7px;font-size:14px;line-height:1.6}
+.dtx__end{
+  margin-top:clamp(44px,8vh,96px);padding-top:26px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+}
+.dtx__steps{list-style:none;margin:clamp(22px,3.5vh,38px) 0 0;padding:0;border-top:1px solid var(--line)}
+.dtx__steps li{
+  display:grid;grid-template-columns:54px 1fr;gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--line);
+}
+.dtx__steps b{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;opacity:.4;padding-top:5px}
+.dtx__steps p{margin:0;font-size:clamp(14px,.98vw,16px);line-height:1.72}
+.dtx__steps strong{font-weight:600}
+.dtx__pairs{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:clamp(22px,3.5vh,38px);
+}
+.dtx__pair{background:var(--paper);padding:clamp(16px,2.2vw,26px)}
+.dtx__pair em{display:block;font-style:normal;font-size:clamp(15px,1.15vw,19px);font-weight:600;letter-spacing:-.012em}
+.dtx__pair i{
+  display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;opacity:.42;margin-top:7px;text-transform:uppercase;
+}
+body.night .dtx__fig img{background:#151515}
+
+/* ============ 页脚 ============ */
+.ft{padding:0 var(--pad) 34px;max-width:1720px;margin:0 auto}
+.ft__rule{height:1px;background:var(--line);margin-bottom:clamp(26px,4vw,48px)}
+.ft__mail{
+  display:block;font-size:clamp(26px,5.6vw,80px);font-weight:800;letter-spacing:-.045em;line-height:1;
+  transition:opacity .4s var(--ease);word-break:break-word;
+}
+.ft__mail:hover{opacity:.42}
+.ft__row{
+  margin-top:clamp(28px,5vw,60px);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
+}
+
+/* ============ 响应式 ============ */
+@media (max-width:1100px){
+  .dt__cols{grid-template-columns:1fr;gap:32px}
+  .dt__facts{display:flex;flex-wrap:wrap;gap:0 48px}
+  .dt__facts div + div{margin-top:0}
+}
+@media (max-width:900px){
+  .cat{font-size:var(--catfit,clamp(22px,7.6vw,58px));line-height:1.32;letter-spacing:-.04em}
+  .home{padding:calc(var(--hdr) + 2vh) var(--pad) 4vh}
+}
+@media (hover:none){
+  .preview{display:none}
+  .row:hover .cat__en{filter:none}
+}
+@media (max-width:700px){
+  .about__top span:nth-child(2){display:none}
+  .cv__title{font-size:clamp(26px,7.6vw,42px)}
+  .cv__grid .card{grid-column:1/-1!important;margin-top:0!important}
+  .card__meta{flex-direction:column;gap:2px;margin-top:8px}
+  .card__name{font-size:12px}
+  .dt{--heroH:66svh}
+  .dtx__two,.dtx__three{grid-template-columns:1fr}
+  .dtx__pairs{grid-template-columns:1fr}
+  .dtx__steps li{grid-template-columns:40px 1fr}
+  .dtx__fig--full{margin-left:0;margin-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+/* ============ 开场：welcome to my world ============ */
+.intro{
+  position:relative;z-index:20;height:100svh;min-height:100vh;
+  background:#000;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:clamp(12px,1.25vw,15px);
+  letter-spacing:.36em;text-transform:lowercase;text-indent:.36em;
+}
+.intro span{display:inline-block;opacity:0;will-change:transform,opacity,filter}
+body.introing{overflow:hidden}
+body.introing .hdr{visibility:hidden}
+
+/* ============ 滚动出现 ============ */
+.reveal{opacity:0;transform:translateY(46px);will-change:opacity,transform;
+  transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 白天 / 黑夜 ============ */
+#themeBtn{letter-spacing:.14em}
+#musicBtn{display:inline-flex;align-items:center;color:var(--ink);opacity:.85;transition:opacity .3s var(--ease)}
+#musicBtn:hover{opacity:1}
+#musicBtn svg{display:block}
+#musicBtn .mslash{display:none}
+#musicBtn.off{opacity:.4}
+#musicBtn.off .mwave{display:none}
+#musicBtn.off .mslash{display:block}
+.sndhint{
+  position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,14px);
+  display:inline-flex;align-items:center;gap:9px;
+  padding:9px 15px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mute);
+  opacity:0;pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease);
+  cursor:pointer;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;
+}
+.sndhint.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.sndhint i{
+  width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.5;
+  animation:sndpulse 1.8s var(--ease) infinite;flex:0 0 auto;
+}
+@keyframes sndpulse{0%,100%{opacity:.18}50%{opacity:.75}}
+body.night .sndhint{background:rgba(20,20,20,.9);border-color:#2A2A2A;color:#B4B4B4}
+body.night .sndhint i{background:#DCDCDC}
+body.night{
+  --ink:#F4F4F4;--paper:#0A0A0A;--line:#2A2A2A;--mute:#8E8E8E;
+}
+body.night .hdr{background:rgba(10,10,10,.9)}
+body.night .bar{background:rgba(10,10,10,.94)}
+body.night .preview{background:rgba(10,10,10,.94)}
+body.night .bubble__lens{
+  background:#0A0A0A;
+  box-shadow:inset 0 0 18px rgba(255,255,255,.07);
+}
+body.night .bubble__lens::after{
+  background:
+    radial-gradient(circle at 22% 20%,rgba(255,150,220,.18) 0%,rgba(255,150,220,0) 46%),
+    radial-gradient(circle at 78% 82%,rgba(120,190,255,.16) 0%,rgba(120,190,255,0) 48%);
+}
+body.night .bubble__gloss{
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 20%,rgba(255,255,255,0) 44%);
+}
+body.night .bubble__spec,body.night .bubble__spec2{opacity:.5}
+body.night .bubble__cv{box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 0 26px rgba(120,150,200,.18),inset 0 -10px 20px rgba(110,140,200,.16)}
+body.night .grad__bg{opacity:.5;filter:grayscale(.3) contrast(1.04) brightness(.82)}
+body.night .grad__bg::after{
+  background:linear-gradient(180deg,rgba(10,10,10,.88) 0px,rgba(10,10,10,.66) 420px,rgba(10,10,10,.34) 1050px,rgba(10,10,10,.44) calc(100% - 700px),rgba(10,10,10,.92) 100%);
+}
+body.night .awdgrid img{background:#141414}
+body.night .bio__col p{color:#E4E4E4}
+body.night .bio__col .cn p{color:#D8D8D8}
+body.night .bio__lab{color:#9A9A9A}
+body.night .grad__disc{color:#D6D6D6}
+body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true"><span>welcome to my world</span></div>
+
+<audio id="bgm" src="assets/bensound-entenca.mp3" loop preload="auto" playsinline></audio>
+
+<header class="hdr">
+  <a class="hdr__l" id="brand" href="#">LI YANG <em>李飏</em></a>
+  <nav class="hdr__r">
+    <a href="#" data-act="work">Work</a>
+    <a href="#about" data-act="about">About</a>
+    <button id="themeBtn" type="button" aria-label="切换白天与黑夜">Night</button>
+    <button id="musicBtn" type="button" aria-label="Music on" aria-pressed="true" title="Music: Bensound — bensound.com">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 9.2h3.6L13 5v14L7.6 14.8H4z"/>
+        <path class="mwave" d="M16.2 8.8a4.6 4.6 0 0 1 0 6.4"/>
+        <path class="mwave" d="M18.9 6.2a8.4 8.4 0 0 1 0 11.6"/>
+        <path class="mslash" d="M16.4 9.2l5.2 5.6M21.6 9.2l-5.2 5.6"/>
+      </svg>
+    </button>
+    <a href="mailto:leonliyanglab@outlook.com">Contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= 首页：纯类别清单 ================= -->
+<div class="page on" id="home">
+  <section class="home">
+    <div class="bubbles" aria-hidden="true"></div>
+    <ul class="cats">
+      <li class="row" data-key="about" data-img="assets/portrait.jpg">
+        <button class="cat" data-cat="about" data-en="About"><span class="cat__en">About</span></button>
+      </li>
+      <li class="row" data-key="graphic" data-img="assets/cp_box.jpg">
+        <button class="cat" data-cat="graphic" data-en="Graphic Design"><span class="cat__en">Graphic Design</span></button>
+      </li>
+      <li class="row" data-key="game" data-img="assets/gs_cover.jpg">
+        <button class="cat" data-cat="game" data-en="Game Design"><span class="cat__en">Game Design</span></button>
+      </li>
+      <li class="row" data-key="installation" data-img="assets/jelly_03_flat.jpg">
+        <button class="cat" data-cat="installation" data-en="Installation"><span class="cat__en">Installation</span></button>
+      </li>
+      <li class="row" data-key="animation" data-img="assets/anim_01.jpg">
+        <button class="cat" data-cat="animation" data-en="Animation"><span class="cat__en">Animation</span></button>
+      </li>
+      <li class="row" data-key="experimental" data-img="assets/exp_01a.jpg">
+        <button class="cat" data-cat="experimental" data-en="Experimental Art"><span class="cat__en">Experimental Art</span></button>
+      </li>
+      <li class="row" data-key="threed" data-img="assets/md1_b.jpg">
+        <button class="cat" data-cat="threed" data-en="3D Model"><span class="cat__en">3D Model</span></button>
+      </li>
+      <li class="row" data-key="video" data-img="assets/fl_01.jpg">
+        <button class="cat" data-cat="video" data-en="Film &amp; Video"><span class="cat__en">Film &amp; Video</span></button>
+      </li>
+      <li class="row" data-key="research" data-img="assets/editorial.jpg">
+        <button class="cat" data-cat="research" data-en="Research"><span class="cat__en">Research</span></button>
+      </li>
+      <li class="row" data-key="grad" data-img="assets/grad_poster.jpg">
+        <button class="cat" data-cat="grad" data-en="Graduation Project"><span class="cat__en">Graduation Project</span></button>
+      </li>
+      <li class="row" data-key="portfolio" data-img="assets/grad_poster.jpg">
+        <button class="cat" data-cat="portfolio" data-en="Portfolio"><span class="cat__en">Portfolio</span></button>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<!-- ================= 个人介绍 ================= -->
+<div class="page" id="about">
+  <div class="bar">
+    <button id="abBack">← Back</button>
+    <div class="tabs" id="abTabs">
+      <button class="tab on" data-tab="bio">About</button>
+      <button class="tab" data-tab="pub">Publication</button>
+      <button class="tab" data-tab="award">Award</button>
+      <button class="tab" data-tab="exh">Exhibition</button>
+      <button class="tab" data-tab="contact">Contact</button>
+    </div>
+    <span>Macau, CN</span>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="abpane on" data-pane="bio">
+    <div class="bio">
+      <div class="bio__head">
+        <div>
+          <h1 class="bio__name">Yang Li<em>李飏</em></h1>
+          <p class="bio__role">Game Developer &amp; Creative Technologist</p>
+        </div>
+        <figure class="bio__portrait"><img src="assets/portrait.jpg" alt="Yang Li"></figure>
+      </div>
+
+      <div class="bio__text">
+        <div class="bio__col">
+          <div class="bio__colhd">English</div>
+          <p>Hello, I'm Yang Li, an undergraduate student majoring in Media Arts at Macao Polytechnic University. I am a Game Developer and Creative Technologist dedicated to pushing the boundaries between technical development and immersive storytelling.</p>
+          <p>My core expertise lies in VR/PC game development and AI-driven interactive systems. I have led a four-member team as the core designer to develop the psychological VR puzzle game, <i>The Goose You Ignored</i>, which received the Level A (Game of the Year) in Immersive Media at the Rookie Awards 2026. In addition, I have independently developed 3 PC games and integrated AI audio classification models into Unity to create real-time audiovisual interactive systems.</p>
+          <p>Beyond my independent development capabilities, I possess solid experience in the commercial game production pipeline. During my internship at a game tech company, I provided visual support for multiple commercial titles and delivered thousands of 3D game advertising videos. Furthermore, as a Member of the Shenzhen Illustration Association, my interdisciplinary design work has been recognized by international awards including the Rookie Awards and MUSE Creative Awards. Notably, my work has been published in the prestigious American journal, <i>Communication Arts Interactive Annual 32</i>. I also hold a Chinese design patent.</p>
+          <p>Core Tech Stack: Unity, Unreal Engine, C#, Blender/Maya, AI Deployment (TensorFlow Lite), and Physical Computing (Arduino). Let's create immersive experiences together.</p>
+        </div>
+
+        <div class="bio__col cn">
+          <div class="bio__colhd">中文</div>
+          <p>你好，我是李飏，本科就读于澳门理工大学媒体艺术专业。我是一名游戏开发者与创意技术工程师，致力于将前沿技术转化为极具沉浸感的游戏与交互体验。</p>
+          <p>我的核心专长在于 VR/PC 游戏开发与 AI 驱动的系统设计。我曾作为主创带领团队开发第一人称心理探索 VR 游戏《The Goose You Ignored》，并荣获 2026 年 Rookie Awards 沉浸媒体类「年度游戏」提名；此外，我独立／主导开发了 3 款 PC 端游戏，并成功将 AI 音频识别技术融入 Unity，打造了实时的视听交互游戏系统。</p>
+          <p>除了扎实的独立开发能力，我也具备成熟的商业游戏工业管线经验。曾于游戏大厂实习期间，为多款商业游戏提供视觉支持，并量产了数千条 3D 游戏广告。同时，作为深圳插画协会会员，我具备卓越的跨学科设计能力，不仅荣获 Rookie Awards、MUSE 等国际奖项，作品更被收录出版于美国《Communication Arts Interactive Annual 32》杂志，并持有一项中国设计专利。</p>
+          <p>核心技术栈：Unity、Unreal Engine (UE)、C#、Blender/Maya、AI 模型部署 (TensorFlow Lite)、Arduino 与实体交互。期待与你共同创造下一个出色的交互世界。</p>
+        </div>
+      </div>
+
+      <div class="bio__certs">
+        <figure>
+          <img src="assets/rookie.jpg" alt="Rookie Awards 2026 — Immersive Media">
+          <figcaption>Rookie Awards 2026 — Immersive Media, Level B</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/sia.jpg" alt="Shenzhen Illustration Association">
+          <figcaption>Shenzhen Illustration Association — Student Member</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/patent.jpg" alt="Chinese Design Patent">
+          <figcaption>Chinese Design Patent — Registered Design</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/proof.jpg" alt="Digital content deposit certificate">
+          <figcaption>Digital Content Deposit Certificate — Blockchain Notarised, Guangzhou 2026</figcaption>
+        </figure>
+      </div>
+
+      <div class="bio__press">
+        <div class="bio__presshd">Press</div>
+        <div class="press">
+          <a class="press__item" href="https://www.gov.mo/zh-hans/news/851206/" target="_blank" rel="noopener">
+            <span class="press__main">
+              <span class="press__out">Macao SAR Government Portal</span>
+              <span class="press__ttl">澳门理工大学学生于国际设计比赛获铜奖</span>
+            </span>
+            <span class="press__date">18 Sep 2025<i>↗</i></span>
+          </a>
+          <a class="press__item" href="https://xhslink.cn/o/3Hv1m38OgWt" target="_blank" rel="noopener">
+            <span class="press__main">
+              <span class="press__out">Renderbus 瑞云渲染 — Interview</span>
+              <span class="press__ttl">季军专访｜把阳光当“主角”拍！第五届瑞云渲染大赛</span>
+            </span>
+            <span class="press__date">2026<i>↗</i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUBLICATION -->
+  <div class="abpane" data-pane="pub">
+    <div class="panel">
+      <div class="panel__label">Publication</div>
+
+      <article class="pub">
+        <div class="pub__hd">
+          <span class="pub__year">2026.10</span>
+          <span class="pub__title">CIB10 National Illustration Biennale — Catalogue</span>
+          <span class="pub__tag">Catalogue</span>
+        </div>
+        <p class="pub__sub">Work selected and published in the 10th National Illustration Biennale catalogue, China.</p>
+      </article>
+
+      <article class="pub">
+        <div class="pub__hd">
+          <span class="pub__year">2026.03</span>
+          <span class="pub__title">Communication Arts — Interactive Annual 32</span>
+          <span class="pub__tag">Magazine</span>
+        </div>
+        <p class="pub__sub">Student work selection, Interactive Annual 32 — <i>Sounds of the Ocean</i>, an AI audio-driven interactive installation that lets children build an ocean world with musical instruments.</p>
+        <div class="pub__imgs">
+          <img src="assets/pub_ca1.jpg" alt="Communication Arts Interactive Annual 32 cover">
+          <img src="assets/pub_ca2.jpg" alt="Sounds of the Ocean spread">
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub__hd">
+          <span class="pub__year">2026.06</span>
+          <span class="pub__title">The Book of Creative Communication 2025</span>
+          <span class="pub__tag">Book</span>
+        </div>
+        <p class="pub__sub">Work published in the Creative Communication Award 2025 annual.</p>
+        <div class="pub__imgs">
+          <img src="assets/pub_cc.jpg" alt="Creative Communication Award 2025 book cover">
+        </div>
+      </article>
+
+      <article class="pub">
+        <div class="pub__hd">
+          <span class="pub__year">2025.10</span>
+          <span class="pub__title">JAGDA International Student Poster Award 2025 — Catalogue</span>
+          <span class="pub__tag">Catalogue</span>
+        </div>
+        <p class="pub__sub"><i>Safety from the Family</i> selected and published in the JAGDA International Student Poster Award 2025 catalogue, Japan.</p>
+        <div class="pub__imgs">
+          <img src="assets/pub_jagda_cover.jpg" alt="JAGDA International Student Poster Award 2025 catalogue">
+          <img src="assets/pub_jagda_page.jpg" alt="Safety from the Family — catalogue page">
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- AWARD -->
+  <div class="abpane" data-pane="award">
+    <div class="panel">
+      <div class="panel__label">Awards &amp; Recognition</div>
+
+      <div class="awdgroup__hd">International</div>
+      <div class="awd"><span class="awd__name">Communication Arts — Interactive Annual 32</span><span class="awd__res">Award of Excellence</span></div>
+      <div class="awd"><span class="awd__name">Creative Communication Award 2025</span><span class="awd__res">Winner</span></div>
+      <div class="awd"><span class="awd__name">MUSE Creative Awards 2025</span><span class="awd__res">Silver Winner</span></div>
+      <div class="awd"><span class="awd__name">Graphis New Talent 2026</span><span class="awd__res">Honorable Mention</span></div>
+      <div class="awd"><span class="awd__name">International Design Awards</span><span class="awd__res">Honorable Mention</span></div>
+      <div class="awd"><span class="awd__name">JAGDA International Student Poster Award 2025</span><span class="awd__res">Selected</span></div>
+      <div class="awd"><span class="awd__name">World Illustration Awards</span><span class="awd__res">Top 500</span></div>
+      <div class="awd"><span class="awd__name">International Student Social Poster Award</span><span class="awd__res">Selected</span></div>
+      <div class="awd"><span class="awd__name">Rookie Awards 2026 — Immersive Media</span><span class="awd__res">Selected</span></div>
+      <div class="awd"><span class="awd__name">3D Community Challenge — 10th &amp; 11th Edition</span><span class="awd__res">Enter Montage</span></div>
+
+      <div class="awdgroup__hd">China &amp; Region</div>
+      <div class="awd"><span class="awd__name">National Designers Competition</span><span class="awd__res">Third Prize</span></div>
+      <div class="awd"><span class="awd__name">Rayvision 3D Rendering &amp; Animation Competition</span><span class="awd__res">Third Prize</span></div>
+      <div class="awd"><span class="awd__name">Beijing Student Animation Festival — Game Unit</span><span class="awd__res">Official Selection</span></div>
+      <div class="awd"><span class="awd__name">HiiiBrand International Brand &amp; Design Award</span><span class="awd__res">Most Popular Award</span></div>
+      <div class="awd"><span class="awd__name">National Illustration Biennale — CIB10</span><span class="awd__res">Selected</span></div>
+      <div class="awd"><span class="awd__name">KTK Design Award</span><span class="awd__res">Bronze · Selected</span></div>
+      <div class="awd"><span class="awd__name">Cross-Strait Huacan Design Award</span><span class="awd__res">2nd · 3rd Prize</span></div>
+      <div class="awd"><span class="awd__name">Shanxi Design Award</span><span class="awd__res">1st · 2nd · Merit</span></div>
+      <div class="awd"><span class="awd__name">China Packaging Creative Design Competition</span><span class="awd__res">Third Prize</span></div>
+      <div class="awd"><span class="awd__name">Hong Kong Young Design Award</span><span class="awd__res">First Prize</span></div>
+      <div class="awd"><span class="awd__name">New Quality Design Award</span><span class="awd__res">Bronze</span></div>
+      <div class="awd"><span class="awd__name">G CROSS 2024</span><span class="awd__res">Bronze</span></div>
+      <div class="awd"><span class="awd__name">Shenzhen–Macao International Cultural Tourism Product Design Competition</span><span class="awd__res">Best Creative Award</span></div>
+      <div class="awd"><span class="awd__name">Earth Hour Illustration Collaboration</span><span class="awd__res">Theme Award</span></div>
+      <div class="awd"><span class="awd__name">Global Panda Illustration Competition</span><span class="awd__res">Selected</span></div>
+      <div class="awd"><span class="awd__name">Asian Emerging Art &amp; Design Award</span><span class="awd__res">Selected</span></div>
+      <div class="awd"><span class="awd__name">Chinese Traditional Culture · 24 Solar Terms Exhibition</span><span class="awd__res">Selected</span></div>
+      <div class="awd"><span class="awd__name">Shenzhen Emerging Award</span><span class="awd__res">Selected</span></div>
+      <div class="awd"><span class="awd__name">National Marine Culture Creative Design Competition</span><span class="awd__res">Merit Award</span></div>
+      <div class="awd"><span class="awd__name">Macao Design Award</span><span class="awd__res">Selected</span></div>
+      <div class="awd"><span class="awd__name">Macao Creative 3D Object Design Competition</span><span class="awd__res">Merit Award</span></div>
+      <div class="awd"><span class="awd__name">Macao Polytechnic University — Outstanding Performance Award</span><span class="awd__res">Awarded</span></div>
+
+      <div class="awdgroup__hd">Certificates</div>
+      <div class="awdgrid">
+        <a href="assets/awd_01.jpg" target="_blank" rel="noopener"><img src="assets/awd_01.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_02.jpg" target="_blank" rel="noopener"><img src="assets/awd_02.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_03.jpg" target="_blank" rel="noopener"><img src="assets/awd_03.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_04.jpg" target="_blank" rel="noopener"><img src="assets/awd_04.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_05.jpg" target="_blank" rel="noopener"><img src="assets/awd_05.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_06.jpg" target="_blank" rel="noopener"><img src="assets/awd_06.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_07.jpg" target="_blank" rel="noopener"><img src="assets/awd_07.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_08.jpg" target="_blank" rel="noopener"><img src="assets/awd_08.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_09.jpg" target="_blank" rel="noopener"><img src="assets/awd_09.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_10.jpg" target="_blank" rel="noopener"><img src="assets/awd_10.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_11.jpg" target="_blank" rel="noopener"><img src="assets/awd_11.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_12.jpg" target="_blank" rel="noopener"><img src="assets/awd_12.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_13.jpg" target="_blank" rel="noopener"><img src="assets/awd_13.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_14.jpg" target="_blank" rel="noopener"><img src="assets/awd_14.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_15.jpg" target="_blank" rel="noopener"><img src="assets/awd_15.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_16.jpg" target="_blank" rel="noopener"><img src="assets/awd_16.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_17.jpg" target="_blank" rel="noopener"><img src="assets/awd_17.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_18.jpg" target="_blank" rel="noopener"><img src="assets/awd_18.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_19.jpg" target="_blank" rel="noopener"><img src="assets/awd_19.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_20.jpg" target="_blank" rel="noopener"><img src="assets/awd_20.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_21.jpg" target="_blank" rel="noopener"><img src="assets/awd_21.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_22.jpg" target="_blank" rel="noopener"><img src="assets/awd_22.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_23.jpg" target="_blank" rel="noopener"><img src="assets/awd_23.jpg" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/awd_24.jpg" target="_blank" rel="noopener"><img src="assets/awd_24.jpg" alt="Award certificate" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXHIBITION -->
+  <div class="abpane" data-pane="exh">
+    <div class="panel">
+      <div class="panel__label">Exhibition</div>
+
+      <div class="exh">
+        <div class="exh__row"><span class="exh__y">2027.01</span><span class="exh__t">Macao Innovation &amp; Technology Education Platform Showcase</span><span class="exh__v">Macao</span></div>
+        <div class="exh__row"><span class="exh__y">2026.12</span><span class="exh__t">10th National Illustration Biennale — Dongguan Station</span><span class="exh__v">Songshan Lake Performing Arts Centre Art Museum, Dongguan</span></div>
+        <div class="exh__row"><span class="exh__y">2026.11</span><span class="exh__t">Two Decades of Chinese Illustration &amp; the 10th National Illustration Biennale</span><span class="exh__v">Bantian Culture &amp; Sports Centre, Longgang, Shenzhen</span></div>
+        <div class="exh__row"><span class="exh__y">2026.04</span><span class="exh__t">Media Arts Student Showcase — Teaching Outcomes Exhibition</span><span class="exh__v">Macao Polytechnic University, Macao</span></div>
+        <div class="exh__row"><span class="exh__y">2026.03</span><span class="exh__t">Western Pacific Scientific Expedition Launch — Public Art Exhibition</span><span class="exh__v">Shekou Cruise Centre, Shenzhen</span></div>
+        <div class="exh__row"><span class="exh__y">2026.03</span><span class="exh__t">JAGDA International Student Poster Award Exhibition</span><span class="exh__v">The National Art Center, Tokyo</span></div>
+        <div class="exh__row"><span class="exh__y">2025.12</span><span class="exh__t">Hiiibrand Awards 2025 Exhibition</span><span class="exh__v">Sky Culture &amp; Art Centre, Hangzhou</span></div>
+        <div class="exh__row"><span class="exh__y">2025.12</span><span class="exh__t">Shenzhen Design Week — Emerging Designers Showcase</span><span class="exh__v">Shenzhen</span></div>
+        <div class="exh__row"><span class="exh__y">2025.12</span><span class="exh__t">Shenzhen–Macao Innovation Week — Creative Design Selection</span><span class="exh__v">Shenzhen</span></div>
+        <div class="exh__row"><span class="exh__y">2025.11</span><span class="exh__t">“Give Foshan a Panda Hug” — Selected Works</span><span class="exh__v">YEX Chaoshan Cube, Foshan</span></div>
+        <div class="exh__row"><span class="exh__y">2025.10</span><span class="exh__t">Shenzhen–Macao New Integration Creative Design Selection</span><span class="exh__v">Venetian Cotai Expo, Macao</span></div>
+        <div class="exh__row"><span class="exh__y">2025.10</span><span class="exh__t">“Prototype” — MPU Course Exhibition</span><span class="exh__v">Creative Space, Macao</span></div>
+        <div class="exh__row"><span class="exh__y">2025.07</span><span class="exh__t">Global Panda Illustration Exhibition — Art Carnival</span><span class="exh__v">Guangxi Normal University, Guilin</span></div>
+        <div class="exh__row"><span class="exh__y">2025.07</span><span class="exh__t">4th Chinese Traditional Culture Revival · 24 Solar Terms Exhibition</span><span class="exh__v">Fuzhou / Shijiazhuang / Nanjing</span></div>
+        <div class="exh__row"><span class="exh__y">2025.05</span><span class="exh__t">“Give the Earth a Panda Hug” — Charity Illustration Exhibition</span><span class="exh__v">Bao'an Youth Palace, Shenzhen</span></div>
+        <div class="exh__row"><span class="exh__y">2024.11</span><span class="exh__t">Panda-themed Illustration Exhibition</span><span class="exh__v">Kuanzhai Alley &amp; Panda Base, Chengdu</span></div>
+        <div class="exh__row"><span class="exh__y">2024.06</span><span class="exh__t">Macao Creative 3D Object Design Competition — Touring Exhibition</span><span class="exh__v">Macao Science Center, Macao</span></div>
+      </div>
+
+      <div class="exhgrid">
+        <a href="assets/exh_01.jpg" target="_blank" rel="noopener"><img src="assets/exh_01.jpg" alt="Exhibition view"></a>
+        <a href="assets/exh_02.jpg" target="_blank" rel="noopener"><img src="assets/exh_02.jpg" alt="Exhibition view"></a>
+        <a href="assets/exh_03.jpg" target="_blank" rel="noopener"><img src="assets/exh_03.jpg" alt="Exhibition view"></a>
+        <a href="assets/exh_04.jpg" target="_blank" rel="noopener"><img src="assets/exh_04.jpg" alt="Exhibition view"></a>
+        <a href="assets/exh_05.jpg" target="_blank" rel="noopener"><img src="assets/exh_05.jpg" alt="Exhibition view"></a>
+        <a href="assets/exh_06.jpg" target="_blank" rel="noopener"><img src="assets/exh_06.jpg" alt="Exhibition view"></a>
+        <a href="assets/exh_07.jpg" target="_blank" rel="noopener"><img src="assets/exh_07.jpg" alt="Exhibition view"></a>
+        <a href="assets/exh_08.jpg" target="_blank" rel="noopener"><img src="assets/exh_08.jpg" alt="Exhibition view"></a>
+        <a href="assets/exh_09.jpg" target="_blank" rel="noopener"><img src="assets/exh_09.jpg" alt="Exhibition view"></a>
+      </div>
+
+      <div class="exhcert">
+        <a href="assets/exh_10.jpg" target="_blank" rel="noopener"><img src="assets/exh_10.jpg" alt="Certificate of participation"></a>
+        <p class="exhcert__cap">Certificate of Participation — “Give the Earth a Panda Hug” Charity Illustration Exhibition, Shenzhen, 2025</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="abpane" data-pane="contact">
+    <div class="panel">
+      <div class="panel__label">Contact</div>
+      <ul class="panel__list">
+        <li class="panel__item">
+          <span class="panel__year">Email</span>
+          <a class="panel__main panel__item--link" href="mailto:leonliyanglab@outlook.com"><span class="panel__title">leonliyanglab@outlook.com</span></a>
+          <span class="panel__tag">Write</span>
+        </li>
+        <li class="panel__item">
+          <span class="panel__year">Instagram</span>
+          <a class="panel__main panel__item--link" href="https://instagram.com/leon.fy.ly" target="_blank" rel="noopener"><span class="panel__title">@leon.fy.ly</span></a>
+          <span class="panel__tag">Follow</span>
+        </li>
+        <li class="panel__item">
+          <span class="panel__year">WeChat</span>
+          <span class="panel__main"><span class="panel__title">Ly_Fy_Leon</span></span>
+          <span class="panel__tag">Message</span>
+        </li>
+        <li class="panel__item">
+          <span class="panel__year">Rednote</span>
+          <a class="panel__main panel__item--link" href="https://www.xiaohongshu.com/user/profile/ly79808541" target="_blank" rel="noopener"><span class="panel__title">ly79808541</span></a>
+          <span class="panel__tag">Follow</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 类别页 ================= -->
+<div class="page" id="catview">
+  <div class="bar">
+    <button id="cvBack">← Back</button>
+    <span class="bar__mid" id="cvMid">Work</span>
+    <span id="cvCount">04 Projects</span>
+  </div>
+  <div class="cv__head">
+    <h2 class="cv__title" id="cvTitle">Poster</h2>
+    <p class="cv__sub" id="cvSub">Poster Design</p>
+  </div>
+
+  <!-- 平面设计：三个子类别入口 -->
+  <div class="cv__grid cv__pick" data-cat="graphic" data-en="Graphic Design" data-subtitle="Packaging · Logo · Poster" data-count="Three sections">
+    <a class="pick" href="#" data-goto="pack">
+      <span class="pick__n">01</span>
+      <span class="pick__t">Packaging</span>
+      <span class="pick__c">03 Projects</span>
+      <span class="pick__d">Bottles, cartons and card decks — structure, material and the printed sheet, from a pixel-block hotpot pack to a skincare line modelled on a skin cell.</span>
+    </a>
+    <a class="pick" href="#" data-goto="logo">
+      <span class="pick__n">02</span>
+      <span class="pick__t">Logo Design</span>
+      <span class="pick__c">02 Projects</span>
+      <span class="pick__d">Marks reduced to one idea: a slab of rendered beef tallow as a pixel block, a dancer standing on a petal for a medical-aesthetics brand.</span>
+    </a>
+    <a class="pick" href="#" data-goto="poster">
+      <span class="pick__n">03</span>
+      <span class="pick__t">Poster</span>
+      <span class="pick__c">08 Projects</span>
+      <span class="pick__d">Commissioned film posters, theatre keys and social-poster series — painted, drawn, photographed or set in type.</span>
+    </a>
+  </div>
+
+  <!-- 包装设计 -->
+  <div class="cv__grid" data-cat="pack" data-en="Packaging" data-parent="graphic" data-subtitle="Graphic Design — Packaging">
+    <a class="card" href="#" data-name="CURSOD 医美包装" data-en="CURSOD — Medical Aesthetics Packaging" data-year="2025" data-role="Packaging Design / Structure, Brand &amp; 3D Visualisation" data-cat-name="Packaging" data-gallery="assets/cp_family.jpg|assets/cp_wall.jpg|assets/cp_shelf.jpg|assets/cp_mark.jpg|assets/cp_poster.jpg" data-medium="Blow-moulded bottle, embossed folding carton, matte skin-tone resin, 3D render" data-desc="Packaging for a medical-aesthetics skincare line, built out of a single biological reference: the epidermal cell. The bottle takes the shape of the cell membrane — a soft rounded volume holding the liquid — and the cap is the nucleus sitting on top of it. Cartons carry the same idea in low relief: a field of embossed cells, the logo pressed into the surface rather than printed on it. Everything is held in one skin-tone matte material, so the line reads as clinical and bodily at the same time — closer to a medical device than to cosmetics. Produced as a full range: 150 ml pump bottle, 50 ml jar, folding cartons and a presentation poster.">
+      <span class="card__img"><img src="assets/cp_box.jpg" alt="CURSOD packaging range"></span>
+      <span class="card__meta"><span class="card__name">CURSOD — Medical Aesthetics Packaging</span><span class="card__year">2025</span></span>
+    </a>
+    <a class="card" href="#" data-name="牛油火锅" data-en="Butter Hotpot" data-year="2024" data-role="Packaging / Identity / Pixel Art" data-cat-name="Packaging" data-link="https://hiiibrand.com/winners/8a99d91009a14cb78ab783d88823ba30" data-linklabel="Hiiibrand Awards 2024 — Winner" data-gallery="assets/post_08a.jpg|assets/post_08b.jpg|assets/post_08c.jpg|assets/post_08e.jpg" data-desc="A packaging identity for a beef-tallow hotpot base, built out of a single pixel block. The marbled fat and muscle of rendered tallow become a dense, edible-looking pixel texture; the block repeats into a hexagonal grid on the pack, carries the brand name on its face, and scales down into a pattern for the poster series. Art direction, illustration and packaging in one system. Winner of the Hiiibrand Awards 2024.">
+      <span class="card__img"><img src="assets/post_08d.jpg" alt="Butter Hotpot"></span>
+      <span class="card__meta"><span class="card__name">Butter Hotpot</span><span class="card__year">2024</span></span>
+    </a>
+    <a class="card" href="#" data-name="来自澳门的声音" data-en="AR Sounds from Macao" data-year="2026" data-role="AR Card Deck / Illustration" data-cat-name="Packaging" data-gallery="assets/post_09b.jpg|assets/post_09c.jpg|assets/post_09d.jpg|assets/post_09e.jpg" data-desc="A boxed deck of AR cards for Macao: five illustrated maps of the city's districts, drawn in flat colour and simplified until they still read at card scale. Pointing a phone at a card brings up the district's soundscape — traffic, birds, water — so the pack works as a pocket archive of how the city sounds. Selected for the CIB10 National Illustration Biennale, free creation category.">
+      <span class="card__img"><img src="assets/post_09a.jpg" alt="AR Sounds from Macao"></span>
+      <span class="card__meta"><span class="card__name">AR Sounds from Macao</span><span class="card__year">2026</span></span>
+    </a>
+  </div>
+
+  <!-- logo 设计 -->
+  <div class="cv__grid" data-cat="logo" data-en="Logo Design" data-parent="graphic" data-subtitle="Graphic Design — Logo">
+    <a class="card" href="#" data-name="牛油火锅 logo" data-en="Butter Hotpot — Logo" data-year="2024" data-role="Identity / Mark &amp; Wordmark" data-cat-name="Logo Design" data-gallery="assets/lg_hotpot_b.jpg" data-medium="Pixel grid mark, monospaced wordmark" data-desc="A mark for a beef-tallow hotpot brand that refuses to draw a pot. The whole identity is one pixel block: four columns of squares holding the marbled fat and muscle of rendered tallow, warm at the top edge and burned dark underneath. The wordmark is set in a spaced monospaced face and locked under the block at a fixed distance, so the logo survives being stamped on a menu, cut into a sign or reduced to a favicon. Two versions exist — one where the block sits in a field of scattered pixel debris, one where it is clean — for use on packaging and on signage respectively.">
+      <span class="card__img"><img src="assets/lg_hotpot_a.jpg" alt="Butter Hotpot logo"></span>
+      <span class="card__meta"><span class="card__name">Butter Hotpot — Logo</span><span class="card__year">2024</span></span>
+    </a>
+    <a class="card" href="#" data-name="CURSOD logo" data-en="CURSOD — Mark" data-year="2025" data-role="Identity / Symbol" data-cat-name="Logo Design" data-gallery="assets/lg_cursod_b.jpg" data-medium="Vector symbol, solid and dot-matrix versions" data-desc="The symbol for CURSOD, a medical-aesthetics brand: a woman dancing on a petal, drawn as one continuous brush shape so the body, the arm and the petal are the same stroke. The imagery is deliberately un-clinical — petals for beauty, the dancer for energy and a healthy body, which is what the brand is actually selling. Two renderings share the same geometry: a solid magenta version for print and packaging, and a dot-matrix version that matches the cell motif of the packaging system and works at small sizes, on screen and in embroidery.">
+      <span class="card__img"><img src="assets/lg_cursod_a.jpg" alt="CURSOD mark"></span>
+      <span class="card__meta"><span class="card__name">CURSOD — Mark</span><span class="card__year">2025</span></span>
+    </a>
+  </div>
+
+  <!-- 海报设计 -->
+  <div class="cv__grid" data-cat="poster" data-en="Poster Design" data-parent="graphic" data-subtitle="Graphic Design — Poster">
+    <a class="card" href="#" data-name="你会AI我吗" data-en="Do You AI Me?" data-year="2026" data-role="Concept Poster / Digital Illustration" data-cat-name="Poster Design" data-desc="Commissioned by director Miao Shihan as the concept poster for a futuristic sci-fi drama about AI and family ethics — a “gentle cage” woven for an East Asian family, where control under the guise of love hides beneath data and algorithms. The image holds the mother and daughter's confrontation and embrace, the moment the “perfect illusion” is torn apart. Painted in Procreate with multiple layers and custom brushes; warm–cool contrast and hard geometric cuts against soft blending. The film received the University Special Attention Honor at the 2026 China Golden Rooster and Hundred Flowers Film Festival, and the poster is exhibited online and offline alongside it.">
+      <span class="card__img"><img src="assets/post_01.jpg" alt="Do You AI Me?"></span>
+      <span class="card__meta"><span class="card__name">Do You AI Me?</span><span class="card__year">2026</span></span>
+    </a>
+    <a class="card" href="#" data-name="乌龙山庄伯爵" data-en="Count of Wulong Mountain" data-year="2024" data-role="Illustrated Theatre Poster / Commission" data-cat-name="Poster Design" data-link="https://worldillustrationawards.com/projects/?award-year=2024&amp;award-list=longlist&amp;award-category=advertising&amp;award-type=new-talent" data-linklabel="World Illustration Awards 2024 — Longlist" data-desc="Created as a member of the Marketing Department of the Thin Circus Theatre Society at Macao Polytechnic University, to promote <i>The Count of Wulong Mountain</i> for Mandarin Drama Night 2024. The poster ran on the Theatre Leopard WeChat account and was printed and posted across the campus. Painted in Procreate with elements drawn from the script, lit like a detective working a case; refined in Photoshop and typeset in Illustrator. A tribute to detective films and painting. Commissioned by Wu Qianxun.">
+      <span class="card__img"><img src="assets/post_02.jpg" alt="Count of Wulong Mountain"></span>
+      <span class="card__meta"><span class="card__name">Count of Wulong Mountain</span><span class="card__year">2024</span></span>
+    </a>
+    <a class="card" href="#" data-name="无限" data-en="Infinity" data-year="2025" data-role="Key Visual / Drama Night Poster" data-cat-name="Poster Design" data-desc="Key visual for the Drama Night of the Thin Circus Theatre Society, Macao Polytechnic University. A roundabout dissolving into grassland, a red double-decker bus going nowhere, and the word 無限 rising out of the earth beneath a burning dusk sky — a painted loop about repetition, departure and the wish to keep going.">
+      <span class="card__img"><img src="assets/post_03.jpg" alt="Infinity"></span>
+      <span class="card__meta"><span class="card__name">Infinity</span><span class="card__year">2025</span></span>
+    </a>
+    <a class="card" href="#" data-name="爱" data-en="Love" data-year="2024" data-role="Illustration / Flat Vector" data-cat-name="Poster Design" data-desc="A flat-colour illustration of giant pandas and their keeper in a bamboo grove — a quiet domestic scene built from layered greens, soft shadows and small everyday objects scattered on the ground.">
+      <span class="card__img"><img src="assets/post_04.jpg" alt="Love"></span>
+      <span class="card__meta"><span class="card__name">Love</span><span class="card__year">2024</span></span>
+    </a>
+    <a class="card" href="#" data-name="元宇宙" data-en="Metaverse" data-year="2024" data-role="Isometric Illustration" data-cat-name="Poster Design" data-desc="An isometric city of stacked platforms and floating typography, drawn as a single continuous space: VR headsets, screens, cables and tiny figures moving between levels. Built in flat colour with a cold violet base and warm orange accents.">
+      <span class="card__img"><img src="assets/post_05.jpg" alt="Metaverse"></span>
+      <span class="card__meta"><span class="card__name">Metaverse</span><span class="card__year">2024</span></span>
+    </a>
+    <a class="card" href="#" data-name="I Want a Home If I Can" data-en="I Want a Home If I Can" data-year="2025" data-role="Set Design / Photography" data-cat-name="Poster Design" data-desc="A city built from cardboard boxes, toothpicks and moss, photographed on black — housing reduced to its most temporary materials, with a single yellow paper bird resting on one of the balconies.">
+      <span class="card__img"><img src="assets/post_06.jpg" alt="I Want a Home If I Can"></span>
+      <span class="card__meta"><span class="card__name">I Want a Home If I Can</span><span class="card__year">2025</span></span>
+    </a>
+    <a class="card" href="#" data-name="家庭的保护" data-en="Safety from the Family" data-year="2025" data-role="Social Poster / Illustration" data-cat-name="Poster Design" data-desc="Two figures shelter a foetus inside the outline of a house, walled in by a hand-drawn field of the word “attack”. Selected for the JAGDA International Student Poster Award 2025 and the International Student Social Poster Award, and published in the JAGDA 2025 catalogue.">
+      <span class="card__img"><img src="assets/post_07.jpg" alt="Safety from the Family"></span>
+      <span class="card__meta"><span class="card__name">Safety from the Family</span><span class="card__year">2025</span></span>
+    </a>
+    <a class="card" href="#" data-name="你看到了什么" data-en="What Do You See?" data-year="2025" data-role="Social Poster / Diptych" data-cat-name="Poster Design" data-gallery="assets/post_10b.jpg" data-desc="A two-part social poster built on the same close-up of an eye. In the first, the iris holds a pigeon; in the second, smoking rubble. The line “WHAT DO YOU SEE?” is printed across the lid in both versions, and the work refuses to answer it — the same gaze can be read as peace or as war.">
+      <span class="card__img"><img src="assets/post_10a.jpg" alt="What Do You See?"></span>
+      <span class="card__meta"><span class="card__name">What Do You See?</span><span class="card__year">2025</span></span>
+    </a>
+  </div>
+
+  <!-- 游戏开发 -->
+  <div class="cv__grid" data-cat="game" data-en="Game Design">
+    <a class="card" href="#" data-name="别让大鹅逮住你" data-en="Don't Let the Big Goose Catch You" data-year="2026" data-role="VR Game · Concept, Level, Enemy AI &amp; Build" data-cat-name="Game Design" data-tpl="goose" data-medium="Unity, C#, NavMesh AI, Animator state machine, FMOD, Meta Quest 2/3" data-credit="Rookie Awards 2026 — Immersive Media · Macao Polytechnic University" data-link="https://www.therookies.co/entries/46259" data-linklabel="The Rookies — entry 46259" data-desc="A VR escape game played at the height of a child. Lin Xi wakes inside her own childhood home with the proportions slightly wrong — corridors too narrow, ceilings too low, furniture built for someone larger — and something white and enormous is walking the same halls. Collect the memory fragments, find the keys, and get out before the goose catches you. <i>Team project — Li Yang 李飏, Zheng Qiao 郑乔, Chen Nuo 陈诺, Cui Zhuque 崔朱雀.</i>">
+      <span class="card__img"><img src="assets/gs_cover.jpg" alt="Don't Let the Big Goose Catch You"></span>
+      <span class="card__meta"><span class="card__name">Don't Let the Big Goose Catch You</span><span class="card__year">2026</span></span>
+    </a>
+    <a class="card" href="#" data-name="澳门声音拼图" data-en="Sounds from Macao — AR Puzzle" data-year="2026" data-role="AR Puzzle / Interaction, Illustration &amp; Build" data-cat-name="Game Design" data-tpl="ar" data-medium="Unity, AR Foundation, printed puzzle cards, phone-on-stand tracking" data-credit="Digital Media — Macao Polytechnic University, 2026" data-link="https://youtu.be/0KgmvNwlHgY" data-linklabel="Watch the demo film" data-desc="A jigsaw played on a tabletop. Six printed cards of Macao's districts are pushed together by hand; a phone on a stand watches the table and, as the pieces align, lifts the city off the paper in 3D — blocks, trees, traffic and rooftops rising out of the printed map. Complete a district and its landmark leans in with a short note and the sound of that part of the city.">
+      <span class="card__img"><img src="assets/ar_cover.jpg" alt="Sounds from Macao — AR Puzzle"></span>
+      <span class="card__meta"><span class="card__name">Sounds from Macao — AR Puzzle</span><span class="card__year">2026</span></span>
+    </a>
+    <a class="card" href="#" data-name="童心" data-en="Childlike Innocence" data-year="2025" data-role="First-person Game / Level, UI, Systems &amp; Build" data-cat-name="Game Design" data-tpl="ci" data-medium="Unity 2021, C#, Maya, Substance, Blender, Mixamo, Suno, FMOD" data-credit="Game Production — final project, Macao Polytechnic University, 2025" data-link="https://youtu.be/1n6LTRm8pPo" data-linklabel="Watch the game film" data-desc="Amy grew up and left her teddy bears in a corner of the room. The toys she abandoned turned lonely, then angry, and now they have locked her inside a dark villa. A first-person game in two levels: 100% of the models built from scratch, a squad of patrol enemies, a boss bear, particle weapons and a full audio pass — built solo in Unity as a final project.">
+      <span class="card__img"><img src="assets/ci_cover.jpg" alt="Childlike Innocence"></span>
+      <span class="card__meta"><span class="card__name">Childlike Innocence 童心</span><span class="card__year">2025</span></span>
+    </a>
+    <a class="card" href="#" data-name="天堂之心 2.0" data-en="Heart of Paradise 2.0" data-year="2024" data-role="Board Game / Concept, Systems, Dice, Art Direction &amp; Prototype" data-cat-name="Game Design" data-tpl="paradise" data-medium="Printed board, 3 custom dice, 150+ cards, 4 pawns, paper prototype" data-credit="Game Planning — mid-term project, Macao Polytechnic University, 2024" data-desc="A cat-themed board game with a hidden traitor. Kittens race across a map of grassland, forest, volcano and cave to seize the Heart of Paradise — except one of them is the Exploding Cat, carrying a bomb card it has to hand off before anyone reaches the finish line. 3–4 players, 14 and up, 30–40 minutes. Designed, drawn and prototyped solo, then cut from 1.0 to 2.0 after seven playtest problems.">
+      <span class="card__img"><img src="assets/bg_board.jpg" alt="Heart of Paradise 2.0"></span>
+      <span class="card__meta"><span class="card__name">Heart of Paradise 2.0</span><span class="card__year">2024</span></span>
+    </a>
+  </div>
+
+  <!-- 互动装置 -->
+  <div class="cv__grid" data-cat="installation" data-en="Installation">
+    <a class="card" href="#" data-name="果冻之声" data-en="Sounds from Jelly" data-year="2026" data-role="Concept, Interaction Design, Hardware &amp; Build" data-cat-name="互动装置" data-tpl="jelly" data-medium="Jelly, paper plates, capacitive touch sensors, Arduino, MP3 module, speakers, projector" data-credit="Media Arts Student Showcase — Macao Polytechnic University, 2026" data-link="https://www.therookies.co/entries/45573" data-linklabel="The Rookies — Immersive Media entry" data-desc="A tabletop instrument made of dessert. Eight plates of coloured jelly sit under a desk lamp; touch one with a finger or a spoon and the room answers — a note, a held tone, a small creature crawling across the wall behind you. The work turns the first contact a child has with music back into something edible, wet and slightly forbidden.">
+      <span class="card__img"><img src="assets/jelly_01_hero.jpg" alt="Sounds from Jelly"></span>
+      <span class="card__meta"><span class="card__name">Sounds from Jelly</span><span class="card__year">2026</span></span>
+    </a>
+    <a class="card" href="#" data-name="这是什么" data-en="What Is This?" data-year="2026" data-role="Concept, Visuals, Real-time Build — team of three" data-cat-name="互动装置" data-tpl="whatisthis" data-medium="TouchDesigner, MediaPipe hand tracking, photogrammetry, Gaussian splatting" data-credit="MAWS4101 Digital Media — Macao Polytechnic University, 2026" data-link="https://youtu.be/7qxdrSM24AM" data-linklabel="Watch the project film" data-desc="A wall-sized children's drawing that answers your hand. At rest it is crayon: an elephant, a horse, a worm, a sausage dog. Open your palm and it wakes; close your fist over an animal and it falls apart into particles, then rebuilds itself as the playground equipment it always was underneath. <i>Team project — Li Yang 李飏, Ding Jialing 丁嘉龄, Wang Ruotian 王若湉.</i>">
+      <span class="card__img"><img src="assets/wti_12_cover.jpg" alt="What Is This?"></span>
+      <span class="card__meta"><span class="card__name">What Is This?</span><span class="card__year">2026</span></span>
+    </a>
+    <a class="card" href="#" data-name="海洋之声" data-en="Sounds from the Ocean" data-year="2024" data-role="Concept, Code, Sound &amp; Spatial Design" data-cat-name="互动装置" data-tpl="ocean" data-medium="Processing, webcam tracking, particle systems, sound design, exhibition design" data-credit="Processing — final project, Macao Polytechnic University, 2024" data-link="https://youtu.be/T_WG-wCuWu4" data-linklabel="Watch the project film" data-desc="A dark room, a wall of water. Orcas, whales, a turtle and a jellyfish arrive out of a field of particles and come apart again the moment you get close — the sea as something that keeps re-forming rather than something you can hold. A camera reads whoever steps into the room, and the animal on the wall answers with its own voice. Built in Processing as a study of how to show a species that is still here, and only just.">
+      <span class="card__img"><img src="assets/sfo_cover.jpg" alt="Sounds from the Ocean"></span>
+      <span class="card__meta"><span class="card__name">Sounds from the Ocean</span><span class="card__year">2024</span></span>
+    </a>
+    <a class="card" href="#" data-name="涂鸦王国挑战赛" data-en="Graffiti Kingdom Challenge" data-role="Projection Mapping / Concept, Visual System, Interaction &amp; On-site Calibration — team of four" data-cat-name="Installation" data-tpl="ktk" data-medium="TouchDesigner, MadMapper, ZigSim (OSC over Wi-Fi), Maya, After Effects, cardboard architecture, projector" data-credit="Projection Mapping — group project, Macao Polytechnic University" data-link="https://youtu.be/MJxHda_bRvk" data-linklabel="Watch the installation film" data-desc="An interactive projection-mapping game played on a white cardboard town. A phone becomes the brush: tilt and touch it, and a live stroke of light is painted across the walls, roofs and gables, mapped so the colour wraps the corners instead of sliding over them. Two modes — a 20-second challenge where the whole model has to be covered before the countdown ends, and a free mode where several phones draw at once on the same canvas. <i>Team project — Li Yang 李飏, Ma Shengxuan 马晟轩, Cai Jinyuan 蔡锦源, Zhang Zihuan 张紫桓.</i>">
+      <span class="card__img"><img src="assets/ktk_01.jpg" alt="Graffiti Kingdom Challenge"></span>
+      <span class="card__meta"><span class="card__name">Graffiti Kingdom Challenge</span></span>
+    </a>
+  </div>
+
+  <!-- 动画 -->
+  <div class="cv__grid" data-cat="animation" data-en="Animation">
+    <a class="card" href="#" data-name="玩具拉力赛" data-en="RAMPAGE RALLY — Toy Story" data-year="2025" data-role="3D Animation / Blender" data-cat-name="Animation" data-video="iiCIGheoBjM" data-link="https://youtu.be/iiCIGheoBjM" data-linklabel="Watch on YouTube" data-desc="A short film built around a toy car — “a condensed image of childhood, a launching pad for dreams”. A child's room becomes a racetrack: wooden blocks stack into a skyline, a plush car takes the corner, plastic animals watch from the shelves. Modelled, lit and rendered in Blender, submitted to the 3D Community Challenge (10th &amp; 11th edition).">
+      <span class="card__img"><img src="assets/anim_01.jpg" alt="RAMPAGE RALLY — Toy Story"></span>
+      <span class="card__meta"><span class="card__name">RAMPAGE RALLY — Toy Story</span><span class="card__year">2025</span></span>
+    </a>
+    <a class="card" href="#" data-name="山旅人" data-en="Chasm's Call — Mountain Traveler" data-year="2025" data-role="3D Environment / Character" data-cat-name="Animation" data-video="kDZi4S_25nc" data-link="https://youtu.be/kDZi4S_25nc" data-linklabel="Watch on YouTube" data-desc="Entry for the 10th World 3D Render Challenge (Chasm's Call), made in about two weeks. A climber hangs from a rope bridge between limestone cliffs, backlit by dust and jungle light; the scene went through three major revisions before the character and the story behind the frame made sense. Maya and Blender for modelling, Substance for textures, After Effects for compositing, rendered on Renderbus.">
+      <span class="card__img"><img src="assets/anim_02.jpg" alt="Chasm's Call — Mountain Traveler"></span>
+      <span class="card__meta"><span class="card__name">Chasm's Call — Mountain Traveler</span><span class="card__year">2025</span></span>
+    </a>
+    <a class="card" href="#" data-name="厨房里的秘密世界" data-en="The Secret World in the Kitchen" data-year="2026" data-role="3D Animation / Blender" data-cat-name="Animation" data-video="3aexgUjf6HY" data-link="https://www.renderbus.com/rc2026.html" data-linklabel="Renderbus Render Animation Competition 2026 — Third Prize" data-desc="Warm sunlight spills into a kitchen and colourful toys are scattered across the table — her own secret world, full of curiosity and imagination. A short animation about the purest moments of childhood: simple, warm, and still full of dreams. Modelled and rendered in Blender; awarded Third Prize in the Renderbus Render Animation Competition 2026.">
+      <span class="card__img"><img src="assets/anim_03.jpg" alt="The Secret World in the Kitchen"></span>
+      <span class="card__meta"><span class="card__name">The Secret World in the Kitchen</span><span class="card__year">2026</span></span>
+    </a>
+    <a class="card" href="#" data-name="社交媒体动效" data-en="Social Media Motion Set" data-year="2026" data-role="2D Motion Design / After Effects" data-cat-name="Animation" data-video="Gz8UFELiyE8" data-gallery="assets/anim_04b.jpg|assets/anim_04c.jpg|assets/anim_04d.jpg" data-link="https://youtu.be/Gz8UFELiyE8" data-linklabel="Watch on YouTube" data-desc="A set of short 2D motion pieces made in After Effects: a birthday card that assembles itself out of balloons, confetti and paper letters; an RGB-split glitch frame; a social-media interface where a homework post collects its likes; and a grid of glowing line icons that breathes in and out. Built for social feeds — square-cropped, loopable, and readable with the sound off.">
+      <span class="card__img"><img src="assets/anim_04a.jpg" alt="Social Media Motion Set"></span>
+      <span class="card__meta"><span class="card__name">Social Media Motion Set</span><span class="card__year">2026</span></span>
+    </a>
+    <a class="card" href="#" data-name="你好" data-en="Hello" data-year="2026" data-role="2D Animation / After Effects" data-cat-name="Animation" data-video="GdT6BuqThvk" data-gallery="assets/anim_05b.jpg|assets/anim_05c.jpg|assets/anim_05d.jpg|assets/anim_05e.jpg" data-link="https://youtu.be/GdT6BuqThvk" data-linklabel="Watch on YouTube" data-desc="A typographic short in which the word “Hello” is drawn as a continuous paper ribbon and travels through a paper-cut world — a forest in autumn, a sunrise over layered hills, a night sky where a jellyfish nebula drifts by, and finally an underwater reef. A small traveller with a blue backpack walks through every scene, following the letterform as it unfolds.">
+      <span class="card__img"><img src="assets/anim_05a.jpg" alt="Hello"></span>
+      <span class="card__meta"><span class="card__name">Hello</span><span class="card__year">2026</span></span>
+    </a>
+  </div>
+
+  <!-- 实验艺术 -->
+  <div class="cv__grid" data-cat="experimental" data-en="Experimental Art">
+    <a class="card" href="#" data-name="筹码寻踪" data-en="Chasing Chips" data-year="2026" data-role="VR Experience · Team Leader" data-cat-name="Experimental Art" data-video="5tmryPvnYc8" data-gallery="assets/exp_01b.jpg|assets/exp_01c.jpg|assets/exp_01d.jpg|assets/exp_01e.jpg" data-link="https://youtu.be/5tmryPvnYc8" data-linklabel="Watch on YouTube" data-desc="A VR piece that uses the headset as a way of crossing distance. The player is dropped into Macao and asked to look for casino chips; the search routes them through the city's historic sites and its contemporary landmarks one after another — the Golden Lotus, the façades around the Senado Square, the inside of a casino floor — each modelled and lit closely enough to stand and look at. Sound carries the rest of the place: the bell of A-Ma Temple, the street voices of the square, the shuffle of cards indoors. Compared with a photograph, an exploratory walk like this lets someone who cannot travel remember a city through movement and listening rather than through a single frame. <i>Team project — Li Yang (team leader), Ma Shengxuan, Cai Jinyuan, Zhang Zihuan.</i>">
+      <span class="card__img"><img src="assets/exp_01a.jpg" alt="Chasing Chips"></span>
+      <span class="card__meta"><span class="card__name">Chasing Chips</span><span class="card__year">2026</span></span>
+    </a>
+    <a class="card" href="#" data-name="欲望的消化系统" data-en="The Digestive System of Desire" data-year="2026" data-role="3D / Experimental Film" data-cat-name="Experimental Art" data-video="K17QO4FJLjw" data-gallery="assets/exp_02a.jpg|assets/exp_02b.jpg|assets/exp_02c.jpg" data-link="https://youtu.be/K17QO4FJLjw" data-linklabel="Watch on YouTube" data-desc="Macao's postboxes are painted red and printed with the Correios de Macao mark; here the slot has been replaced by a mouth. It is always open, swallowing whatever is pushed through it, endlessly and greedily. The work makes the act of posting literal: dropping a letter is not delivery but the transfer of an inner weight into an unknown void — desire itself, hollow and unfillable. The lips are the soul of the piece and the centre of the contradiction the postbox carries: we are devoted to the gesture of sending and have no control over what happens after it leaves the fingertips. The moment the letter is released it enters a vast, silent digestive system, looping forever without satisfaction. This is not the postbox turning strange; it is desire becoming visible.">
+      <span class="card__img"><img src="assets/exp_02a.jpg" alt="The Digestive System of Desire"></span>
+      <span class="card__meta"><span class="card__name">The Digestive System of Desire</span><span class="card__year">2026</span></span>
+    </a>
+  </div>
+
+  <!-- 3D 模型 -->
+  <div class="cv__grid" data-cat="threed" data-en="3D Model">
+    <a class="card" href="#" data-name="一隅" data-en="Corner Room" data-role="Interior modelling, lighting study, render" data-cat-name="3D Model" data-gallery="assets/md1_c.jpg|assets/md1_a.jpg" data-medium="Maya, Arnold — polygonal modelling, three-point lighting, three render passes" data-desc="A single corner of a flat: sofa, side cabinet, bookshelf, lamp, a window onto nothing. Modelled in Maya as a lighting exercise — the same geometry rendered as a clay model, then in daylight, then at night with the lamp and one candle as the only sources. The room barely changes; what changes is how much of it you are still allowed to see.">
+      <span class="card__img"><img src="assets/md1_b.jpg" alt="Corner Room"></span>
+      <span class="card__meta"><span class="card__name">Corner Room</span></span>
+    </a>
+    <a class="card" href="#" data-name="书房" data-en="Reading Corner" data-role="Interior modelling, look development, render" data-cat-name="3D Model" data-gallery="assets/md2_a.jpg|assets/md2_c.jpg" data-medium="Maya, Arnold — hard-surface props, pastel palette, clay / night / day passes" data-desc="A reading corner built from one armchair, a bookshelf, a stool and a stack of books left on the floor. Every prop is a separate model — the record player, the clock, the radio, the boxes on the shelf — so the room can be re-dressed rather than rebuilt. Three passes again: clay, night, and a daylight version that commits to a pastel palette of mint, blush and warm wood.">
+      <span class="card__img"><img src="assets/md2_b.jpg" alt="Reading Corner"></span>
+      <span class="card__meta"><span class="card__name">Reading Corner</span></span>
+    </a>
+    <a class="card" href="#" data-name="罗马 25" data-en="ROMA 25 — Printed Diorama" data-year="2024" data-role="Diorama design, 3D modelling, resin printing, assembly" data-cat-name="3D Model" data-gallery="assets/md3_a.jpg|assets/md3_b.jpg|assets/md3_d.jpg|assets/md3_e.jpg|assets/md3_f.jpg" data-medium="3ds Max, white resin, FDM/SLA printing, hand cleaning" data-desc="A souvenir diorama on a round plinth: two storeys of Roman arcade, a legionary with a spear, a supply truck and a signboard reading 25 周年. Built in 3ds Max as one printable assembly, then printed in white resin and cleaned by hand — no paint, so the arches, the roof tiles and the figure have to survive on geometry and light alone. Tested at table distance, which is how a souvenir is actually looked at.">
+      <span class="card__img"><img src="assets/md3_c.jpg" alt="ROMA 25 printed diorama"></span>
+      <span class="card__meta"><span class="card__name">ROMA 25 — Printed Diorama</span><span class="card__year">2024</span></span>
+    </a>
+    <a class="card" href="#" data-name="老街" data-en="Old Town" data-role="Environment modelling, texturing, camera, render" data-cat-name="3D Model" data-gallery="assets/md4_02.jpg|assets/md4_03.jpg|assets/md4_04.jpg|assets/md4_05.jpg|assets/md4_06.jpg|assets/md4_07.jpg|assets/md4_08.jpg|assets/md4_09.jpg|assets/md4_10.jpg|assets/md4_11.jpg|assets/md4_12.jpg|assets/md4_13.jpg|assets/md4_14.jpg" data-medium="Maya, Arnold — modular shophouses, tile and stone-paving materials, camera sequence" data-desc="A street of Chinese shophouses around a stone-paved square, built as a game-ready environment and then shot as a short camera move through it. Roof tiles, lattice windows, market stalls, awnings and lamps are modelled as modules so the block can extend without new work; the sequence goes from a bare clay pass to the finished street, low sun through the roofs.">
+      <span class="card__img"><img src="assets/md4_01.jpg" alt="Old Town environment"></span>
+      <span class="card__meta"><span class="card__name">Old Town</span></span>
+    </a>
+    <a class="card" href="#" data-name="羽" data-en="Feather — Tie Clip" data-role="Jewellery design, 3D modelling, material and render" data-cat-name="3D Model" data-gallery="assets/md5_b.jpg|assets/md5_c.jpg|assets/md5_d.jpg|assets/md5_e.jpg" data-medium="3ds Max — hard-surface modelling, engraved filigree, emerald and gold materials" data-desc="A tie clip built around the wing of the black-faced spoonbill, the bird Macau treats as its own. The wing is the body of the clip; the small feathers are drawn as leaves, so the piece reads as both plumage and foliage, and the green stones scattered across the wing stand in for the light coming off the feathers in sun. Modelled in 3ds Max, with the filigree engraved as geometry rather than mapped, so the piece would hold up if it were cast.">
+      <span class="card__img"><img src="assets/md5_a.jpg" alt="Feather tie clip"></span>
+      <span class="card__meta"><span class="card__name">Feather — Tie Clip</span></span>
+    </a>
+  </div>
+
+  <!-- 影视制作 -->
+  <div class="cv__grid" data-cat="video" data-en="Film &amp; Video">
+    <a class="card" href="#" data-name="隔壁那盆" data-en="The Plant Next Door" data-year="2026" data-role="Live Action + AI Hybrid / Direction, AI Generation, Compositing" data-cat-name="Film &amp; Video" data-ar="169" data-gallery="assets/fl_02.jpg|assets/fl_03.jpg|assets/fl_04.jpg" data-link="https://youtu.be/RHeZtxR4c1I" data-linklabel="Watch on YouTube" data-medium="Live action on blue screen, ComfyUI (img2img + image-to-video), compositing" data-desc="A short film set in a world where plants can be reshaped by magic — growing something impossible is a way of showing off, and a rooftop becomes the arena for a plant duel between two neighbours. Shot on a real rooftop against a blue screen, then rebuilt shot by shot: plates generated in ComfyUI, live-action footage keyed and composited into AI scenes, and img2img plus image-to-video passes for the fight itself. Three ways of making in one film — pure AI, pure live action, and the two glued together — cut to a single rhythm.">
+      <span class="card__img"><img src="assets/fl_01.jpg" alt="The Plant Next Door"></span>
+      <span class="card__meta"><span class="card__name">The Plant Next Door</span><span class="card__year">2026</span></span>
+    </a>
+    <a class="card" href="#" data-name="梦境赛场" data-en="Dream Arena" data-role="Live Action / Direction, Editing, After Effects" data-cat-name="Film &amp; Video" data-ar="169" data-gallery="assets/dr_02.jpg" data-link="https://youtu.be/qqY3sEWBUuA" data-linklabel="Watch on YouTube" data-medium="Live action camera, After Effects — titles, compositing, grade" data-desc="A live-action short — every frame shot for real, then finished entirely in After Effects: titles, compositing, grade and motion graphics all built in post. No AI in the pipeline: the images are real, and whatever is unreal about them is made afterwards, edit by edit.">
+      <span class="card__img"><img src="assets/dr_01.jpg" alt="Dream Arena"></span>
+      <span class="card__meta"><span class="card__name">Dream Arena</span></span>
+    </a>
+  </div>
+
+  <!-- 研究 -->
+  <div class="cv__grid cv__list" data-cat="research" data-en="Research">
+    <div class="rs">
+      <button class="rs__row" type="button" aria-expanded="false">
+        <span class="rs__y">2026</span>
+        <span class="rs__t">AquaDuet: Transforming Instrument Sounds into a Shared Marine World</span>
+        <span class="rs__meta">First author · with Yinzi Yi &amp; Zhuxin Liu</span>
+        <span class="rs__tag">In progress</span>
+      </button>
+      <div class="rs__body" hidden>
+        <dl class="rs__facts">
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Role</dt><dd>First author</dd></div>
+          <div><dt>Collaborators</dt><dd>Yinzi Yi, Zhuxin Liu</dd></div>
+          <div><dt>Status</dt><dd>In progress</dd></div>
+        </dl>
+        <p class="rs__note">Sound and interaction research in development — a system that reads live instrument input and translates it into a shared marine environment, so that several players hear one another as a single body of water rather than as separate tracks.</p>
+      </div>
+    </div>
+  </div>
+  <!-- 毕业设计 -->
+  <div class="cv__grid cv__list" data-cat="grad" data-en="Graduation Project" data-count="In Progress">
+    <div class="grad">
+      <div class="grad__bg" aria-hidden="true"></div>
+      <div class="grad__in">
+        <div class="grad__top">
+          <span class="grad__tag">In progress</span>
+          <span class="grad__meta">Graduation Project · Macao Polytechnic University · 2027</span>
+        </div>
+        <h3 class="grad__title">動態澳門山水長卷<span class="grad__titleen">The Dynamic Panorama of Macao</span></h3>
+        <p class="grad__lede">A study of self-visual feedback in iterative image generation: how a generative AI model re-reads its own output, and what that loop does to a 19th-century painted panorama of Macao when it is turned into a moving scroll.</p>
+
+        <figure class="grad__poster">
+          <a href="assets/grad_poster.jpg" target="_blank" rel="noopener"><img src="assets/grad_poster.jpg" alt="Academic poster — The Dynamic Panorama of Macao"></a>
+          <figcaption>Academic poster — 動態澳門山水長卷：生成式AI迭代圖像生成中的自我視覺回饋機制研究</figcaption>
+        </figure>
+
+        <div class="grad__licence">
+          <div class="grad__logos">
+            <img src="assets/grad_hkmm.png" alt="Hong Kong Maritime Museum">
+            <img src="assets/grad_mpu.png" alt="Macao Polytechnic University">
+          </div>
+          <div class="grad__lictext">
+            <p class="grad__liczh">香港海事博物館藏品已正式授權為本畢設使用</p>
+            <p class="grad__licen">Collection of Hong Kong Maritime Museum</p>
+            <p class="grad__disc">免責聲明：香港海事博物館對任何源自、関聯或傳播與本館展品相關之AI生成圖片、影片或其他數碼內容，概不承擔任何法律責任或賠償責任。</p>
+            <p class="grad__discen">Disclaimer: The Hong Kong Maritime Museum accepts no legal liability or responsibility for any AI-generated images, videos or other digital content derived from, associated with, or disseminated in connection with its collection.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 作品集（暂不开放） -->
+  <div class="cv__grid cv__list" data-cat="portfolio" data-en="Portfolio" data-count="Not yet open">
+    <div class="cv__soon">
+      <div class="cv__soon__h">Not open yet.</div>
+      <p class="cv__soon__p">Selected works — 2027 intake portfolio. This section is still being assembled and will open here.</p>
+    </div>
+  </div>
+
+  <footer class="ft">
+    <div class="ft__rule"></div>
+    <a class="ft__mail" href="mailto:leonliyanglab@outlook.com">LEONLIYANGLAB@OUTLOOK.COM</a>
+    <div class="ft__row">
+      <span>© 2026 Li Yang</span>
+      <span>Set in Archivo &amp; IBM Plex Mono</span>
+      <span>Music — Bensound.com</span>
+      <span>Macau — 22°11′N 113°32′E</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= 项目详情 ================= -->
+<div class="page" id="detailview">
+  <div class="bar">
+    <button id="dtBack">← Back</button>
+    <span class="bar__mid" id="dtCat">Category</span>
+    <span id="dtIdx">01 / 04</span>
+  </div>
+  <div class="dt">
+    <div class="dt__hero" id="dtHero">
+      <img id="dtImg" src="assets/type.jpg" alt="">
+      <div class="dt__video" id="dtVideo" hidden><iframe id="dtIframe" src="" title="Project film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </div>
+    <div class="dt__head">
+      <h2 class="dt__title" id="dtTitle">Title</h2>
+      <p class="dt__sub" id="dtSub"></p>
+    </div>
+    <div class="dt__cols">
+      <dl class="dt__facts" id="dtFacts"></dl>
+      <div>
+        <p class="dt__desc" id="dtDesc"></p>
+        <a class="dt__link" id="dtLink" href="#" target="_blank" rel="noopener" hidden>View project ↗</a>
+      </div>
+    </div>
+    <div class="dtx" id="dtRich"></div>
+    <div class="dt__nav">
+      <button id="dtPrev">← Prev</button>
+      <button id="dtNext">Next →</button>
+    </div>
+  </div>
+  <footer class="ft">
+    <div class="ft__rule"></div>
+    <a class="ft__mail" href="mailto:leonliyanglab@outlook.com">LEONLIYANGLAB@OUTLOOK.COM</a>
+    <div class="ft__row"><span>© 2026 Li Yang</span><span>Music — Bensound.com</span><span>Macau</span></div>
+  </footer>
+</div>
+
+<!-- ============ 作品深页模板：Sounds from Jelly ============ -->
+<template id="tpl-jelly">
+  <section class="dtx__sec">
+    <span class="dtx__num">01 — The brief</span>
+    <h3 class="dtx__h">A first instrument you are allowed to eat</h3>
+    <p class="dtx__p">Before sound becomes music it is something you touch. But by the time a child is five, the first instrument they are handed is usually a rectangle: an app with eight coloured keys, a screen that rewards the right tap. The ear is trained, and everything else is switched off.</p>
+    <p class="dtx__p"><b>Sounds from Jelly</b> takes the opposite route. Its interface is dessert — eight plates of coloured jelly under a desk lamp, spaced out like notes on a stave. You press one with a finger, or poke it with a fork, and the room answers: a note, a held tone, a small creature crawling across the wall behind you. Nothing on the table looks like a device, and nothing needs to be explained before it can be played.</p>
+  </section>
+
+  <section class="dtx__sec">
+    <span class="dtx__num">02 — Why jelly</span>
+    <h3 class="dtx__h">Water, colour and the one thing children are told not to touch</h3>
+    <p class="dtx__p">Jelly is the rare material that already behaves like an invitation. It wobbles when the table is knocked, it holds the lamp's light, and it is the dessert a child is most often told to leave alone. It also happens to be full of water, which means it conducts — a finger on the surface closes a circuit without a single visible wire.</p>
+    <p class="dtx__p">So the object that carries the interaction is also the object that gets eaten, smells of fruit, and changes shape as the evening goes on. Touch, smell, taste and hearing arrive through the same gesture instead of being separated into an interface and its content.</p>
+    <figure class="dtx__fig">
+      <img src="assets/jelly_07_char.jpg" alt="Six jelly characters with eyes — square, triangle, circle, oval, hexagon and star">
+      <figcaption class="dtx__cap">Character study — six jelly bodies (square, triangle, circle, oval, hexagon, star), each drawn with a pair of eyes so that a shape on the wall can be read as a creature rather than a graphic.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <span class="dtx__num">03 — Research</span>
+    <h3 class="dtx__h">Four columns: insight, problem, opportunity, impact</h3>
+    <p class="dtx__p">The project began as a study of early childhood music education. Classroom observation and conversations with teachers kept returning to the same gap: hearing is trained intensively, while touch, smell and taste are treated as distractions to be removed before the lesson starts. The interface was the problem — abstract notation and flat buttons ask a five-year-old to translate before they can listen.</p>
+    <p class="dtx__p">The board below set that argument out, then turned it into a brief: build the lesson around a material the child already wants to handle, let the sound come out of the material itself, and give the child something to watch while they listen.</p>
+    <figure class="dtx__fig dtx__fig--center" style="max-width:min(980px,100%)">
+      <img src="assets/jelly_09_board.jpg" alt="Research board — insights, problem, opportunity and impact applied to early childhood music education">
+      <figcaption class="dtx__cap">The board that fixed the brief — hearing trained alone, touch and sight left out; jelly as the interactive surface; the bug on screen as the reward for listening.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <span class="dtx__num">04 — The instrument</span>
+    <h3 class="dtx__h">Eight plates, one smiley bell</h3>
+    <p class="dtx__p">Each jelly sits on its own paper plate above a capacitive touch sensor. The sensor is hidden under the plate, so the only thing the player sees is dessert; the water in the jelly carries the touch through. An Arduino scans the eight pads, and an MP3 module plays the note assigned to each one — low and round for the dark red, high and thin for the yellow.</p>
+    <p class="dtx__p">At the same time the sensor values are sent to a sketch running on a laptop. Every touch draws: a line leaves the creature, an arrow turns, a cluster of dots gathers at the edge of the projection. Nothing is erased between players, so the wall slowly fills with the traces of everyone who has pressed a jelly that evening — a score written by the audience rather than by the composer. The yellow service bell in the middle is the only control: press it and the wall is wiped clean.</p>
+    <figure class="dtx__fig">
+      <img src="assets/jelly_06_proj.jpg" alt="Projection of coloured lines and arrows above the jelly table">
+      <figcaption class="dtx__cap">The projection accumulates: pink and grey paths, arrows and small marks, each one left behind by a touch on the table below.</figcaption>
+    </figure>
+    <div class="dtx__two">
+      <figure class="dtx__fig">
+        <img src="assets/jelly_04_bell.jpg" alt="Yellow smiley service bell between a spoon and a fork">
+        <figcaption class="dtx__cap">The bell is the reset — the one piece of hardware allowed to look like hardware.</figcaption>
+      </figure>
+      <figure class="dtx__fig">
+        <img src="assets/jelly_05_hand.jpg" alt="A hand hovering over a plate of orange jelly">
+        <figcaption class="dtx__cap">A hand approaching the plate: the circuit closes before the jelly is actually pressed.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <span class="dtx__num">05 — Build</span>
+    <h3 class="dtx__h">What is under the table</h3>
+    <p class="dtx__p">The electronics are deliberately ordinary: an Arduino board, a breadboard, eight capacitive touch sensors, an MP3 module with a TF card of single notes, a small speaker, and enough jumper wire to reach every plate. The whole rig fits under the plinth, with one USB cable running to the laptop that drives the projection.</p>
+    <figure class="dtx__fig">
+      <img src="assets/jelly_10_comp.jpg" alt="Component list — Arduino board, breadboard, MP3 module, speaker, touch sensors, cables, TF card, jump wires">
+      <figcaption class="dtx__cap">Bill of materials — Arduino development board, breadboard, VoiceBox MP3 module, speaker, capacitive touch sensors, data cable, TF card, DuPont wires.</figcaption>
+    </figure>
+    <figure class="dtx__fig dtx__fig--center">
+      <img src="assets/jelly_11_wire.png" alt="Wiring diagram for the jelly installation">
+      <figcaption class="dtx__cap">Wiring diagram — sensor pads on one side, MP3 module and speaker on the other.</figcaption>
+    </figure>
+    <figure class="dtx__fig">
+      <img src="assets/jelly_12_build.jpg" alt="Breadboard with jumper wires and speaker during assembly">
+      <figcaption class="dtx__cap">Assembly — the same circuit on the bench, before it disappeared under the plinth.</figcaption>
+    </figure>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/jelly_13_gen.jpg" alt="Generative drawing made of coloured paths, arrows and small marks">
+      <figcaption class="dtx__cap">The projected drawing at full density — hundreds of touches layered into one image, with the small eyes of the creatures still visible at the ends of the lines.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <span class="dtx__num">06 — In the room</span>
+    <h3 class="dtx__h">Two people, four hands, one plate each</h3>
+    <p class="dtx__p">The piece only really starts when more than one person plays it. Because the plates are close together, hands arrive at the same time, reach across each other, and the drawing on the wall turns into a record of that negotiation — who waited, who went first, who kept pressing the same jelly.</p>
+    <div class="dtx__three">
+      <figure class="dtx__fig">
+        <img src="assets/jelly_02_table.jpg" alt="Jelly table lit by a desk lamp">
+        <figcaption class="dtx__cap">Table lit from one side; the shadows of the plates are part of the score.</figcaption>
+      </figure>
+      <figure class="dtx__fig">
+        <img src="assets/jelly_03_flat.jpg" alt="Overhead view of eight plates of jelly around a smiley bell">
+        <figcaption class="dtx__cap">Eight plates arranged around the bell — colour carries pitch, spacing carries rhythm.</figcaption>
+      </figure>
+      <figure class="dtx__fig">
+        <img src="assets/jelly_17_people.jpg" alt="Visitors reaching for the jelly">
+        <figcaption class="dtx__cap">Two visitors playing at once, with the projection growing behind them.</figcaption>
+      </figure>
+    </div>
+    <figure class="dtx__fig">
+      <img src="assets/jelly_14_exh.jpg" alt="Installation in the exhibition hall with visitors around it">
+      <figcaption class="dtx__cap">Media Arts Student Showcase, Macao Polytechnic University — the piece on a white plinth with the monitor and projector at its side.</figcaption>
+    </figure>
+    <div class="dtx__two">
+      <figure class="dtx__fig">
+        <img src="assets/jelly_15_exh.jpg" alt="Full setup with projection on the wall">
+        <figcaption class="dtx__cap">Full setup: table, lamp, projector, and the wall the drawing lands on.</figcaption>
+      </figure>
+      <figure class="dtx__fig">
+        <img src="assets/jelly_16_exh.jpg" alt="Four visitors around the installation">
+        <figcaption class="dtx__cap">A queue forming — the sound is quiet enough that people lean in.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <span class="dtx__num">07 — Notes</span>
+    <h3 class="dtx__h">What the table taught</h3>
+    <p class="dtx__p">Jelly is a worse material than it looks: it dries, it slides, and by the third hour the surface no longer reads the same touch. The next version would keep the plates but cast the sounding bodies in silicone, so that the instrument survives a full day of being played — and would map tempo rather than pitch to the distance between plates, so that a child could hear the space they crossed.</p>
+    <dl class="dtx__spec">
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Context</dt><dd>Media Arts Student Showcase, Macao Polytechnic University</dd></div>
+      <div><dt>Role</dt><dd>Concept, interaction design, electronics and build</dd></div>
+      <div><dt>Materials</dt><dd>Jelly, paper plates, capacitive touch sensors, Arduino, MP3 module, speakers, projector</dd></div>
+      <div><dt>Entry</dt><dd>The Rookies — Immersive Media</dd></div>
+    </dl>
+  </section>
+</template>
+
+<template id="tpl-whatisthis">
+  <section class="dtx__sec">
+    <div class="dtx__num">01 — The premise</div>
+    <h3 class="dtx__h">Reality has more than one shape.</h3>
+    <p class="dtx__p">Look at a playground as an adult and you see steel tube, HDPE panel, a lever with a fulcrum. Look at the same object as a four-year-old and it is an elephant, a sausage dog, a pony, a caterpillar made of carriages.</p>
+    <p class="dtx__p">Nothing about the object changed. Only the eyes did. So the question the piece asks is not decorative: if the child's reading is just as true as ours, what would it take to borrow that reading for a moment — not to look <em>at</em> the drawing, but to look <em>through</em> it? The answer we built was a drawing you can put your hand into, where the crayon front and the scanned object behind it are the same thing, separated only by a fist.</p>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">02 — The drawing is the interface</div>
+    <h3 class="dtx__h">No controller, no menu. A palm and a fist.</h3>
+    <p class="dtx__p">The wall is a single large crayon drawing, slightly alive — the linework drifts and settles like something breathing in its sleep. There is nothing to click. A camera reads the hand and only two gestures matter, the same two a child already knows: open, and closed.</p>
+    <figure class="dtx__fig">
+      <img src="assets/wti_13_procreate.jpg" alt="The crayon drawing being made in Procreate, with its layer stack open">
+      <figcaption class="dtx__cap">The drawing was made by hand in Procreate, one animal per layer — elephant, caterpillar, sausage dog, flowers, grass — so that each could be cut out and animated separately later.</figcaption>
+    </figure>
+    <figure class="dtx__fig">
+      <img src="assets/wti_02_hand.jpg" alt="A hand resting on the projected children's drawing of an elephant">
+      <figcaption class="dtx__cap">At rest the drawing behaves like paper. The hand is the only cursor the piece has.</figcaption>
+    </figure>
+    <ol class="dtx__steps">
+      <li><b>A</b><p>The drawing idles, particles drifting just enough that you notice it is not a poster.</p></li>
+      <li><b>B</b><p><strong>Open palm</strong> — the area under the hand brightens, and the animals near it start to lift off the surface.</p></li>
+      <li><b>C</b><p>Move the open hand until the animal you want is the one glowing.</p></li>
+      <li><b>D</b><p><strong>Close the fist</strong> — the capture. Whatever sits under the palm is taken.</p></li>
+      <li><b>E</b><p>The crayon collapses into particles, then the same points gather into a scanned three-dimensional model, turning slowly through a full half-circle.</p></li>
+      <li><b>F</b><p><strong>Open the palm again</strong> to let it fall back into crayon, and choose another.</p></li>
+    </ol>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">03 — Four translations</div>
+    <h3 class="dtx__h">What the crayon was actually drawing.</h3>
+    <p class="dtx__p">Each animal was paired with a real object from the same playground, photographed on site, so that the reveal is a recognition rather than an invention — you have stood on this elephant before, you just never called it that.</p>
+    <div class="dtx__pairs">
+      <div class="dtx__pair"><em>Elephant → Slide</em><i>Trunk, ear, and a slope to come down</i></div>
+      <div class="dtx__pair"><em>Caterpillar → Mini train</em><i>Segment after segment, one behind the next</i></div>
+      <div class="dtx__pair"><em>Sausage dog → Seesaw</em><i>A long body with the pivot in the middle</i></div>
+      <div class="dtx__pair"><em>Pony → Spring rider</em><i>Four legs that never quite touch the ground</i></div>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">04 — How it was made</div>
+    <h3 class="dtx__h">Photograph the park at night, clean it up by hand, then let it dissolve.</h3>
+    <p class="dtx__p">The objects were captured with a phone on site in the playground of Taipa Central Park — after dark, when the rides were empty and no one would walk through a scan. Battery ran out mid-session and the phone had to be carried back to the dormitory to charge before the last few rides could be recorded; by the end the security guard was asking us to leave. Over a dozen captures were made — rabbits, lanterns, a bus, a swing — of which only a handful earned a place in the drawing.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/wti_10_park.jpg" alt="Night captures of the playground in Taipa Central Park">
+      <figcaption class="dtx__cap">Taipa Central Park, after closing hours. Empty rides scan cleanly; anything that moves does not.</figcaption>
+    </figure>
+    <p class="dtx__p">Raw photogrammetry is never clean — it drags in fence wire, kerb, the ground it stood on, and a halo of stray points. Every model was opened in Blender and trimmed by hand until only the object remained. Those cleaned meshes are then read into TouchDesigner, where the surface is sampled into a point cloud, pushed around with noise, and re-assembled as geometry — the same set of points being either a flat child's drawing or a solid object depending on how far the noise is allowed to travel.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/wti_11_scans.jpg" alt="Scaniverse capture list and hand tracking session">
+      <figcaption class="dtx__cap">Capture list and the tracking session — every animal in the drawing began as a walk around a real object.</figcaption>
+    </figure>
+    <div class="dtx__three">
+      <figure class="dtx__fig"><img src="assets/wti_07_horse.jpg" alt="Point-cloud spring rider"><figcaption class="dtx__cap">Pony — spring rider, points still loose.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/wti_08_seesaw.jpg" alt="Point-cloud seesaw"><figcaption class="dtx__cap">Sausage dog — seesaw.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/wti_09_train.jpg" alt="Point-cloud mini train"><figcaption class="dtx__cap">Caterpillar — mini train.</figcaption></figure>
+    </div>
+    <p class="dtx__p">The hand is read with MediaPipe inside TouchDesigner — the same X / Y logic as a mouse, except the "click" is the difference between an open hand and a closed one. Each animal is lifted out of the drawing as its own layer with its own collision shape, sitting under a circular mask that darkens with distance so that the model only reacts where a hand is genuinely over it, not merely near it.</p>
+    <figure class="dtx__fig">
+      <img src="assets/wti_14_td1.jpg" alt="TouchDesigner network — hand tracking into the animal layers">
+      <figcaption class="dtx__cap">The network, top level: camera feed and hand tracking on the left, the eight animals in the middle, the mask and the final output on the right.</figcaption>
+    </figure>
+    <figure class="dtx__fig">
+      <img src="assets/wti_15_td2.jpg" alt="TouchDesigner network — point cloud and particle conversion">
+      <figcaption class="dtx__cap">Inside one animal: the scanned mesh is sampled into points, the points are expanded into particles, and the same cloud is rebuilt as crayon or as geometry.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">05 — In the room</div>
+    <h3 class="dtx__h">People reach for it before they are told to.</h3>
+    <p class="dtx__p">The piece was shown as a projection on a wall in a darkened room, which turned out to matter more than expected: in low light the crayon reads as chalk on a blackboard, and the particles read as dust. Almost nobody needed the instruction — the open hand is discovered, then the fist, then the argument about which animal is the best one, which is roughly the reaction the piece was designed to produce.</p>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/wti_05_silhouette.jpg" alt="Visitor silhouetted against the crayon train"><figcaption class="dtx__cap">A visitor standing inside the drawing.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/wti_06_playground.jpg" alt="The playground fully particle-ised"><figcaption class="dtx__cap">The whole park at once, mid-dissolve.</figcaption></figure>
+    </div>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/wti_03_hand.jpg" alt="Open palm held in front of the projection">
+      <figcaption class="dtx__cap">Open palm, waiting for something to lift. The gesture is the entire manual.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">06 — Credits</div>
+    <h3 class="dtx__h">Made with two others, over one semester.</h3>
+    <dl class="dtx__spec">
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Course</dt><dd>MAWS4101 Digital Media — Assessment 2</dd></div>
+      <div><dt>Team</dt><dd>Li Yang 李飏 · Ding Jialing 丁嘉龄 · Wang Ruotian 王若湉</dd></div>
+      <div><dt>Role</dt><dd>Concept, visuals and real-time build — shared across the three of us</dd></div>
+      <div><dt>Tools</dt><dd>TouchDesigner, MediaPipe, Scaniverse, Blender, Procreate</dd></div>
+      <div><dt>Film</dt><dd><a class="dtx__inline" href="https://youtu.be/7qxdrSM24AM" target="_blank" rel="noopener">youtu.be/7qxdrSM24AM</a></dd></div>
+    </dl>
+    <div class="dtx__end"><span>What Is This? / 你猜這是啥</span><span>Macao Polytechnic University</span></div>
+  </section>
+</template>
+<template id="tpl-ocean">
+  <section class="dtx__sec">
+    <div class="dtx__num">01 — The work</div>
+    <h3 class="dtx__h">Still here, and only just.</h3>
+    <p class="dtx__p">A wall of water in a dark room. Orcas, a humpback, a turtle and a jellyfish arrive out of a field of particles and come apart again the moment you step closer — a sea that keeps re-forming rather than one you can hold.</p>
+    <p class="dtx__p">Extinction is usually shown as absence: an empty tank, a name crossed off a list. These animals are not gone yet, they are only going. So the piece does the opposite of a memorial — <b>it keeps rebuilding them</b>, and every body on the wall is permanently in the middle of arriving.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/sfo_cloud.jpg" alt="Dense field of white and blue particles">
+      <figcaption class="dtx__cap">The field before anything resolves out of it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">02 — The animals</div>
+    <h3 class="dtx__h">Four species, a few thousand dots each.</h3>
+    <p class="dtx__p">No animal exists as a surface here — only as points carrying colour, with nothing in between them. Up close there is no whale, just particles drifting with the noise field; the eye does the rest of the work.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/sfo_orca.jpg" alt="Orca rendered as blue and white particles">
+      <figcaption class="dtx__cap">Orca, mid-drift. The white saddle is only brighter dots.</figcaption>
+    </figure>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/sfo_turtle.jpg" alt="Sea turtle as particles"><figcaption class="dtx__cap">Sea turtle</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/sfo_jellyfish.jpg" alt="Jellyfish as orange and blue particles"><figcaption class="dtx__cap">Jellyfish</figcaption></figure>
+    </div>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/sfo_whale.jpg" alt="Whale breaching above the water line"><figcaption class="dtx__cap">Humpback, breaking the water line</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/sfo_whale2.jpg" alt="Whale body as dense particles"><figcaption class="dtx__cap">The same animal, a second later</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">03 — It listens</div>
+    <h3 class="dtx__h">The room answers.</h3>
+    <p class="dtx__p">A camera watches the space in front of the projection. Step into its frame and the animal on the wall answers with its own call, repeated every four seconds — the room is only silent when nobody is standing in it. The keyboard switches species, forces a new emission, cuts the sound.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/sfo_orca_bokeh.jpg" alt="Particles drifting close to the lens">
+      <figcaption class="dtx__cap">Close to the lens the cloud loses its shape completely.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">04 — The room</div>
+    <h3 class="dtx__h">A gallery planned around one wall.</h3>
+    <p class="dtx__p">The piece was laid out as a space as well as a sketch. A curved partition puts visitors off-axis to the projection, so the water fills peripheral vision before it becomes a picture.</p>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/sfo_room.jpg" alt="3D render of the exhibition interior"><figcaption class="dtx__cap">Interior study — low light, curved walls, the projection as the only source of colour.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/sfo_plan.jpg" alt="Floor plan with multimedia zone, display boards and rest area"><figcaption class="dtx__cap">Floor plan — multimedia zone, wall boards and seating arranged around the curved partition.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">05 — Credits</div>
+    <h3 class="dtx__h">Code, sound and a room to put it in.</h3>
+    <dl class="dtx__spec">
+      <div><dt>Year</dt><dd>2024</dd></div>
+      <div><dt>Context</dt><dd>Processing — final project, Macao Polytechnic University</dd></div>
+      <div><dt>Role</dt><dd>Concept, code, sound and exhibition design</dd></div>
+      <div><dt>Tools</dt><dd>Processing, webcam tracking, particle systems, recorded marine audio, 3D exhibition render</dd></div>
+      <div><dt>Output</dt><dd>Realtime projection, one wall, darkened room</dd></div>
+      <div><dt>Film</dt><dd><a class="dtx__inline" href="https://youtu.be/T_WG-wCuWu4" target="_blank" rel="noopener">youtu.be/T_WG-wCuWu4</a></dd></div>
+    </dl>
+    <div class="dtx__end"><span>Sounds from the Ocean / 海洋之声</span><span>Macao Polytechnic University</span></div>
+  </section>
+</template>
+<template id="tpl-goose">
+  <section class="dtx__sec">
+    <div class="dtx__num">01 — The story</div>
+    <h3 class="dtx__h">Your childhood home, rebuilt at the wrong scale.</h3>
+    <p class="dtx__p">You are Lin Xi, an illustrator who has spent years keeping to herself. After collapsing at her desk she wakes inside the house she grew up in — except the house has been rebuilt from memory. Corridors are too narrow, ceilings too low, chairs are a size too large to simply sit in. The doors are locked, the keys are scattered through rooms that almost make sense, and somewhere in the same hallway something white is walking.</p>
+    <p class="dtx__p">That something is a swan: the toy she carried everywhere as a child, left in the attic and forgotten. Here it stands twice her height, silent, and it does not want to hurt her. <b>It wants her to stay</b> — because leaving means the past is finally over. Every chase in the game is an argument about whether she is allowed to go.</p>
+    <figure class="dtx__fig">
+      <img src="assets/gs_title.jpg" alt="Title card — Don't Let the Big Goose Catch You">
+      <figcaption class="dtx__cap">Title sequence. The corridor is the game's first lit space and its first threat at once.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">02 — The goose</div>
+    <h3 class="dtx__h">An enemy that is a memory, not a monster.</h3>
+    <p class="dtx__p">The goose is a NavMesh agent rather than a scripted jumpscare. It walks a set of patrol points through the house, sweeps a 60° cone for line of sight up to ten metres, and only commits to a chase once it has genuinely seen you. Break the line and it slows, turns, and goes back to walking. Around that sit six animation states — idle, walk, run, attack, hurt, die — driven by a handful of parameters, so the same rig covers a bird pottering round a corner and the same bird coming at your face.</p>
+    <p class="dtx__p">Most of the design is restraint. It moves in silence; only the wings make a papery sound when they brush a wall. The neck turns up to 180°, so it can look at you while walking the other way. The eyes are solid black with no pupil. You never get a clean look at it, and you are never certain it has not seen you.</p>
+    <figure class="dtx__fig dtx__fig--center" style="max-width:min(460px,100%)">
+      <img src="assets/gs_walk.gif" alt="Goose walk cycle">
+      <figcaption class="dtx__cap">Walk cycle, straight out of the engine. The gait is deliberately unhurried — it has no reason to run until it has seen you.</figcaption>
+    </figure>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/gs_eye.jpg" alt="The goose close up, eye glowing red"><figcaption class="dtx__cap">The one tell: under the lamp its eye reflects red.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/gs_dark.jpg" alt="The goose emerging at the end of a dark corridor"><figcaption class="dtx__cap">First contact at the end of a corridor — the moment the game stops being a house tour.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">03 — The house</div>
+    <h3 class="dtx__h">Bright, warm, and wrong by a few centimetres.</h3>
+    <p class="dtx__p">The palette is deliberately ordinary: cream walls, pale wood floors, pink and blue toys, warm afternoon light. Then the measurements. Corridors run 1.2 to 1.5 metres wide against a 2.0 to 2.2 metre ceiling, and the furniture is built one size up so a chair has to be climbed into. Shadows fall at slightly the wrong angle, door frames lean, and the player's eye height is set to a child's — the house you remember from below is the house you have to escape.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/gs_room.jpg" alt="Interior of the memory house — lamp, dartboard, desk">
+      <figcaption class="dtx__cap">The living room, lit like a Sunday afternoon. Every object is at the right height for someone taller than you.</figcaption>
+    </figure>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/gs_sun.jpg" alt="Sunlit corner with wheelbarrow"><figcaption class="dtx__cap">Sunlight laid across the floorboards — the game's only source of calm.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/gs_hall.jpg" alt="Cramped storage hall"><figcaption class="dtx__cap">Storage hall: boxes stacked to a ceiling that is lower than it should be.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">04 — The loop</div>
+    <h3 class="dtx__h">Get the key, or get caught.</h3>
+    <p class="dtx__p">Thirty minutes, one house, four rooms that loop back on each other. You start in the corridor with nothing, learn the goose's route by dying to it a few times, and gradually turn the tables: the particle gun only stuns, and only for as long as it takes to run.</p>
+    <ol class="dtx__steps">
+      <li><b>A</b><p>Wake in the corridor. Nothing but a flashlight and the sound of something walking.</p></li>
+      <li><b>B</b><p><strong>Explore</strong> — doors are locked; memory fragments sit in the rooms you can reach.</p></li>
+      <li><b>C</b><p><strong>Avoid</strong> — the goose patrols the central hall. Step out of the sight cone, or hide under the furniture.</p></li>
+      <li><b>D</b><p>Death returns you to the spawn point; the house stays exactly as you left it.</p></li>
+      <li><b>E</b><p><strong>Find the key</strong>, then use the particle gun to buy the seconds you need at the gate.</p></li>
+      <li><b>F</b><p><strong>Escape.</strong> The last room is the only one that opens onto daylight.</p></li>
+    </ol>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/gs_shoot.jpg" alt="Player firing particle rounds at the goose"><figcaption class="dtx__cap">Particle rounds are raycast hits with a stun timer, not damage — the gun exists to create distance.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/gs_props.jpg" alt="Desk with lamp and toys"><figcaption class="dtx__cap">Prop pass: the desk, the dartboard, the toys on the table all belong to the same childhood.</figcaption></figure>
+    </div>
+    <p class="dtx__p">Audio does half of the tension work. Positional sound is mixed in FMOD so that volume and pitch shift with your distance from the bird: the wing rustle fades in before you can see anything, and the ambient layer drops away when it starts to run.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/gs_final.jpg" alt="The final room — a red light behind a glass frame">
+      <figcaption class="dtx__cap">The ending room. The garden is visible the whole time; the gate is the only thing between you and it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">05 — Credits</div>
+    <h3 class="dtx__h">Four people, one semester, one goose.</h3>
+    <dl class="dtx__spec">
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Platform</dt><dd>Meta Quest 2 / 3 (6DoF), PC VR planned</dd></div>
+      <div><dt>Team</dt><dd>Li Yang 李飏 · Zheng Qiao 郑乔 · Chen Nuo 陈诺 · Cui Zhuque 崔朱雀</dd></div>
+      <div><dt>My role</dt><dd>Concept, level and lighting, enemy AI, gameplay build</dd></div>
+      <div><dt>Tools</dt><dd>Unity, C#, NavMesh, Animator, particle systems, FMOD</dd></div>
+      <div><dt>Runtime</dt><dd>≈ 30 minutes</dd></div>
+      <div><dt>Award</dt><dd>Rookie Awards 2026 — Immersive Media</dd></div>
+      <div><dt>Entry</dt><dd><a class="dtx__inline" href="https://www.therookies.co/entries/46259" target="_blank" rel="noopener">therookies.co/entries/46259</a></dd></div>
+      <div><dt>Film</dt><dd><a class="dtx__inline" href="https://youtu.be/i-1NluqiRC0" target="_blank" rel="noopener">youtu.be/i-1NluqiRC0</a></dd></div>
+    </dl>
+    <div class="dtx__end"><span>Don't Let the Big Goose Catch You / 别让大鹅逮住你</span><span>Macao Polytechnic University</span></div>
+  </section>
+</template>
+
+<template id="tpl-ar">
+  <section class="dtx__sec">
+    <div class="dtx__num">01 — The table</div>
+    <h3 class="dtx__h">A city you have to put together by hand.</h3>
+    <p class="dtx__p">Six printed cards lie flat on a table, each one a district of Macao drawn in flat colour. They are not a poster set: the cut lines run straight through the illustration, so a single card always looks unfinished until the piece beside it arrives. Put two together and a street closes; put six together and the map is whole.</p>
+    <p class="dtx__p">The only screen in the piece is a phone on a small stand at the edge of the table. It watches the cards through the camera, and once a district is complete it builds the city up off the paper — blocks, trees, road markings, rooftops — so the reward for assembling the puzzle is watching it become three-dimensional.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/ar_title.jpg" alt="Sounds from Macao title screen on a phone">
+      <figcaption class="dtx__cap">The app is deliberately plain: a map, three buttons, nothing that competes with the cards on the table.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">02 — The pieces</div>
+    <h3 class="dtx__h">The illustration only closes at the seam.</h3>
+    <p class="dtx__p">Each card is drawn as a simplified flat map — blocks of green, water in flat blue, roads as a single unbroken line. Detail is dropped until the drawing still reads at card scale and at arm's length at the same time, which is what lets the eye accept the yellow-brown ground of the printed piece and the coloured blocks that appear on top of it.</p>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/ar_table.jpg" alt="Printed puzzle cards spread across a table"><figcaption class="dtx__cap">The set laid out. Every card is a fragment of the same continuous map.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/ar_lock.jpg" alt="Two cards pushed together by hand"><figcaption class="dtx__cap">Two pieces meeting — the seam is where the tracking finds its anchor point.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">03 — What the phone adds</div>
+    <h3 class="dtx__h">The map becomes a diorama.</h3>
+    <p class="dtx__p">Complete a district and the model rises out of it, then keeps going: traffic, trees, the little coloured volumes of buildings. Hand the puzzle a landmark and the screen leans in with a short note on it — the façade of the Ruins of St. Paul's, the shape of a district, why it matters — before returning to the map.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/ar_cover.jpg" alt="Phone showing the AR diorama above the printed cards">
+      <figcaption class="dtx__cap">The diorama, held over the cards. The physical pieces stay visible underneath the model the whole time.</figcaption>
+    </figure>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/ar_build.jpg" alt="Cards being assembled while the AR model builds"><figcaption class="dtx__cap">Assembly in progress — the model grows with the map.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/ar_info.jpg" alt="Landmark information panel on the phone"><figcaption class="dtx__cap">A landmark panel: one image, a short text, back to the map.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">04 — Credits</div>
+    <h3 class="dtx__h">Paper, a phone, and a city that fits on a desk.</h3>
+    <dl class="dtx__spec">
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Context</dt><dd>Digital Media — Macao Polytechnic University</dd></div>
+      <div><dt>Role</dt><dd>Concept, illustration, AR interaction and build</dd></div>
+      <div><dt>Tools</dt><dd>Unity, AR Foundation, printed puzzle cards, phone-on-stand tracking</dd></div>
+      <div><dt>Output</dt><dd>Six-card puzzle set + phone AR app</dd></div>
+      <div><dt>Film</dt><dd><a class="dtx__inline" href="https://youtu.be/0KgmvNwlHgY" target="_blank" rel="noopener">youtu.be/0KgmvNwlHgY</a></dd></div>
+    </dl>
+    <div class="dtx__end"><span>Sounds from Macao — AR Puzzle / 澳门声音拼图</span><span>Macao Polytechnic University</span></div>
+  </section>
+</template>
+
+<template id="tpl-ci">
+  <section class="dtx__sec">
+    <div class="dtx__num">01 — The story</div>
+    <h3 class="dtx__h">The toys she left behind came looking for her.</h3>
+    <p class="dtx__p">Amy grew up, and the teddy bears she had carried everywhere ended up in a corner of the room, then in a box, then nowhere. The game starts from that small, ordinary betrayal: the abandoned toys turn lonely, and then angry, and they lock her inside the dark villa she grew up in.</p>
+    <p class="dtx__p">So the enemies are not monsters. <b>They are the friends she stopped playing with</b>, and the only way out is to fight through the whole collection of them — which is why the ending is a victory screen with a very large bear behind it, and not a rescue.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/ci_story.jpg" alt="Storybook page introducing the abandoned toys">
+      <figcaption class="dtx__cap">The story is told in a book on the first screen — the same painted language as the key art, so the framing never breaks into a menu.</figcaption>
+    </figure>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/ci_heart.jpg" alt="Amy holding a glowing heart">
+      <figcaption class="dtx__cap">The one warm light in the game: her own heart, held in both hands.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">02 — The villa</div>
+    <h3 class="dtx__h">Two levels, one house, scale turned up.</h3>
+    <p class="dtx__p">Level one is the living room at night: furniture under dust sheets, wallpaper in cold green and red, a table lamp doing all the lighting. Level two drops the ceiling and fills the floor with toys at ten times their size — a rubber duck the height of a person, building blocks as walls. The scale is the horror: the player is the size of a toy in a room built for toys.</p>
+    <p class="dtx__p">Every model in both levels was built from scratch — no asset-store rooms — in Maya and Blender with Substance for the materials, which is why the palette stays consistently flat and illustrated rather than photoreal.</p>
+    <div class="dtx__two">
+      <figure class="dtx__fig"><img src="assets/ci_hud1.jpg" alt="Level one — dark living room with covered furniture"><figcaption class="dtx__cap">Level one. HUD, minimap and inventory are all drawn in the same picture-book style as the art.</figcaption></figure>
+      <figure class="dtx__fig"><img src="assets/ci_hud2.jpg" alt="Level two — oversized toys across a dark floor"><figcaption class="dtx__cap">Level two. Toys at architectural scale: the block on the left is a wall.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">03 — Under the hood</div>
+    <h3 class="dtx__h">Behaviour trees small enough to read.</h3>
+    <p class="dtx__p">Enemies are NavMesh agents with a patrol radius, a vision cone and an attack cooldown; the boss runs the same pattern with more health and a longer reach. The player is a five-state rig — idle, walk, run, jump, die — with health, respawn points and per-state audio. Particle bullets are raycast projectiles that only register on colliders carrying the enemy tag, a constraint that cost a full afternoon to find.</p>
+    <p class="dtx__p">Audio is a separate module per character type: walk, run, attack, hurt and death for the player, the small enemies and the boss, plus a BGM manager that swaps the music layer when a level state changes.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/ci_maya.jpg" alt="Maya viewport with the villa modelled in wireframe">
+      <figcaption class="dtx__cap">Modelling the villa in Maya — every wall, window frame and ceiling beam built by hand.</figcaption>
+    </figure>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/ci_win.jpg" alt="Victory screen with a giant bear and the player firing">
+      <figcaption class="dtx__cap">The boss encounter, and the game's only victory image.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">04 — Playtest</div>
+    <h3 class="dtx__h">Nine players, eight stars, one long list.</h3>
+    <p class="dtx__p">Five people played it in the room and four more over a remote session. The notes that came back were specific and mostly about legibility: the story reads too weakly, the level-two respawn point is unclear, one more health pack in level one, the invisible walls are too wide, gunshots and pickups are too quiet, the HUD type needs work, the map is too dark, and please add a sprint and a crosshair.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/ci_test.jpg" alt="A playtester playing the game on a laptop">
+      <figcaption class="dtx__cap">A playtest session — the laptop build with the level-two UI up.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">05 — Credits</div>
+    <h3 class="dtx__h">One person, one semester, one villa.</h3>
+    <dl class="dtx__spec">
+      <div><dt>Year</dt><dd>2025</dd></div>
+      <div><dt>Context</dt><dd>Game Production — final project, Macao Polytechnic University</dd></div>
+      <div><dt>Role</dt><dd>Concept, modelling, level design, UI, systems, audio and build — solo</dd></div>
+      <div><dt>Tools</dt><dd>Unity 2021, C#, Maya, Blender, Substance, Mixamo, Suno, FMOD</dd></div>
+      <div><dt>Runtime</dt><dd>Two levels</dd></div>
+      <div><dt>Film</dt><dd><a class="dtx__inline" href="https://youtu.be/1n6LTRm8pPo" target="_blank" rel="noopener">youtu.be/1n6LTRm8pPo</a></dd></div>
+    </dl>
+    <div class="dtx__end"><span>Childlike Innocence / 童心</span><span>Macao Polytechnic University</span></div>
+  </section>
+</template>
+
+<template id="tpl-paradise">
+  <section class="dtx__sec">
+    <div class="dtx__num">01 — The town</div>
+    <h3 class="dtx__h">A quiet town, then a rumour.</h3>
+    <p class="dtx__p">In a pet town full of cats, life is peaceful in the way a shared flat is peaceful: small arguments, mostly coexistence. Then an old legend surfaces again — somewhere in the unexplored forest at the edge of town sleeps the <b>Heart of Paradise</b>, and it gives whoever holds it endless wisdom and power. So the cats agree to settle it the way cats do: a race.</p>
+    <p class="dtx__p">The map is the argument. The route runs out of open grassland into dark forest, across a boiling volcano and through a cave, and each stretch changes the risk — that is what the board has to make visible at a glance, before anyone reads a card. Four cats enter that loop as four different bodies: the Nine-Lived Cat absorbs two hits inside its own territory, the King trades five fish for a skill, the Cat Sprite doubles its gains, and the Exploding Cat swaps hands with anyone who enters its region.</p>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">02 — What's in the box</div>
+    <h3 class="dtx__h">A board, three dice, and one card nobody admits to holding.</h3>
+    <dl class="dtx__spec">
+      <div><dt>Players</dt><dd>3–4</dd></div>
+      <div><dt>Age</dt><dd>14+</dd></div>
+      <div><dt>Runtime</dt><dd>30–40 minutes</dd></div>
+      <div><dt>Type</dt><dd>Board game with cards and dice; hidden-role</dd></div>
+      <div><dt>Components</dt><dd>1 board · 3 dice (1 movement + 2 function, 18 faces total) · 4 cat pawns with 4 role cards, one of them the Exploding Cat · 60 skill cards (unlocked with 6 fish) · 30 trap cards · 60 fish resource cards · 4 fish bags</dd></div>
+    </dl>
+    <p class="dtx__p">Setup is deliberately fast. Role cards are dealt face down; the Exploding Cat secretly takes the bomb card while everyone else closes their eyes. Pawns go on the start tile, each player draws a bag card and two trap cards, places those traps anywhere on the board, and the first turn begins.</p>
+    <p class="dtx__p">Two win conditions run in parallel. Everyone else has to reach the finish and take the Heart. The Cat wins by eliminating every other player, or by stalling them until the card pools run dry — which means the game has a clock, not just a race.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/bg_sheet.jpg" alt="Design sheet showing board, tray layout, dice, pawns and card types">
+      <figcaption class="dtx__cap">The whole system on one sheet: board and tray layout, the three dice, the four pawns, and the four card types.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">03 — One of you is the bomb</div>
+    <h3 class="dtx__h">The traitor never has to lie — only to pass.</h3>
+    <p class="dtx__p">The Exploding Cat carries a bomb card that has to end up in someone else's hand. It moves through the same skill cards everybody uses, so the betrayal looks like ordinary play: a gift, a swap, a card handed across the table with a shrug.</p>
+    <p class="dtx__p">At the finish line the Cat can reveal itself and detonate: whoever is holding the bomb loses their entire fish pool to the Cat and is out. Everything else in the game is built to hide that transaction — collecting resources, cancelling other players' gains, stealing half a bag, laying traps nobody can trace. The Cat can even add its own bomb cards to the deck and pass them along with a role skill, so the card that kills you may never have been in play when you started.</p>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">04 — Three dice</div>
+    <h3 class="dtx__h">Eighteen faces, and one that takes your turn away.</h3>
+    <p class="dtx__p">All three dice are rolled together at the start of a turn: one movement die, two function dice.</p>
+    <ol class="dtx__steps">
+      <li><b>A</b><p><strong>Movement</strong> — one, two or three paw prints. Two faces of the third die also carry a single paw, for a slower turn.</p></li>
+      <li><b>B</b><p><strong>Trap</strong> — place one trap card from your hand onto the board. Traps can only enter play through a die face, never by choice.</p></li>
+      <li><b>C</b><p><strong>Interference</strong> — move another player's pawn one step (one face carries two), or force them to waste the turn.</p></li>
+      <li><b>D</b><p><strong>The black cat</strong> — nothing happens; the turn passes. If a paw and the black cat come up together, the paw is cancelled.</p></li>
+    </ol>
+    <p class="dtx__p">Because every roll is public, a turn is legible to the whole table — which is exactly what the Cat needs: nobody can prove where a trap came from.</p>
+    <figure class="dtx__fig dtx__fig--center">
+      <img src="assets/bg_cover.jpg" alt="Dice face designs and rendered dice">
+      <figcaption class="dtx__cap">Dice design: paw prints count the steps, a hand places a trap, an arrow steers another pawn, and the flat cat ends the turn. Six faces per die, eighteen in play.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">05 — 1.0 → 2.0</div>
+    <h3 class="dtx__h">Cutting a card type that was doing no work.</h3>
+    <p class="dtx__p">Version 1.0 shipped 30 skill cards, 30 traps, 30 resources and a separate set of 20 effect cards. Playtests kept failing in the same place: effect cards and skill cards solved identical problems, so players could not tell which deck answered which situation, and the cost of unlocking a skill was high enough that most turns ended without anything to play.</p>
+    <p class="dtx__p">2.0 deletes the effect cards and folds the good ones into skills, doubles both the skill and resource decks, drops the unlock cost from eight fish to six, and adds two traps that take something away rather than blocking — losing a skill card, losing a draw.</p>
+    <figure class="dtx__fig dtx__fig--center">
+      <img src="assets/bg_cards.jpg" alt="Sixteen draft cards from version 1.0">
+      <figcaption class="dtx__cap">The 1.0 deck, drawn before the rules settled: sixteen drafts including the effect cards that 2.0 later deleted or folded into skills.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">06 — Playtest</div>
+    <h3 class="dtx__h">Seven problems, in the players' words.</h3>
+    <p class="dtx__p">The 1.0 sessions produced a list that read almost like a design brief against itself: traps, skills and effects felt duplicated; skill and effect unlock conditions were too similar to separate; turn cards and dice did not match; there were not enough resource cards; trap mechanics were unbalanced; the Exploding Cat's skills did not hold up; and players often had no trap cards to place when a die told them to place one.</p>
+    <figure class="dtx__fig dtx__fig--full">
+      <img src="assets/bg_test2.jpg" alt="Playtest in progress with cards spread across the table">
+      <figcaption class="dtx__cap">A 1.0 session mid-game. The blank-card build is why the balance problems surfaced so fast — there was nothing to admire instead of testing.</figcaption>
+    </figure>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">07 — Credits</div>
+    <h3 class="dtx__h">One designer, one board, two versions.</h3>
+    <dl class="dtx__spec">
+      <div><dt>Year</dt><dd>2024</dd></div>
+      <div><dt>Context</dt><dd>Game Planning — mid-term project, Macao Polytechnic University</dd></div>
+      <div><dt>Role</dt><dd>Concept, rules and systems, art direction, card and board design, prototyping and playtesting — solo</dd></div>
+      <div><dt>Tools</dt><dd>Hand-drawn sketches, Photoshop, Illustrator, paper prototype</dd></div>
+      <div><dt>Players</dt><dd>3–4 · 14+ · 30–40 min</dd></div>
+    </dl>
+    <div class="dtx__end"><span>Heart of Paradise 2.0 / 天堂之心 2.0</span><span>Macao Polytechnic University</span></div>
+  </section>
+</template>
+
+<template id="tpl-ktk">
+  <section class="dtx__sec">
+    <div class="dtx__num">01 — The idea</div>
+    <h3 class="dtx__h">Draw on the building with light.</h3>
+    <p class="dtx__p">A white cardboard town, a projector, and a phone as the brush. Touch and tilt the phone and the stroke lands on the walls, roofs and gables, mapped face by face so the colour wraps the corners. Twenty seconds to cover the whole model — or free mode, where several phones draw on the same building at once.</p>
+    <div class="ktk__grid">
+      <img src="assets/ktk_02.jpg" alt="Close-up of a painted stroke">
+      <img src="assets/ktk_03.jpg" alt="Stroke covering the model">
+      <img src="assets/ktk_04.jpg" alt="Colour across the block city">
+      <img src="assets/ktk_05.jpg" alt="Line drawing of horses in projection">
+      <img src="assets/ktk_06.jpg" alt="Full installation view">
+      <img src="assets/ktk_07.jpg" alt="Countdown projected on the model">
+      <img src="assets/ktk_08.jpg" alt="Visitor drawing with a phone">
+    </div>
+  </section>
+
+  <section class="dtx__sec">
+    <div class="dtx__num">02 — Credits</div>
+    <h3 class="dtx__h">Four people, one model, one projector.</h3>
+    <dl class="dtx__spec">
+      <div><dt>Team</dt><dd>Li Yang 李飏 · Ma Shengxuan 马晟轩 · Cai Jinyuan 蔡锦源 · Zhang Zihuan 张紫桓</dd></div>
+      <div><dt>My part</dt><dd>Concept, visual system, brush and interaction build, projection calibration</dd></div>
+      <div><dt>Tools</dt><dd>TouchDesigner, MadMapper, ZigSim (OSC), Maya, After Effects</dd></div>
+      <div><dt>Context</dt><dd>Projection Mapping — group project, Macao Polytechnic University</dd></div>
+    </dl>
+    <div class="dtx__end"><span>Graffiti Kingdom Challenge / 涂鸦王国挑战赛</span><span>Macao Polytechnic University</span></div>
+  </section>
+</template>
+</main>
+
+<!-- 右下角悬停预览 -->
+<div class="preview" id="preview" aria-hidden="true">
+  <img id="pvImg" src="assets/identity.jpg" alt="">
+</div>
+
+<script>
+(function(){
+  const $=(s,c=document)=>c.querySelector(s);
+  const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
+
+  const home=$('#home'), about=$('#about'), catview=$('#catview'), detailview=$('#detailview');
+  const pages=[home,about,catview,detailview];
+  const grids=$$('.cv__grid');
+
+  /* 首页条目数量决定字号（增删条目自动适配，保证一屏放下） */
+  (function(){
+    const cats=$('.cats'), home=$('.home');
+    if(!cats||!home) return;
+    const rows=$$('.row',cats).length||9;
+    cats.style.setProperty('--catrows',String(rows));
+    function fit(){
+      cats.style.removeProperty('--catfit');
+      if(!cats.offsetHeight){ setTimeout(fit,180); return; }
+      const hs=getComputedStyle(home);
+      const avail=Math.min(window.innerHeight,document.documentElement.clientHeight)
+        -parseFloat(hs.paddingTop||0)-parseFloat(hs.paddingBottom||0)-4;
+      let guard=0;
+      while(cats.offsetHeight>avail && guard<10){
+        const cur=parseFloat(getComputedStyle($('.cat',cats)).fontSize);
+        const next=Math.max(12,cur*(avail/cats.offsetHeight));
+        if(next>=cur) break;
+        cats.style.setProperty('--catfit',next.toFixed(2)+'px');
+        guard++;
+      }
+    }
+    fit();
+    window.__fitCats=fit;
+    window.addEventListener('load',fit);
+    setTimeout(fit,120);
+    let t=null;
+    window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120);});
+  })();
+
+  /* ---------- 轻量定时器动画（不依赖 CSS transition，兼容性更好） ---------- */
+  const __ticks=new Set();
+  let __timer=null;
+  function __loop(){
+    const now=performance.now();
+    __ticks.forEach(fn=>{
+      let keep=true;
+      try{ keep=fn(now); }catch(e){ keep=false; }
+      if(keep===false) __ticks.delete(fn);
+    });
+    if(!__ticks.size){ clearInterval(__timer); __timer=null; }
+  }
+  function animate(fn){
+    __ticks.add(fn);
+    if(__timer===null) __timer=setInterval(__loop,24);
+  }
+
+  /* ---------- 开场黑屏：welcome to my world ---------- */
+  (function(){
+    const intro=$('#intro');
+    if(!intro) return;
+    document.body.classList.add('introing');
+    const span=intro.firstElementChild;
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      if(intro.parentNode) intro.remove();
+      document.body.classList.remove('introing');
+      return;
+    }
+    const T0=performance.now();
+    animate(now=>{
+      const t=now-T0;
+      const pIn=Math.min(1,Math.max(0,(t-80)/780));
+      const eIn=1-Math.pow(1-pIn,3);
+      span.style.opacity=eIn.toFixed(3);
+      span.style.transform='translateY('+((1-eIn)*16).toFixed(2)+'px)';
+      span.style.filter='blur('+((1-eIn)*7).toFixed(2)+'px)';
+      if(t>1750){
+        const pOut=Math.min(1,(t-1750)/780);
+        intro.style.opacity=(1-pOut).toFixed(3);
+        if(pOut>=1){
+          if(intro.parentNode) intro.remove();
+          document.body.classList.remove('introing');
+          /* 开场占位结束后，页面整体上移，重新扫描一次滚动出现 */
+          if(window.__revealKick) window.__revealKick();
+          return false;
+        }
+      }
+      return true;
+    });
+  })();
+
+  /* ---------- 白天 / 黑夜 ---------- */
+  (function(){
+    const btn=$('#themeBtn');
+    function apply(night){
+      document.body.classList.toggle('night',night);
+      if(btn) btn.textContent=night?'Light':'Night';
+      try{localStorage.setItem('ly-theme',night?'night':'light');}catch(e){}
+    }
+    let saved='light';
+    try{ saved=localStorage.getItem('ly-theme')||'light'; }catch(e){}
+    apply(saved==='night');
+    if(btn){ btn.addEventListener('click',()=>apply(!document.body.classList.contains('night'))); }
+    window.__applyTheme=apply;
+  })();
+
+  /* ---------- 背景音乐（默认开，可关，记忆选择） ---------- */
+  (function(){
+    const audio=$('#bgm'), btn=$('#musicBtn');
+    if(!audio||!btn) return;
+    audio.volume=0.42;
+
+    let on=true;
+    try{ on = localStorage.getItem('ly-music')!=='off'; }catch(e){}
+
+    /* 浏览器拦截自动播放时，底部给一条极轻的提示 */
+    let hint=null;
+    function showHint(){
+      if(!on) return;
+      if(!hint){
+        hint=document.createElement('button');
+        hint.type='button';
+        hint.className='sndhint';
+        hint.innerHTML='<i></i>Sound is held back by the browser — click anywhere to start it';
+        hint.addEventListener('click',unlock);
+        document.body.appendChild(hint);
+        requestAnimationFrame(()=>hint.classList.add('on'));
+      }else if(!hint.classList.contains('on')){
+        hint.classList.add('on');
+      }
+    }
+    function hideHint(){
+      if(hint&&hint.parentNode){ hint.classList.remove('on'); }
+    }
+
+    function paint(){
+      btn.classList.toggle('off',!on);
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.setAttribute('aria-label',on?'Music on':'Music off');
+    }
+
+    /* 有手势时调用：直接解除静音开始播放 */
+    function unlock(){
+      if(!on) return;
+      audio.muted=false;
+      const p=audio.play();
+      if(p&&p.then) p.then(hideHint).catch(showHint);
+    }
+
+    /* 页面加载即尝试：先试有声播放，被拦截就静音循环等手势 */
+    function tryPlay(){
+      if(!on) return;
+      audio.muted=false;
+      const p=audio.play();
+      if(!p||!p.then) return;
+      p.then(hideHint).catch(()=>{
+        audio.muted=true;
+        const q=audio.play();
+        if(q&&q.catch) q.catch(()=>{});
+        showHint();
+      });
+    }
+
+    function setMusic(v,save){
+      on=v; paint();
+      if(on){ tryPlay(); }
+      else{ try{audio.pause();}catch(e){} hideHint(); }
+      if(save){ try{localStorage.setItem('ly-music',on?'on':'off');}catch(e){} }
+    }
+
+    paint();
+    setMusic(on,false);
+
+    /* 任何一次真实交互都解除静音 */
+    ['pointerdown','mousedown','click','keydown','touchstart','touchend','wheel'].forEach(ev=>{
+      window.addEventListener(ev,e=>{
+        if(e.target&&e.target.closest&&e.target.closest('#musicBtn,#bgm,.sndhint')) return;
+        if(on&&(audio.paused||audio.muted)) unlock();
+      },{passive:true});
+    });
+
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      if(on&&!audio.paused&&!audio.muted){ setMusic(false,true); }
+      else { setMusic(true,true); unlock(); }
+    });
+
+    /* 页面隐藏时暂停，回来接着放 */
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){ if(!audio.paused){ audio.dataset.was='1'; audio.pause(); } }
+      else if(audio.dataset.was==='1'&&on){ delete audio.dataset.was; tryPlay(); }
+    });
+  })();
+
+  /* ---------- 作品卡片：进视口淡入、出视口淡出（双向） ---------- */
+  (function(){
+    const cards=$$('.cv__grid .card');
+    if(!cards.length) return;
+
+    cards.forEach(c=>c.classList.add('reveal'));
+
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches ||
+       !('IntersectionObserver' in window)){
+      cards.forEach(c=>c.classList.add('in'));
+      return;
+    }
+
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        e.target.classList.toggle('in', e.isIntersecting);
+      });
+    },{root:null,rootMargin:'0px',threshold:0});
+
+    cards.forEach(c=>io.observe(c));
+
+    /* 兼容既有调用：切换类别/页面后重新观察一次 */
+    window.__revealKick=function(){
+      cards.forEach(c=>{ if(!c.classList.contains('in')) io.unobserve(c), io.observe(c); });
+    };
+    window.__revealScan=function(){};
+    window.__revealReset=function(grid){
+      $$('.card',grid).forEach(c=>c.classList.remove('in'));
+      setTimeout(window.__revealKick,60);
+    };
+  })();
+
+
+  function show(el){
+    pages.forEach(p=>p.classList.toggle('on',p===el));
+    window.scrollTo({top:0,behavior:'instant'});
+    if(window.__revealKick) window.__revealKick();
+    if(el===home && window.__fitCats) window.__fitCats();
+  }
+
+  /* ---------- About 面板切换 ---------- */
+  const abTabs=$$('.tab'), abPanes=$$('.abpane');
+  function openTab(key){
+    abTabs.forEach(t=>t.classList.toggle('on',t.dataset.tab===key));
+    abPanes.forEach(p=>p.classList.toggle('on',p.dataset.pane===key));
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  abTabs.forEach(t=>t.addEventListener('click',()=>openTab(t.dataset.tab)));
+
+  /* ---------- 首页：放大镜泡泡（物理漂移 + 边界/相互碰撞挤压） ---------- */
+(function(){
+  const homeEl=$('#home'), wrap=$('.bubbles',homeEl), catsEl=$('.cats',homeEl);
+  if(!homeEl||!wrap||!catsEl) return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+
+  const CONF=[{rf:.185,zoom:1.18},{rf:.112,zoom:1.28}];
+  const bubs=CONF.map(c=>{
+    const el=document.createElement('div');
+    el.className='bubble';
+    el.innerHTML=
+      '<div class="bubble__sq">'+
+        '<div class="bubble__lens"></div>'+
+        '<span class="bubble__sheen"></span>'+
+        '<span class="bubble__gloss"></span>'+
+        '<canvas class="bubble__cv"></canvas>'+
+        '<span class="bubble__rim"></span>'+
+        '<span class="bubble__spec"></span>'+
+        '<span class="bubble__spec2"></span>'+
+      '</div>';
+    wrap.appendChild(el);
+    return {
+      el, sq:$('.bubble__sq',el), cv:$('.bubble__cv',el), ctx:null, dpr:1,
+      zoom:c.zoom, rf:c.rf,
+      x:0,y:0,vx:0,vy:0,r:60, amp:0, phase:0, ang:0
+    };
+  });
+
+  let W=0,H=0,OX=0,OY=0,ready=false,rows=[];
+
+  function measure(){
+    const hb=homeEl.getBoundingClientRect();
+    if(hb.width<10) return;
+    W=hb.width; H=hb.height;
+    const cb=catsEl.getBoundingClientRect();
+    OX=cb.left-hb.left; OY=cb.top-hb.top;
+
+    rows=$$('.cat__en',catsEl).map(n=>{
+      const r=n.getBoundingClientRect(), cs=getComputedStyle(n);
+      return {
+        t:(n.textContent||'').trim().toUpperCase(),
+        cx:r.left-cb.left+r.width/2,
+        cy:r.top-cb.top+r.height/2,
+        size:parseFloat(cs.fontSize)||60,
+        weight:cs.fontWeight||'800',
+        fam:cs.fontFamily||'Archivo, sans-serif'
+      };
+    });
+
+    const base=Math.min(W,H);
+    bubs.forEach((b,i)=>{
+      const nr=Math.max(54,base*b.rf);
+      if(!ready){
+        b.x=W*(i?0.66:0.34); b.y=H*(i?0.58:0.32);
+        const a=Math.PI*(0.15+i*0.55), sp=52+i*14;
+        b.vx=Math.cos(a)*sp; b.vy=Math.sin(a)*sp;
+      }else{
+        b.x=Math.min(W-nr,Math.max(nr,b.x));
+        b.y=Math.min(H-nr,Math.max(nr,b.y));
+      }
+      b.r=nr;
+      b.el.style.width=(nr*2)+'px';
+      b.el.style.height=(nr*2)+'px';
+      const dpr=Math.min(2,window.devicePixelRatio||1);
+      b.dpr=dpr;
+      b.cv.width=Math.round(nr*2*dpr);
+      b.cv.height=Math.round(nr*2*dpr);
+      b.ctx=b.cv.getContext('2d');
+    });
+    ready=true;
+  }
+
+  let nightCache=null, cPaper='#FBFDFF', cInk='#0B0B0B', cPaperRGB='251,253,255';
+  function themeColors(){
+    const night=document.body.classList.contains('night');
+    if(nightCache===night) return;
+    nightCache=night;
+    if(night){ cPaper='#0A0A0A'; cInk='#F4F4F4'; cPaperRGB='10,10,10'; }
+    else { cPaper='#FBFDFF'; cInk='#0B0B0B'; cPaperRGB='251,253,255'; }
+  }
+
+  function paint(b){
+    const ctx=b.ctx;
+    if(!ctx) return;
+    themeColors();
+    const r=b.r, z=b.zoom, dpr=b.dpr;
+    const lx=b.x-OX, ly=b.y-OY;
+
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,b.cv.width,b.cv.height);
+    ctx.save();
+    ctx.scale(dpr,dpr);
+    ctx.beginPath();
+    ctx.arc(r,r,r-1,0,Math.PI*2);
+    ctx.fillStyle=cPaper;
+    ctx.fill();
+    ctx.clip();
+    ctx.translate(r,r);
+    ctx.scale(z,z);
+    ctx.translate(-lx,-ly);
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillStyle=cInk;
+
+    const reach=r/z+120;
+    for(let i=0;i<rows.length;i++){
+      const row=rows[i];
+      if(Math.abs(row.cy-ly)>reach) continue;
+      ctx.font=row.weight+' '+row.size.toFixed(2)+'px '+row.fam;
+      if('letterSpacing' in ctx) ctx.letterSpacing=(-0.05*row.size).toFixed(2)+'px';
+      ctx.fillText(row.t,row.cx,row.cy);
+    }
+    ctx.restore();
+
+    /* 镜面边缘柔化：让字体在圆形边界处自然淡出，避免生硬截断 */
+    ctx.save();
+    ctx.scale(dpr,dpr);
+    const g=ctx.createRadialGradient(r,r,r*0.78,r,r,r-0.5);
+    g.addColorStop(0,'rgba('+cPaperRGB+',0)');
+    g.addColorStop(0.55,'rgba('+cPaperRGB+',.35)');
+    g.addColorStop(1,'rgba('+cPaperRGB+',1)');
+    ctx.beginPath();
+    ctx.arc(r,r,r-0.5,0,Math.PI*2);
+    ctx.fillStyle=g;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function impact(b,angleDeg,speed){
+    b.amp=Math.min(.34,0.10+speed/1400);
+    b.phase=0;
+    b.ang=angleDeg;
+  }
+
+  let last=0, rafId=null, ticks=0;
+  function step(now){
+    if(rafId!==null) rafId=requestAnimationFrame(step);
+    ticks++;
+    if(!homeEl.classList.contains('on')){last=now;return;}
+    if(!ready||W<10||H<10){measure(); last=now; return;}
+
+    let dt=(now-last)/1000; last=now;
+    if(!isFinite(dt)||dt<=0) dt=0.016;
+    dt=Math.min(dt,0.05);
+
+    bubs.forEach(b=>{
+      b.x+=b.vx*dt; b.y+=b.vy*dt;
+
+      if(b.x-b.r<0){
+        b.x=b.r;
+        if(b.vx<0){impact(b,0,Math.abs(b.vx)); b.vx=-b.vx*0.96;}
+      }else if(b.x+b.r>W){
+        b.x=W-b.r;
+        if(b.vx>0){impact(b,0,Math.abs(b.vx)); b.vx=-b.vx*0.96;}
+      }
+      if(b.y-b.r<0){
+        b.y=b.r;
+        if(b.vy<0){impact(b,90,Math.abs(b.vy)); b.vy=-b.vy*0.96;}
+      }else if(b.y+b.r>H){
+        b.y=H-b.r;
+        if(b.vy>0){impact(b,90,Math.abs(b.vy)); b.vy=-b.vy*0.96;}
+      }
+
+      b.vx+=Math.sin(now/2600+b.r)*2.2*dt;
+      b.vy+=Math.cos(now/3100+b.r)*2.2*dt;
+
+      const sp=Math.hypot(b.vx,b.vy), vmax=150;
+      if(sp>vmax){b.vx*=vmax/sp; b.vy*=vmax/sp;}
+    });
+
+    const a=bubs[0], c=bubs[1];
+    const dx=c.x-a.x, dy=c.y-a.y;
+    const dist=Math.hypot(dx,dy)||0.001;
+    const minD=a.r+c.r;
+    if(dist<minD){
+      const nx=dx/dist, ny=dy/dist;
+      const overlap=(minD-dist);
+      a.x-=nx*overlap/2; a.y-=ny*overlap/2;
+      c.x+=nx*overlap/2; c.y+=ny*overlap/2;
+
+      const va=a.vx*nx+a.vy*ny, vc=c.vx*nx+c.vy*ny;
+      if(va-vc>0){
+        const e=0.94, m=(va+vc)/2;
+        const nva=m+(va-m)*e, nvc=m+(vc-m)*e;
+        a.vx+=(nva-va)*nx; a.vy+=(nva-va)*ny;
+        c.vx+=(nvc-vc)*nx; c.vy+=(nvc-vc)*ny;
+        const ang=Math.atan2(ny,nx)*180/Math.PI;
+        impact(a,ang,Math.abs(va-vc)*1.4);
+        impact(c,ang,Math.abs(va-vc)*1.4);
+      }
+      a.x=Math.min(W-a.r,Math.max(a.r,a.x)); a.y=Math.min(H-a.r,Math.max(a.r,a.y));
+      c.x=Math.min(W-c.r,Math.max(c.r,c.x)); c.y=Math.min(H-c.r,Math.max(c.r,c.y));
+    }
+
+    bubs.forEach(b=>{
+      b.phase+=dt*19;
+      b.amp*=Math.exp(-4.6*dt);
+      const s=b.amp*Math.cos(b.phase);
+
+      b.el.style.transform='translate3d('+(b.x-b.r)+'px,'+(b.y-b.r)+'px,0)';
+      b.sq.style.transform='rotate('+b.ang+'deg) scale('+(1+0.26*s).toFixed(4)+','+(1-0.24*s).toFixed(4)+') rotate('+(-b.ang)+'deg)';
+      paint(b);
+    });
+  }
+
+  const ro=new ResizeObserver(()=>{measure();});
+  ro.observe(homeEl);
+  measure();
+  last=performance.now();
+  rafId=requestAnimationFrame(step);
+
+  setTimeout(()=>{
+    if(ticks<2){
+      if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}
+      last=performance.now();
+      step(performance.now());
+      setInterval(()=>step(performance.now()),24);
+    }
+  },500);
+
+  window.addEventListener('resize',measure);
+})();
+
+/* ---------- 研究条目展开 ---------- */
+  $$('.rs__row').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const body=$('.rs__body',btn.parentElement);
+      const open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',String(!open));
+      body.hidden=open;
+    });
+  });
+
+  /* 卡片标题统一显示英文 */
+  $$('.card').forEach(c=>{
+    const n=$('.card__name',c);
+    if(n&&c.dataset.en) n.textContent=c.dataset.en;
+  });
+
+  /* ---------- 悬停：模糊 + 右下角首图 ---------- */
+  const preview=$('#preview'), pvImg=$('#pvImg');
+  const canHover=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(canHover){
+    $$('.row').forEach(row=>{
+      row.addEventListener('mouseenter',()=>{
+        const src=row.dataset.img;
+        if(src && pvImg.getAttribute('src')!==src) pvImg.src=src;
+        preview.classList.add('on');
+      });
+      row.addEventListener('mouseleave',()=>preview.classList.remove('on'));
+    });
+  }
+
+  /* ---------- 类别页 ---------- */
+  const cvTitle=$('#cvTitle'), cvSub=$('#cvSub'), cvMid=$('#cvMid'), cvCount=$('#cvCount');
+  let currentGrid=null, currentKey='';
+
+  function openCat(key){
+    const grid=grids.find(g=>g.dataset.cat===key);
+    if(!grid) return;
+    currentGrid=grid; currentKey=key;
+    const btn=$('.cat[data-cat="'+key+'"]');
+    const label=(btn&&btn.dataset.en)||grid.dataset.en||'';
+    const pgrid=grid.dataset.parent?grids.find(g=>g.dataset.cat===grid.dataset.parent):null;
+    cvTitle.textContent=label;
+    cvSub.textContent=grid.dataset.subtitle||'Selected Projects';
+    cvMid.textContent=(pgrid&&pgrid.dataset.en)?pgrid.dataset.en+' / '+label:label;
+    cvCount.textContent=grid.dataset.count||(function(){
+      const n=$$('.card',grid).length||$$('.exh__row',grid).length;
+      return String(n).padStart(2,'0')+(n===1?' Project':' Projects');
+    })();
+    grids.forEach(g=>g.classList.toggle('on',g===grid));
+    preview.classList.remove('on');
+    show(catview);
+    if(window.__revealReset) window.__revealReset(grid);
+    history.replaceState(null,'','#'+key);
+  }
+  function openAbout(){
+    preview.classList.remove('on');
+    show(about);
+    history.replaceState(null,'','#about');
+  }
+
+  $$('.cat').forEach(btn=>btn.addEventListener('click',()=>{
+    const k=btn.dataset.cat;
+    if(k==='about'){openAbout();return;}
+    openCat(k);
+  }));
+  $$('.pick').forEach(p=>p.addEventListener('click',e=>{
+    e.preventDefault();
+    if(p.dataset.goto) openCat(p.dataset.goto);
+  }));
+  $('#cvBack').addEventListener('click',()=>{
+    if(currentGrid&&currentGrid.dataset.parent){openCat(currentGrid.dataset.parent);return;}
+    show(home);history.replaceState(null,'','#');
+  });
+  $('#abBack').addEventListener('click',()=>{show(home);history.replaceState(null,'','#');});
+
+  /* ---------- 项目详情 ---------- */
+  const dtImg=$('#dtImg'), dtTitle=$('#dtTitle'), dtDesc=$('#dtDesc'), dtFacts=$('#dtFacts'),
+        dtCat=$('#dtCat'), dtIdx=$('#dtIdx'), dtSub=$('#dtSub'), dtLink=$('#dtLink'),
+        dtVideo=$('#dtVideo'), dtIframe=$('#dtIframe'), dtHero=$('#dtHero'), dtRich=$('#dtRich');
+  let cards=[], idx=0;
+
+  function render(){
+    const c=cards[idx];
+    if(!c) return;
+    const grid=c.closest('.cv__grid');
+    const catEn=(grid&&grid.dataset.en)||'';
+    dtImg.src=$('img',c).getAttribute('src');
+    dtImg.alt=c.dataset.en||c.dataset.name;
+    $$('.dt__hero img[data-extra]').forEach(n=>n.remove());
+    dtHero.classList.toggle('ar169', c.dataset.ar==='169');
+    const gal=(c.dataset.gallery||'').split('|').filter(Boolean);
+    gal.forEach(src=>{
+      const im=document.createElement('img');
+      im.dataset.extra='1'; im.src=src; im.alt=dtImg.alt; im.className='dt__extra';
+      im.addEventListener('load',()=>{
+        if(im.naturalHeight>im.naturalWidth*1.02) im.classList.add('dt__extra--tall');
+      });
+      dtHero.appendChild(im);
+    });
+    if(c.dataset.video){
+      dtVideo.hidden=false; dtImg.hidden=true;
+      dtIframe.src='https://www.youtube-nocookie.com/embed/'+c.dataset.video+'?rel=0';
+    }else{
+      dtVideo.hidden=true; dtImg.hidden=false; dtIframe.src='';
+    }
+    if(c.dataset.link){
+      dtLink.href=c.dataset.link;
+      dtLink.textContent=(c.dataset.linklabel||'View project')+' ↗';
+      dtLink.hidden=false;
+    }else{ dtLink.hidden=true; dtLink.removeAttribute('href'); }
+    dtTitle.textContent=c.dataset.en||c.dataset.name;
+    dtDesc.innerHTML=c.dataset.desc||'';
+    dtCat.textContent=catEn;
+    dtIdx.textContent=String(idx+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+    dtSub.textContent=[catEn,c.dataset.year].filter(Boolean).join(' — ');
+    dtFacts.innerHTML=
+      '<div><dt>Year</dt><dd>'+(c.dataset.year||'—')+'</dd></div>'+
+      '<div><dt>Role</dt><dd>'+(c.dataset.role||'—')+'</dd></div>'+
+      '<div><dt>Category</dt><dd>'+(catEn||'—')+'</dd></div>'+
+      (c.dataset.medium?'<div><dt>Materials</dt><dd>'+c.dataset.medium+'</dd></div>':'')+
+      (c.dataset.credit?'<div><dt>Shown</dt><dd>'+c.dataset.credit+'</dd></div>':'');
+
+    /* 长文模板：有 data-tpl 的项目渲染深页正文 */
+    dtRich.innerHTML='';
+    if(c.dataset.tpl){
+      const tpl=document.getElementById('tpl-'+c.dataset.tpl);
+      if(tpl&&'content' in tpl){ dtRich.appendChild(tpl.content.cloneNode(true)); }
+    }
+    const nav=document.querySelector('.dt__nav');
+    if(nav) nav.style.display = cards.length<2 ? 'none' : '';
+  }
+  function openDetail(card){
+    const grid=card.closest('.cv__grid');
+    cards=$$('.card',grid);
+    idx=cards.indexOf(card);
+    render();
+    show(detailview);
+    history.replaceState(null,'','#'+(grid?grid.dataset.cat:currentKey)+'-'+(idx+1));
+  }
+  $$('.card').forEach(card=>{
+    card.addEventListener('click',e=>{e.preventDefault();openDetail(card);});
+  });
+  $('#dtBack').addEventListener('click',()=>{show(catview);history.replaceState(null,'','#'+currentKey);});
+  $('#dtPrev').addEventListener('click',()=>{idx=(idx-1+cards.length)%cards.length;render();});
+  $('#dtNext').addEventListener('click',()=>{idx=(idx+1)%cards.length;render();});
+
+  /* ---------- 顶栏 ---------- */
+  $('#brand').addEventListener('click',e=>{e.preventDefault();show(home);history.replaceState(null,'','#');});
+  $$('[data-act]').forEach(b=>b.addEventListener('click',e=>{
+    e.preventDefault();
+    if(b.dataset.act==='work'){show(home);history.replaceState(null,'','#');}
+    else if(b.dataset.act==='about'){openAbout();}
+  }));
+
+  /* ---------- 键盘 ---------- */
+  document.addEventListener('keydown',e=>{
+    if(detailview.classList.contains('on')){
+      if(e.key==='Escape'){show(catview);history.replaceState(null,'','#'+currentKey);}
+      if(e.key==='ArrowLeft'){idx=(idx-1+cards.length)%cards.length;render();}
+      if(e.key==='ArrowRight'){idx=(idx+1)%cards.length;render();}
+      return;
+    }
+    if((catview.classList.contains('on')||about.classList.contains('on'))&&e.key==='Escape'){
+      show(home);history.replaceState(null,'','#');
+    }
+  });
+
+  /* ---------- 深链接 ---------- */
+  (function initFromHash(){
+    const h=(location.hash||'').replace('#','');
+    if(!h) return;
+    if(h==='about'){openAbout();return;}
+    if(h==='exhibition'){openAbout();openTab('exh');history.replaceState(null,'','#exhibition');return;}
+    const [k,n]=h.split('-');
+    if(!k||!grids.some(g=>g.dataset.cat===k)) return;
+    openCat(k);
+    if(n&&currentGrid){
+      const list=$$('.card',currentGrid);
+      const c=list[Math.max(0,Math.min(list.length-1,parseInt(n,10)-1))];
+      if(c) openDetail(c);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
