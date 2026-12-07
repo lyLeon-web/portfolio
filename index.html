@@ -162,6 +162,7 @@ body.night .bubble__cv{box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 0 26px rgb
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center 55%;
   opacity:0;transition:none;
+  backface-visibility:hidden;will-change:opacity;
 }
 .hero__img.on{opacity:1}
 .hero__shade{
@@ -837,8 +838,8 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 <div class="page on" id="home">
   <section class="hero" id="hero" aria-label="Selected work, slideshow">
     <div class="hero__stage">
-      <img class="hero__img on" src="assets/banner/bn_01.jpg" alt="">
-      <img class="hero__img" src="assets/banner/bn_02.jpg" alt="">
+      <img class="hero__img on" src="assets/banner/bn_02.jpg" alt="">
+      <img class="hero__img" src="assets/banner/bn_01.jpg" alt="">
       <img class="hero__img" src="assets/banner/bn_03.jpg" alt="">
       <img class="hero__img" src="assets/banner/bn_04.jpg" alt="">
       <img class="hero__img" src="assets/banner/bn_05.jpg" alt="">
@@ -2195,21 +2196,25 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       if(k===i) return;
       const from=imgs[i], to=imgs[k];
       i=k;
-      /* JS 驱动的交叉淡入（用 setInterval，不依赖 CSS transition / rAF） */
-      to.style.zIndex='2'; from.style.zIndex='1';
-      const dur=900, t0=performance.now();
+      /* 只让「新图」在「旧图」之上淡入，旧图始终保持不透明。
+         两张图同时半透明会露出底下的深色，切换一瞬间会闪一下明暗。 */
+      from.style.zIndex='1'; from.style.opacity='1';
+      to.style.zIndex='2';
       to.style.opacity='0';
+      const dur=760, t0=performance.now();
       const iv=setInterval(function(){
         const now=performance.now();
         let p=(now-t0)/dur; if(p>1)p=1;
         const e=p<.5?(2*p*p):(1-Math.pow(-2*p+2,2)/2);
         to.style.opacity=String(e);
-        from.style.opacity=String(1-e);
         if(p>=1){
           clearInterval(iv);
-          from.style.opacity='0'; from.style.zIndex=''; to.style.zIndex='';
+          to.style.opacity='1'; to.style.zIndex='';
+          imgs.forEach(function(m,j){
+            if(j!==i){ m.style.opacity='0'; m.style.zIndex=''; }
+          });
         }
-      },24);
+      },16);
     }
     function start(){ clearInterval(timer); timer=setInterval(()=>go(i+1),5200); }
     function stop(){ clearInterval(timer); }
