@@ -477,6 +477,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .dt__facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.38;margin-bottom:3px}
 .dt__facts dd{font-size:15px}
 .dt__desc{font-size:clamp(15px,1.1vw,18px);line-height:1.78;max-width:68ch}
+/* 非原创声明（红字） */
+.dt__note{
+  display:block;margin:0 0 18px;padding:12px 14px;
+  border-left:2px solid #D31B24;background:rgba(211,27,36,.06);
+  color:#D31B24;font-family:var(--mono);font-size:12px;line-height:1.7;
+  letter-spacing:.02em;
+}
+.dt__note b{display:block;margin-bottom:4px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+body.night .dt__note{color:#FF6B70;border-left-color:#FF6B70;background:rgba(255,107,112,.08)}
 .dt__link{display:inline-block;margin-top:clamp(20px,3vh,32px);font-size:15px;border-bottom:1px solid currentColor;padding-bottom:4px}
 .dt__link:hover{opacity:.5}
 .dt__link[hidden]{display:none}
@@ -1187,7 +1196,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       <span class="card__img"><img src="assets/anim_04a.jpg" alt="Social Media Motion Set"></span>
       <span class="card__meta"><span class="card__name">Social Media Motion Set</span><span class="card__year">2026</span></span>
     </a>
-    <a class="card" href="#" data-name="你好" data-en="Hello" data-year="2026" data-role="2D Animation / After Effects" data-cat-name="Animation" data-video="GdT6BuqThvk" data-gallery="assets/anim_05b.jpg|assets/anim_05c.jpg|assets/anim_05d.jpg|assets/anim_05e.jpg" data-link="https://youtu.be/GdT6BuqThvk" data-linklabel="Watch on YouTube" data-desc="A typographic short in which the word “Hello” is drawn as a continuous paper ribbon and travels through a paper-cut world — a forest in autumn, a sunrise over layered hills, a night sky where a jellyfish nebula drifts by, and finally an underwater reef. A small traveller with a blue backpack walks through every scene, following the letterform as it unfolds.">
+    <a class="card" href="#" data-name="你好" data-en="Hello" data-year="2026" data-role="2D Animation / After Effects" data-cat-name="Animation" data-gallery="assets/anim_05b.jpg|assets/anim_05c.jpg|assets/anim_05d.jpg|assets/anim_05e.jpg" data-link="https://youtu.be/GdT6BuqThvk" data-linklabel="Watch on YouTube" data-desc="<span class='dt__note'><b>Disclaimer</b>This is not an original work. Parts of this animation are copied and traced from an existing artist's artwork, reproduced here purely as a study exercise. All credit for the original imagery belongs to its author.</span>A typographic short in which the word “Hello” is drawn as a continuous paper ribbon and travels through a paper-cut world — a forest in autumn, a sunrise over layered hills, a night sky where a jellyfish nebula drifts by, and finally an underwater reef. A small traveller with a blue backpack walks through every scene, following the letterform as it unfolds.">
       <span class="card__img"><img src="assets/anim_05a.jpg" alt="Hello"></span>
       <span class="card__meta"><span class="card__name">Hello</span><span class="card__year">2026</span></span>
     </a>
