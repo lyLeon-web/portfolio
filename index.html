@@ -34,14 +34,46 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 
-/* ============ 顶栏 ============ */
+/* ============ 顶栏（液态玻璃） ============ */
 .hdr{
   position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:100;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 var(--pad);
-  background:rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(26px) saturate(190%) contrast(108%) brightness(1.06);
+  backdrop-filter:blur(26px) saturate(190%) contrast(108%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(255,255,255,.45),
+    0 1px 0 rgba(0,0,0,.045),
+    0 10px 34px -14px rgba(20,30,60,.28);
   font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  isolation:isolate;
+}
+/* 玻璃边缘高光与流体质感 */
+.hdr::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(120% 180% at 8% -40%,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 55%),
+    radial-gradient(90% 160% at 88% 140%,rgba(214,232,255,.55) 0%,rgba(214,232,255,0) 60%),
+    linear-gradient(90deg,rgba(255,214,240,.22),rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(198,232,255,.24));
+  opacity:.9;
+}
+.hdr::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.10) 20%,rgba(0,0,0,.10) 80%,rgba(0,0,0,0));
+}
+body.night .hdr{
+  background:linear-gradient(180deg,rgba(26,26,26,.62),rgba(18,18,18,.40));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.07),
+    0 10px 34px -14px rgba(0,0,0,.65);
+}
+body.night .hdr::before{
+  background:
+    radial-gradient(120% 180% at 8% -40%,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 55%),
+    radial-gradient(90% 160% at 88% 140%,rgba(90,130,200,.30) 0%,rgba(90,130,200,0) 60%);
 }
 .hdr__l{display:flex;align-items:baseline;gap:10px;font-weight:500;letter-spacing:.16em}
 .hdr__l em{font-style:normal;color:var(--mute);font-size:10px;letter-spacing:.2em}
@@ -76,13 +108,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
     radial-gradient(circle at 78% 82%,rgba(206,236,255,.26) 0%,rgba(206,236,255,0) 48%);
 }
 .bubble__cv{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 10px 28px rgba(140,175,230,.22),0 2px 8px rgba(140,175,230,.14),inset 0 0 26px rgba(178,205,240,.30),inset 0 -10px 20px rgba(190,215,248,.28)}
-.bubble__mask{
-  position:absolute;inset:0;pointer-events:none;
-  -webkit-mask-image:radial-gradient(circle closest-side,#000 98%,rgba(0,0,0,0) 100%);
-  mask-image:radial-gradient(circle closest-side,#000 98%,rgba(0,0,0,0) 100%);
-}
-.bubble__copy{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;user-select:none;-webkit-user-select:none}
-.bubble__copy .cat{pointer-events:none}
 .bubble__rim{
   position:absolute;inset:0;border-radius:50%;pointer-events:none;
   background:conic-gradient(from 205deg,#ffc6ea,#bfe4ff,#ffe3a4,#f3c2ff,#a8f0e0,#ffd6ea,#ffc6ea);
@@ -109,7 +134,88 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   position:absolute;right:21%;bottom:22%;width:8%;height:5%;border-radius:50%;
   background:#fff;filter:blur(3px);opacity:.55;pointer-events:none;
 }
+body.night .bubble__lens{
+  background:#0A0A0A;
+  box-shadow:inset 0 0 18px rgba(255,255,255,.07);
+}
+body.night .bubble__lens::after{
+  background:
+    radial-gradient(circle at 22% 20%,rgba(255,150,220,.18) 0%,rgba(255,150,220,0) 46%),
+    radial-gradient(circle at 78% 82%,rgba(120,190,255,.16) 0%,rgba(120,190,255,0) 48%);
+}
+body.night .bubble__gloss{
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 20%,rgba(255,255,255,0) 44%);
+}
+body.night .bubble__spec,body.night .bubble__spec2{opacity:.5}
+body.night .bubble__cv{box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 0 26px rgba(120,150,200,.18),inset 0 -10px 20px rgba(110,140,200,.16)}
 .cats{position:relative;z-index:1;list-style:none;width:100%}
+
+/* ---------- 首页全屏图片层（首屏 Hero） ---------- */
+.hero{
+  position:relative;
+  height:calc(100svh - var(--hdr));
+  margin-top:var(--hdr);
+  overflow:hidden;background:#0A0A0A;
+}
+.hero__stage{position:absolute;inset:0}
+.hero__img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 55%;
+  opacity:0;transition:none;
+}
+.hero__img.on{opacity:1}
+.hero__shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.10) 58%,rgba(0,0,0,.62) 92%,rgba(0,0,0,.72) 100%);
+}
+.hero__down{
+  position:absolute;left:50%;bottom:clamp(18px,4vh,42px);transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:9px;
+  color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  cursor:pointer;
+}
+.hero__down svg{display:block;opacity:.9;animation:heroArrow 2.2s var(--ease) infinite}
+@keyframes heroArrow{
+  0%,100%{transform:translateY(-2px);opacity:.55}
+  50%{transform:translateY(5px);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero__down svg{animation:none}
+}
+/* 首屏左右切换键 */
+.hero__nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.55);
+  opacity:.78;transition:opacity .3s var(--ease),transform .3s var(--ease),background .3s var(--ease);
+}
+.hero__nav:hover{opacity:1;background:rgba(255,255,255,.24)}
+.hero__nav--prev{left:clamp(10px,2vw,26px)}
+.hero__nav--next{right:clamp(10px,2vw,26px)}
+.hero__nav:active{transform:translateY(-50%) scale(.94)}
+/* 回到图片层的向上键 */
+.totop{
+  position:fixed;left:var(--pad);bottom:calc(var(--pad) + 4px);z-index:70;
+  width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.72);
+  border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:0 10px 26px rgba(20,30,60,.10),inset 0 1px 0 rgba(255,255,255,.9);
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:background .3s var(--ease);
+}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:#fff}
+body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+@media (max-width:700px){
+  .hero__nav{width:38px;height:38px}
+  .hero__nav svg{width:20px;height:20px}
+}
 .row{position:relative}
 .cat{
   display:block;width:100%;text-align:center;white-space:nowrap;
@@ -142,9 +248,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   position:sticky;top:var(--hdr);z-index:90;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   height:var(--sub);padding:0 var(--pad);
-  border-bottom:1px solid var(--line);
-  background:rgba(255,255,255,.94);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(230,230,230,.55);
+  background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.40));
+  -webkit-backdrop-filter:blur(26px) saturate(185%) contrast(106%) brightness(1.05);
+  backdrop-filter:blur(26px) saturate(185%) contrast(106%) brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.78),
+    inset 0 -1px 0 rgba(255,255,255,.38),
+    0 10px 30px -18px rgba(20,30,60,.24);
   font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
 }
 .bar button{position:relative;padding-bottom:2px}
@@ -642,12 +753,12 @@ body.introing .hdr{visibility:hidden}
 #musicBtn.off .mwave{display:none}
 #musicBtn.off .mslash{display:block}
 .sndhint{
-  position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,14px);
+  position:fixed;left:50%;top:calc(var(--hdr) + 16px);z-index:60;transform:translate(-50%,-14px);
   display:inline-flex;align-items:center;gap:9px;
   padding:9px 15px;border:1px solid var(--line);border-radius:999px;
   background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
   font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--mute);
-  opacity:0;pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease);
+  opacity:0;pointer-events:none;transition:transform .5s var(--ease);
   cursor:pointer;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;
 }
 .sndhint.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
@@ -662,7 +773,14 @@ body.night{
   --ink:#F4F4F4;--paper:#0A0A0A;--line:#2A2A2A;--mute:#8E8E8E;
 }
 body.night .hdr{background:rgba(10,10,10,.9)}
-body.night .bar{background:rgba(10,10,10,.94)}
+body.night .bar{
+  background:linear-gradient(180deg,rgba(26,26,26,.66),rgba(14,14,14,.52));
+  border-bottom-color:rgba(60,60,60,.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    0 10px 30px -18px rgba(0,0,0,.6);
+}
 body.night .preview{background:rgba(10,10,10,.94)}
 body.night .bubble__lens{
   background:#0A0A0A;
@@ -717,6 +835,32 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 <main>
 <!-- ================= 首页：纯类别清单 ================= -->
 <div class="page on" id="home">
+  <section class="hero" id="hero" aria-label="Selected work, slideshow">
+    <div class="hero__stage">
+      <img class="hero__img on" src="assets/banner/bn_01.jpg" alt="">
+      <img class="hero__img" src="assets/banner/bn_02.jpg" alt="">
+      <img class="hero__img" src="assets/banner/bn_03.jpg" alt="">
+      <img class="hero__img" src="assets/banner/bn_04.jpg" alt="">
+      <img class="hero__img" src="assets/banner/bn_05.jpg" alt="">
+      <img class="hero__img" src="assets/banner/bn_06.jpg" alt="">
+      <img class="hero__img" src="assets/banner/bn_07.jpg" alt="">
+      <img class="hero__img" src="assets/banner/bn_08.jpg" alt="">
+      <img class="hero__img" src="assets/banner/bn_09.jpg" alt="">
+    </div>
+    <div class="hero__shade"></div>
+    <button class="hero__nav hero__nav--prev" id="heroPrev" type="button" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg>
+    </button>
+    <button class="hero__nav hero__nav--next" id="heroNext" type="button" aria-label="Next image">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5L16.5 12 9 19.5"/></svg>
+    </button>
+    <button class="hero__down" id="heroDown" type="button" aria-label="Scroll down to work">
+      <span>Work</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v15"/><path d="M5.5 12.5L12 19l6.5-6.5"/>
+      </svg>
+    </button>
+  </section>
   <section class="home">
     <div class="bubbles" aria-hidden="true"></div>
     <ul class="cats">
@@ -744,7 +888,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       <li class="row" data-key="video" data-img="assets/fl_01.jpg">
         <button class="cat" data-cat="video" data-en="Film &amp; Video"><span class="cat__en">Film &amp; Video</span></button>
       </li>
-      <li class="row" data-key="research" data-img="assets/editorial.jpg">
+      <li class="row" data-key="research" data-img="assets/editorial_color.jpg">
         <button class="cat" data-cat="research" data-en="Research"><span class="cat__en">Research</span></button>
       </li>
       <li class="row" data-key="grad" data-img="assets/grad_poster.jpg">
@@ -754,6 +898,11 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         <button class="cat" data-cat="portfolio" data-en="Portfolio"><span class="cat__en">Portfolio</span></button>
       </li>
     </ul>
+    <button class="totop" id="toTop" type="button" aria-label="Back to images">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20V5"/><path d="M5.5 11.5L12 5l6.5 6.5"/>
+      </svg>
+    </button>
   </section>
 </div>
 
@@ -1104,6 +1253,14 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 
   <!-- 海报设计 -->
   <div class="cv__grid" data-cat="poster" data-en="Poster Design" data-parent="graphic" data-subtitle="Graphic Design — Poster">
+    <a class="card" href="#" data-name="呼唤" data-en="The Call" data-role="Social Poster / Digital Illustration" data-cat-name="Poster Design" data-gallery="assets/post_call_02.jpg|assets/post_call_03.jpg" data-desc="Arctic sea ice seen from above, cracked into a field of white plates around one open lead of blue water. A polar bear floats in the middle of it, small enough to be a dot. The poster is about what disappears when the ice does — a habitat breaking up from the top down, and a body with nowhere left to stand.">
+      <span class="card__img"><img src="assets/post_call_01.jpg" alt="The Call"></span>
+      <span class="card__meta"><span class="card__name">The Call</span></span>
+    </a>
+    <a class="card" href="#" data-name="做自己" data-en="To Be Yourself" data-role="Poster Series / Illustration" data-cat-name="Poster Design" data-gallery="assets/post_rg_02.jpg|assets/post_rg_03.jpg|assets/post_rg_04.jpg|assets/post_rg_05.jpg|assets/post_rg_06.jpg" data-desc="Red and green are the two colours that are not supposed to sit together — and in this series they are the whole picture. Two girls in red and green dresses dance in the places they are not meant to: the middle of the street, the beach at night, a garden under the moon. Same logic, both ways: what some people find unacceptable is simply two people being happy. A six-poster series about ignoring the noise and dancing anyway.">
+      <span class="card__img"><img src="assets/post_rg_01.jpg" alt="To Be Yourself"></span>
+      <span class="card__meta"><span class="card__name">To Be Yourself</span></span>
+    </a>
     <a class="card" href="#" data-name="你会AI我吗" data-en="Do You AI Me?" data-year="2026" data-role="Concept Poster / Digital Illustration" data-cat-name="Poster Design" data-desc="Commissioned by director Miao Shihan as the concept poster for a futuristic sci-fi drama about AI and family ethics — a “gentle cage” woven for an East Asian family, where control under the guise of love hides beneath data and algorithms. The image holds the mother and daughter's confrontation and embrace, the moment the “perfect illusion” is torn apart. Painted in Procreate with multiple layers and custom brushes; warm–cool contrast and hard geometric cuts against soft blending. The film received the University Special Attention Honor at the 2026 China Golden Rooster and Hundred Flowers Film Festival, and the poster is exhibited online and offline alongside it.">
       <span class="card__img"><img src="assets/post_01.jpg" alt="Do You AI Me?"></span>
       <span class="card__meta"><span class="card__name">Do You AI Me?</span><span class="card__year">2026</span></span>
@@ -1140,6 +1297,10 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 
   <!-- 游戏开发 -->
   <div class="cv__grid" data-cat="game" data-en="Game Design">
+    <a class="card" href="#" data-name="荔枝碗船厂 VR" data-en="Lychee Bowl Shipyard — VR" data-year="2026" data-role="VR Experience · Spatial Narrative" data-cat-name="Game Design" data-gallery="assets/gs_lyw_02.jpg|assets/gs_lyw_03.jpg|assets/gs_lyw_04.jpg" data-medium="Unity, XR Interaction Toolkit, Meta Quest 3, custom low-poly sets" data-credit="Spatial narrative project — Macao Polytechnic University, 2026" data-link="https://youtu.be/q1mJEneBcIk" data-linklabel="Watch the VR experience" data-desc="A VR walk through Macao's Lychee Bowl shipyard, rebuilt from the GPS tracks, sensory notes and body data collected on site. The old yard becomes a low-poly playroom of chests, blocks and red light — walking through the space is the story. <i>Team project — Li Yang 李飏, Ma Shengxuan 马晟轩, Chai Shiyi 柴施翌.</i>">
+      <span class="card__img"><img src="assets/gs_lyw_01.jpg" alt="Lychee Bowl Shipyard — VR"></span>
+      <span class="card__meta"><span class="card__name">Lychee Bowl Shipyard — VR</span><span class="card__year">2026</span></span>
+    </a>
     <a class="card" href="#" data-name="别让大鹅逮住你" data-en="Don't Let the Big Goose Catch You" data-year="2026" data-role="VR Game · Concept, Level, Enemy AI &amp; Build" data-cat-name="Game Design" data-tpl="goose" data-medium="Unity, C#, NavMesh AI, Animator state machine, FMOD, Meta Quest 2/3" data-credit="Rookie Awards 2026 — Immersive Media · Macao Polytechnic University" data-link="https://www.therookies.co/entries/46259" data-linklabel="The Rookies — entry 46259" data-desc="A VR escape game played at the height of a child. Lin Xi wakes inside her own childhood home with the proportions slightly wrong — corridors too narrow, ceilings too low, furniture built for someone larger — and something white and enormous is walking the same halls. Collect the memory fragments, find the keys, and get out before the goose catches you. <i>Team project — Li Yang 李飏, Zheng Qiao 郑乔, Chen Nuo 陈诺, Cui Zhuque 崔朱雀.</i>">
       <span class="card__img"><img src="assets/gs_cover.jpg" alt="Don't Let the Big Goose Catch You"></span>
       <span class="card__meta"><span class="card__name">Don't Let the Big Goose Catch You</span><span class="card__year">2026</span></span>
@@ -1153,8 +1314,12 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       <span class="card__meta"><span class="card__name">Childlike Innocence 童心</span><span class="card__year">2025</span></span>
     </a>
     <a class="card" href="#" data-name="天堂之心 2.0" data-en="Heart of Paradise 2.0" data-year="2024" data-role="Board Game / Concept, Systems, Dice, Art Direction &amp; Prototype" data-cat-name="Game Design" data-tpl="paradise" data-medium="Printed board, 3 custom dice, 150+ cards, 4 pawns, paper prototype" data-credit="Game Planning — mid-term project, Macao Polytechnic University, 2024" data-desc="A cat-themed board game with a hidden traitor. Kittens race across a map of grassland, forest, volcano and cave to seize the Heart of Paradise — except one of them is the Exploding Cat, carrying a bomb card it has to hand off before anyone reaches the finish line. 3–4 players, 14 and up, 30–40 minutes. Designed, drawn and prototyped solo, then cut from 1.0 to 2.0 after seven playtest problems.">
-      <span class="card__img"><img src="assets/bg_board.jpg" alt="Heart of Paradise 2.0"></span>
+      <span class="card__img"><img src="assets/bg_board2.jpg" alt="Heart of Paradise 2.0"></span>
       <span class="card__meta"><span class="card__name">Heart of Paradise 2.0</span><span class="card__year">2024</span></span>
+    </a>
+    <a class="card" href="#" data-name="线上商法" data-en="Online Hustle — 線上商法" data-year="2024" data-role="Board Game / Gameplay &amp; Rulebook, Visual Layout — team of four" data-cat-name="Game Design" data-gallery="assets/gs_os_02.jpg|assets/gs_os_04.jpg|assets/gs_os_03.jpg|assets/gs_os_05.jpg" data-medium="Printed box, 60+ cards, die-cut tokens, printed rulebook, score board" data-credit="Game Planning — group project of four, Macao Polytechnic University, 2024" data-desc="A deck-building card duel about running a virtual idol. Two to four players sign idols, build a following and gamble their budget on boosts, unicorns and likes — the first to reach 100% fans wins, unless someone's idol goes bankrupt first. A strategy game with a black-humour edge, made in a team of four. <i>My part — gameplay writing, the rulebook, and the visual layout of the box, cards and manual.</i>">
+      <span class="card__img"><img src="assets/gs_os_01.jpg" alt="Online Hustle board game"></span>
+      <span class="card__meta"><span class="card__name">Online Hustle 線上商法</span><span class="card__year">2024</span></span>
     </a>
   </div>
 
@@ -1224,7 +1389,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       <span class="card__img"><img src="assets/md2_b.jpg" alt="Reading Corner"></span>
       <span class="card__meta"><span class="card__name">Reading Corner</span></span>
     </a>
-    <a class="card" href="#" data-name="罗马 25" data-en="ROMA 25 — Printed Diorama" data-year="2024" data-role="Diorama design, 3D modelling, resin printing, assembly" data-cat-name="3D Model" data-gallery="assets/md3_a.jpg|assets/md3_b.jpg|assets/md3_d.jpg|assets/md3_e.jpg|assets/md3_f.jpg" data-medium="3ds Max, white resin, FDM/SLA printing, hand cleaning" data-desc="A souvenir diorama on a round plinth: two storeys of Roman arcade, a legionary with a spear, a supply truck and a signboard reading 25 周年. Built in 3ds Max as one printable assembly, then printed in white resin and cleaned by hand — no paint, so the arches, the roof tiles and the figure have to survive on geometry and light alone. Tested at table distance, which is how a souvenir is actually looked at.">
+    <a class="card" href="#" data-name="罗马 25" data-en="ROMA 25 — Printed Diorama" data-year="2024" data-role="Diorama design, 3D modelling, resin printing, assembly" data-cat-name="3D Model" data-gallery="assets/md3_g.jpg|assets/md3_a.jpg|assets/md3_b.jpg|assets/md3_d.jpg|assets/md3_e.jpg|assets/md3_f.jpg" data-medium="3ds Max, white resin, FDM/SLA printing, hand cleaning" data-desc="A souvenir diorama on a round plinth: two storeys of Roman arcade, a legionary with a spear, a supply truck and a signboard reading 25 周年. Built in 3ds Max as one printable assembly, then printed in white resin and cleaned by hand — no paint, so the arches, the roof tiles and the figure have to survive on geometry and light alone. Tested at table distance, which is how a souvenir is actually looked at.">
       <span class="card__img"><img src="assets/md3_c.jpg" alt="ROMA 25 printed diorama"></span>
       <span class="card__meta"><span class="card__name">ROMA 25 — Printed Diorama</span><span class="card__year">2024</span></span>
     </a>
@@ -1235,6 +1400,18 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     <a class="card" href="#" data-name="羽" data-en="Feather — Tie Clip" data-role="Jewellery design, 3D modelling, material and render" data-cat-name="3D Model" data-gallery="assets/md5_b.jpg|assets/md5_c.jpg|assets/md5_d.jpg|assets/md5_e.jpg" data-medium="3ds Max — hard-surface modelling, engraved filigree, emerald and gold materials" data-desc="A tie clip built around the wing of the black-faced spoonbill, the bird Macau treats as its own. The wing is the body of the clip; the small feathers are drawn as leaves, so the piece reads as both plumage and foliage, and the green stones scattered across the wing stand in for the light coming off the feathers in sun. Modelled in 3ds Max, with the filigree engraved as geometry rather than mapped, so the piece would hold up if it were cast.">
       <span class="card__img"><img src="assets/md5_a.jpg" alt="Feather tie clip"></span>
       <span class="card__meta"><span class="card__name">Feather — Tie Clip</span></span>
+    </a>
+    <a class="card" href="#" data-name="卧室角落" data-en="Bedroom Diorama" data-year="2023" data-role="Miniature diorama / Modelling, lighting, render" data-cat-name="3D Model" data-medium="Blender — low-poly interior, Cycles render" data-desc="A cutaway box of a bedroom: plank floor, blue walls, a wooden bed with turned posts, a bedside table and a lamp under a paper shade, a shelf with two books and a cactus, one framed print on the wall. Built in Blender as a study of how much a small isometric scene can tell you with almost no detail.">
+      <span class="card__img"><img src="assets/md_bed.jpg" alt="Bedroom Diorama"></span>
+      <span class="card__meta"><span class="card__name">Bedroom Diorama</span><span class="card__year">2023</span></span>
+    </a>
+    <a class="card" href="#" data-name="浴室一角" data-en="Bathroom Diorama" data-year="2023" data-role="Miniature diorama / Modelling, materials, lighting, render" data-cat-name="3D Model" data-medium="Blender — low-poly interior, tile and ceramic materials, Cycles render" data-desc="The same cutaway format, one room further: a claw-foot bath full of bath bombs, a toilet and a pedestal sink in brass and ceramic, green tiles, a mirror, a wooden stool with towels and bottles on it, one warm lamp doing all the light. Built in Blender in 2023 — the textures are deliberately a little worn, so the room reads as lived in rather than new.">
+      <span class="card__img"><img src="assets/md_bath.jpg" alt="Bathroom Diorama"></span>
+      <span class="card__meta"><span class="card__name">Bathroom Diorama</span><span class="card__year">2023</span></span>
+    </a>
+    <a class="card" href="#" data-name="船厂街区" data-en="Shipyard Street — Clay" data-role="Environment and figures / clay pass" data-cat-name="3D Model" data-medium="Modular shophouses, street set dressing, low-poly figures, clay render" data-desc="A working street in clay: shophouse façades with roller shutters and lattice windows, bamboo scaffolding and roof awnings, stacks of timber and coils of rope, and five figures carrying planks, sawing and hauling. Built as modules so the block can be extended sideways, and left untextured on purpose — at clay stage every silhouette has to explain what the place is for.">
+      <span class="card__img"><img src="assets/md6_01.jpg" alt="Shipyard Street clay render"></span>
+      <span class="card__meta"><span class="card__name">Shipyard Street — Clay</span></span>
     </a>
   </div>
 
@@ -1993,6 +2170,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         cats.style.setProperty('--catfit',next.toFixed(2)+'px');
         guard++;
       }
+      if(window.__bubbleMeasure) window.__bubbleMeasure();
     }
     fit();
     window.__fitCats=fit;
@@ -2000,6 +2178,111 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     setTimeout(fit,120);
     let t=null;
     window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120);});
+  })();
+
+  /* ---------- 首屏全屏图片层 ---------- */
+  (function(){
+    const hero=$('#hero'); if(!hero) return;
+    const imgs=$$('.hero__img',hero), down=$('#heroDown'), list=$('.home');
+    let i=0, timer=null;
+
+    /* 刷新时不要沿用上次的滚动位置，首屏始终从图片层开始 */
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    window.scrollTo(0,0);
+
+    function go(k){
+      k=(k+imgs.length)%imgs.length;
+      if(k===i) return;
+      const from=imgs[i], to=imgs[k];
+      i=k;
+      /* JS 驱动的交叉淡入（用 setInterval，不依赖 CSS transition / rAF） */
+      to.style.zIndex='2'; from.style.zIndex='1';
+      const dur=900, t0=performance.now();
+      to.style.opacity='0';
+      const iv=setInterval(function(){
+        const now=performance.now();
+        let p=(now-t0)/dur; if(p>1)p=1;
+        const e=p<.5?(2*p*p):(1-Math.pow(-2*p+2,2)/2);
+        to.style.opacity=String(e);
+        from.style.opacity=String(1-e);
+        if(p>=1){
+          clearInterval(iv);
+          from.style.opacity='0'; from.style.zIndex=''; to.style.zIndex='';
+        }
+      },24);
+    }
+    function start(){ clearInterval(timer); timer=setInterval(()=>go(i+1),5200); }
+    function stop(){ clearInterval(timer); }
+
+    /* 初始：第一张可见 */
+    imgs.forEach((m,k)=>{ m.style.opacity=k===0?'1':'0'; });
+
+    /* 箭头：滑到类别清单 */
+    /* 滚到类别清单（带一次误差校正，避免停在上沿差十几像素） */
+    function toList(smooth){
+      const t=list.getBoundingClientRect().top+window.scrollY;
+      window.scrollTo({top:t,behavior:smooth?'smooth':'instant'});
+      setTimeout(()=>{
+        const d=list.getBoundingClientRect().top;
+        if(Math.abs(d)>2) window.scrollTo({top:window.scrollY+d,behavior:'instant'});
+        if(window.__bubbleKick) window.__bubbleKick();
+      },smooth?760:60);
+    }
+    window.__toList=toList;
+
+    if(down&&list) down.addEventListener('click',()=>toList(true));
+
+    /* 首屏左右快速切换键 */
+    const prev=$('#heroPrev'), next=$('#heroNext'), toTopBtn=$('#toTop');
+    const homePage=$('#home');
+    if(prev) prev.addEventListener('click',()=>{ go(i-1); start(); });
+    if(next) next.addEventListener('click',()=>{ go(i+1); start(); });
+
+    /* 向上键：从清单层回到图片首屏 */
+    let goingHero=false;
+    if(toTopBtn){
+      toTopBtn.addEventListener('click',()=>{
+        goingHero=true;
+        window.scrollTo({top:0,behavior:'smooth'});
+        setTimeout(()=>{ window.scrollTo({top:0,behavior:'instant'}); },760);
+        setTimeout(()=>{ goingHero=false; },1000);
+      });
+    }
+    function syncTopBtn(){
+      if(!toTopBtn) return;
+      const on=homePage.classList.contains('on') && window.scrollY>80;
+      toTopBtn.classList.toggle('on',on);
+    }
+    window.addEventListener('scroll',syncTopBtn,{passive:true});
+    setInterval(syncTopBtn,200);
+    syncTopBtn();
+
+    /* 只在首屏可见时轮播，滚走后停下省电 */
+    start();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(es=>{
+        es.forEach(e=>{ e.isIntersecting?start():stop(); });
+      },{threshold:.05}).observe(hero);
+    }
+
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden) stop(); else start();
+    });
+
+    /* 首屏只允许点箭头下滑；进了清单后鼠标上滑也不回图片层，必须点向上键 */
+    function atHero(){ return homePage.classList.contains('on') && window.scrollY<=2; }
+    function inList(){ return homePage.classList.contains('on') && window.scrollY>2; }
+    window.addEventListener('wheel',e=>{
+      if(atHero() && e.deltaY>0) e.preventDefault();
+      else if(inList() && e.deltaY<0 && !goingHero) e.preventDefault();
+    },{passive:false});
+    let ty=0;
+    window.addEventListener('touchstart',e=>{ ty=e.touches[0].clientY; },{passive:true});
+    window.addEventListener('touchmove',e=>{
+      const dy=e.touches[0].clientY-ty;
+      if(atHero() && dy<0) e.preventDefault();
+      else if(inList() && dy>0 && !goingHero) e.preventDefault();
+    },{passive:false});
   })();
 
   /* ---------- 轻量定时器动画（不依赖 CSS transition，兼容性更好） ---------- */
@@ -2191,9 +2474,16 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 
   function show(el){
     pages.forEach(p=>p.classList.toggle('on',p===el));
+    if(el!==home) window.__skipHero=true;
     window.scrollTo({top:0,behavior:'instant'});
+    /* 回到首页时直接落在类别清单（首屏图片层仍在上面，上滑即可回看） */
+    if(el===home && window.__skipHero && window.__toList){
+      window.__toList(false);
+      setTimeout(()=>window.__toList&&window.__toList(false),140);
+    }
     if(window.__revealKick) window.__revealKick();
     if(el===home && window.__fitCats) window.__fitCats();
+    if(el===home) setTimeout(()=>window.__bubbleMeasure&&window.__bubbleMeasure(),60);
   }
 
   /* ---------- About 面板切换 ---------- */
@@ -2205,9 +2495,9 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   }
   abTabs.forEach(t=>t.addEventListener('click',()=>openTab(t.dataset.tab)));
 
-  /* ---------- 首页：放大镜泡泡（物理漂移 + 边界/相互碰撞挤压） ---------- */
+/* ---------- 首页：放大镜泡泡（物理漂移 + 边界/相互碰撞挤压） ---------- */
 (function(){
-  const homeEl=$('#home'), wrap=$('.bubbles',homeEl), catsEl=$('.cats',homeEl);
+  const pageEl=$('#home'), homeEl=$('.home',pageEl), wrap=$('.bubbles',homeEl), catsEl=$('.cats',homeEl);
   if(!homeEl||!wrap||!catsEl) return;
   if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
 
@@ -2339,11 +2629,10 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     b.ang=angleDeg;
   }
 
-  let last=0, rafId=null, ticks=0;
+  let last=0, ticks=0;
   function step(now){
-    if(rafId!==null) rafId=requestAnimationFrame(step);
     ticks++;
-    if(!homeEl.classList.contains('on')){last=now;return;}
+    if(!pageEl.classList.contains('on')){last=now;return;}
     if(!ready||W<10||H<10){measure(); last=now; return;}
 
     let dt=(now-last)/1000; last=now;
@@ -2353,26 +2642,17 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     bubs.forEach(b=>{
       b.x+=b.vx*dt; b.y+=b.vy*dt;
 
-      if(b.x-b.r<0){
-        b.x=b.r;
-        if(b.vx<0){impact(b,0,Math.abs(b.vx)); b.vx=-b.vx*0.96;}
-      }else if(b.x+b.r>W){
-        b.x=W-b.r;
-        if(b.vx>0){impact(b,0,Math.abs(b.vx)); b.vx=-b.vx*0.96;}
-      }
-      if(b.y-b.r<0){
-        b.y=b.r;
-        if(b.vy<0){impact(b,90,Math.abs(b.vy)); b.vy=-b.vy*0.96;}
-      }else if(b.y+b.r>H){
-        b.y=H-b.r;
-        if(b.vy>0){impact(b,90,Math.abs(b.vy)); b.vy=-b.vy*0.96;}
-      }
+      if(b.x<b.r){b.x=b.r; if(b.vx<0){impact(b,0,Math.abs(b.vx)); b.vx=-b.vx;}}
+      else if(b.x>W-b.r){b.x=W-b.r; if(b.vx>0){impact(b,0,Math.abs(b.vx)); b.vx=-b.vx;}}
+      if(b.y<b.r){b.y=b.r; if(b.vy<0){impact(b,90,Math.abs(b.vy)); b.vy=-b.vy;}}
+      else if(b.y>H-b.r){b.y=H-b.r; if(b.vy>0){impact(b,90,Math.abs(b.vy)); b.vy=-b.vy;}}
 
-      b.vx+=Math.sin(now/2600+b.r)*2.2*dt;
-      b.vy+=Math.cos(now/3100+b.r)*2.2*dt;
+      b.vx+=Math.sin(now/2300+b.r)*3.4*dt;
+      b.vy+=Math.cos(now/2700+b.r*1.7)*3.4*dt;
 
-      const sp=Math.hypot(b.vx,b.vy), vmax=150;
+      const sp=Math.hypot(b.vx,b.vy), vmax=170;
       if(sp>vmax){b.vx*=vmax/sp; b.vy*=vmax/sp;}
+      if(sp<46){const k=46/(sp||1); b.vx*=k; b.vy*=k;}
     });
 
     const a=bubs[0], c=bubs[1];
@@ -2382,18 +2662,32 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     if(dist<minD){
       const nx=dx/dist, ny=dy/dist;
       const overlap=(minD-dist);
+      /* 立刻推开，绝不停在重叠状态 */
       a.x-=nx*overlap/2; a.y-=ny*overlap/2;
       c.x+=nx*overlap/2; c.y+=ny*overlap/2;
 
       const va=a.vx*nx+a.vy*ny, vc=c.vx*nx+c.vy*ny;
+      let hit=0;
       if(va-vc>0){
-        const e=0.94, m=(va+vc)/2;
+        /* 完全弹性：法向分量直接互换，碰上就弹开 */
+        const e=1.0, m=(va+vc)/2;
         const nva=m+(va-m)*e, nvc=m+(vc-m)*e;
         a.vx+=(nva-va)*nx; a.vy+=(nva-va)*ny;
         c.vx+=(nvc-vc)*nx; c.vy+=(nvc-vc)*ny;
+        hit=Math.abs(va-vc);
+      }
+      /* 保底分离速度：接触瞬间就给一个向外的推力，避免黏在一起 */
+      const MIN_SEP=52;
+      const sep=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;
+      if(sep<MIN_SEP){
+        const add=(MIN_SEP-sep)/2;
+        a.vx-=add*nx; a.vy-=add*ny;
+        c.vx+=add*nx; c.vy+=add*ny;
+      }
+      if(hit){
         const ang=Math.atan2(ny,nx)*180/Math.PI;
-        impact(a,ang,Math.abs(va-vc)*1.4);
-        impact(c,ang,Math.abs(va-vc)*1.4);
+        impact(a,ang,hit*2.2);
+        impact(c,ang,hit*2.2);
       }
       a.x=Math.min(W-a.r,Math.max(a.r,a.x)); a.y=Math.min(H-a.r,Math.max(a.r,a.y));
       c.x=Math.min(W-c.r,Math.max(c.r,c.x)); c.y=Math.min(H-c.r,Math.max(c.r,c.y));
@@ -2405,7 +2699,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       const s=b.amp*Math.cos(b.phase);
 
       b.el.style.transform='translate3d('+(b.x-b.r)+'px,'+(b.y-b.r)+'px,0)';
-      b.sq.style.transform='rotate('+b.ang+'deg) scale('+(1+0.26*s).toFixed(4)+','+(1-0.24*s).toFixed(4)+') rotate('+(-b.ang)+'deg)';
+      b.sq.style.transform='rotate('+b.ang+'deg) scale('+(1+0.34*s).toFixed(4)+','+(1-0.32*s).toFixed(4)+') rotate('+(-b.ang)+'deg)';
       paint(b);
     });
   }
@@ -2414,18 +2708,12 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   ro.observe(homeEl);
   measure();
   last=performance.now();
-  rafId=requestAnimationFrame(step);
-
-  setTimeout(()=>{
-    if(ticks<2){
-      if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}
-      last=performance.now();
-      step(performance.now());
-      setInterval(()=>step(performance.now()),24);
-    }
-  },500);
+  setInterval(()=>step(performance.now()),24);
 
   window.addEventListener('resize',measure);
+  window.addEventListener('load',()=>{measure();setTimeout(measure,260);});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>measure());
+  window.__bubbleMeasure=measure;
 })();
 
 /* ---------- 研究条目展开 ---------- */
