@@ -630,6 +630,33 @@ body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,
 .dt__video iframe{width:100%;height:100%;border:0;display:block}
 .dt__head{padding:clamp(24px,4vh,44px) var(--pad) 0;border-top:1px solid var(--ink)}
 .dt__title{font-size:clamp(32px,4.8vw,84px);font-weight:800;line-height:.99;letter-spacing:-.045em}
+.dt__titlerow{display:flex;align-items:flex-start;gap:clamp(12px,1.6vw,28px);flex-wrap:wrap}
+.dt__like{
+  display:inline-flex;align-items:center;gap:9px;flex:none;
+  margin-top:clamp(4px,1.1vw,16px);padding:6px 2px;border:0;background:none;
+  color:var(--ink);cursor:pointer;opacity:.38;
+  font-family:var(--mono);font-size:14px;line-height:1;letter-spacing:.04em;
+  transition:opacity .35s var(--ease);-webkit-tap-highlight-color:transparent
+}
+.dt__like:hover,.dt__like:focus-visible{opacity:.85}
+.dt__like.is-liked{opacity:1}
+.dt__heartwrap{position:relative;display:block;width:26px;height:26px}
+.dt__heart{width:26px;height:26px;display:block;overflow:visible}
+.dt__heart path{fill:transparent;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;transition:fill .28s var(--ease)}
+.dt__like.is-liked .dt__heart path{fill:currentColor}
+.dt__like::after{
+  content:'';position:absolute;left:2px;top:50%;width:26px;height:26px;
+  margin-top:-13px;border-radius:50%;border:1px solid currentColor;
+  opacity:0;pointer-events:none
+}
+.dt__like.is-pop .dt__heart{animation:likePop .6s cubic-bezier(.19,1,.22,1)}
+.dt__like.is-pop::after{animation:likeRing .65s ease-out}
+@keyframes likePop{0%{transform:scale(1)}22%{transform:scale(.8)}55%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes likeRing{0%{opacity:.55;transform:scale(.45)}100%{opacity:0;transform:scale(2.1)}}
+.dt__likeNum{min-width:1ch;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+  .dt__like.is-pop .dt__heart,.dt__like.is-pop::after{animation:none}
+}
 .dt__sub{margin-top:clamp(12px,2vw,20px);font-family:var(--mono);font-size:12px;letter-spacing:.05em;opacity:.5}
 .dt__cols{
   display:grid;grid-template-columns:.42fr 1fr;gap:clamp(24px,5vw,80px);
@@ -1558,7 +1585,15 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       <div class="dt__video" id="dtVideo" hidden><iframe id="dtIframe" src="" title="Project film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     </div>
     <div class="dt__head">
-      <h2 class="dt__title" id="dtTitle">Title</h2>
+      <div class="dt__titlerow">
+        <h2 class="dt__title" id="dtTitle">Title</h2>
+        <button class="dt__like" id="dtLike" type="button" aria-pressed="false" aria-label="Like this project">
+          <span class="dt__heartwrap" aria-hidden="true">
+            <svg class="dt__heart" viewBox="0 0 24 24"><path d="M12 20.6C9.2 18.5 3.4 14.3 3.4 9.2A4.6 4.6 0 0 1 8 4.6c1.7 0 3.2.9 4 2.3.8-1.4 2.3-2.3 4-2.3a4.6 4.6 0 0 1 4.6 4.6c0 5.1-5.8 9.3-8.6 11.4Z"/></svg>
+          </span>
+          <span class="dt__likeNum" id="dtLikeNum">0</span>
+        </button>
+      </div>
       <p class="dt__sub" id="dtSub"></p>
     </div>
     <div class="dt__cols">
@@ -2876,6 +2911,59 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         dtVideo=$('#dtVideo'), dtIframe=$('#dtIframe'), dtHero=$('#dtHero'), dtRich=$('#dtRich');
   let cards=[], idx=0;
 
+  /* ---------- 作品点赞（爱心 + 计数） ----------
+     计数存在 abacus.jasoncameron.dev 的公共计数器上（无需后端）；
+     本机是否已赞存在 localStorage，刷新后依然保持已赞状态。
+     计数接口只能加不能减，所以点赞是「一次性」的：已赞后不再取消。 */
+  const LIKE_NS='leonliyang-portfolio';
+  const likeBtn=$('#dtLike'), likeNum=$('#dtLikeNum');
+  let likeKey='';
+  const likeSlug=s=>(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)||'work';
+  function likeInit(card){
+    likeKey=likeSlug(card.dataset.en||card.dataset.name||'work');
+    const k=likeKey;
+    const liked=localStorage.getItem('ly-like:'+k)==='1';
+    likeBtn.classList.toggle('is-liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    const cached=parseInt(localStorage.getItem('ly-count:'+k)||'0',10);
+    likeNum.textContent=isNaN(cached)?0:cached;
+    fetch('https://abacus.jasoncameron.dev/get/'+LIKE_NS+'/'+k,{cache:'no-store'})
+      .then(r=>r.ok?r.json():null)
+      .then(d=>{
+        if(!d||typeof d.value!=='number') return;
+        if(likeKey!==k) return;
+        likeNum.textContent=d.value;
+        localStorage.setItem('ly-count:'+k,String(d.value));
+      })
+      .catch(()=>{});
+  }
+  function likePulse(){
+    likeBtn.classList.remove('is-pop');
+    void likeBtn.offsetWidth;
+    likeBtn.classList.add('is-pop');
+    setTimeout(()=>likeBtn.classList.remove('is-pop'),700);
+  }
+  likeBtn.addEventListener('click',()=>{
+    if(!likeKey) return;
+    const k=likeKey;
+    if(likeBtn.classList.contains('is-liked')){ likePulse(); return; }
+    likeBtn.classList.add('is-liked');
+    likeBtn.setAttribute('aria-pressed','true');
+    likePulse();
+    localStorage.setItem('ly-like:'+k,'1');
+    const n=(parseInt(likeNum.textContent||'0',10)||0)+1;
+    likeNum.textContent=n;
+    localStorage.setItem('ly-count:'+k,String(n));
+    fetch('https://abacus.jasoncameron.dev/hit/'+LIKE_NS+'/'+k,{cache:'no-store'})
+      .then(r=>r.ok?r.json():null)
+      .then(d=>{
+        if(!d||typeof d.value!=='number') return;
+        localStorage.setItem('ly-count:'+k,String(d.value));
+        if(likeKey===k) likeNum.textContent=d.value;
+      })
+      .catch(()=>{});
+  });
+
   function render(){
     const c=cards[idx];
     if(!c) return;
@@ -2916,6 +3004,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       dtLink.hidden=false;
     }else{ dtLink.hidden=true; dtLink.removeAttribute('href'); }
     dtTitle.textContent=c.dataset.en||c.dataset.name;
+    likeInit(c);
     dtDesc.innerHTML=c.dataset.desc||'';
     dtCat.textContent=catEn;
     dtIdx.textContent=String(idx+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
