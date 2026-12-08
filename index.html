@@ -458,7 +458,23 @@ body.night .cv__yr,body.night .cv__hd,body.night .cv__t span{color:#9A9A9A}
   letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
 }
 
-/* About · Press */
+/* About · 可折叠区块（证书 / Press） */
+.fold{margin-top:clamp(34px,5vh,64px);border-top:1px solid var(--line)}
+.fold__hd{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:clamp(15px,2.2vh,21px) 0;background:none;border:0;cursor:pointer;text-align:left;color:inherit;
+  font:inherit;
+}
+.fold__t{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);transition:opacity .3s var(--ease)}
+.fold__hd:hover .fold__t{opacity:.45}
+.fold__i{font-family:var(--mono);font-size:15px;line-height:1;color:var(--mute);transition:transform .55s var(--ease)}
+.fold[data-open="1"] .fold__i{transform:rotate(135deg)}
+.fold__body{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .45s var(--ease)}
+.fold[data-open="1"] .fold__body{opacity:1}
+.fold .bio__certs{margin-top:0;padding-top:clamp(12px,1.8vh,20px);padding-bottom:clamp(10px,1.6vh,18px);border-top:none}
+.fold .press{border-top:none}
+.fold .press__item:last-child{border-bottom:none}
+.fold .bio__press{margin-top:0;padding-top:0;border-top:none}
 .bio__press{
   margin-top:clamp(34px,5vh,64px);padding-top:clamp(24px,3.4vh,40px);border-top:1px solid var(--line);
 }
@@ -1167,6 +1183,9 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         </div>
       </div>
 
+      <div class="fold" data-open="0">
+        <button class="fold__hd" type="button" aria-expanded="false"><span class="fold__t">Professional Qualifications</span><span class="fold__i">+</span></button>
+        <div class="fold__body">
       <div class="bio__certs">
         <figure>
           <img loading="lazy" decoding="async" src="assets/rookie.webp" alt="Rookie Awards 2026 — Immersive Media">
@@ -1185,10 +1204,13 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
           <figcaption>Digital Content Deposit Certificate — Blockchain Notarised, Guangzhou 2026</figcaption>
         </figure>
       </div>
+        </div>
+      </div>
 
-      <div class="bio__press">
-        <div class="bio__presshd">Press</div>
-        <div class="press">
+      <div class="fold" data-open="0">
+        <button class="fold__hd" type="button" aria-expanded="false"><span class="fold__t">Press</span><span class="fold__i">+</span></button>
+        <div class="fold__body">
+          <div class="press">
           <a class="press__item" href="https://www.gov.mo/zh-hans/news/851206/" target="_blank" rel="noopener">
             <span class="press__main">
               <span class="press__out">Macao SAR Government Portal</span>
@@ -1203,6 +1225,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
             </span>
             <span class="press__date">2026<i>↗</i></span>
           </a>
+          </div>
         </div>
       </div>
     </div>
@@ -3381,6 +3404,31 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       if(c) openDetail(c);
     }
   })();
+})();
+</script>
+<script>
+/* About · 证书与 Press 折叠 */
+(function(){
+  function setMax(f,b){ if(f.dataset.open==='1') b.style.maxHeight='none'; }
+  document.addEventListener('click',function(e){
+    var h=e.target.closest?e.target.closest('.fold__hd'):null;
+    if(!h) return;
+    var f=h.parentNode, b=f.querySelector('.fold__body');
+    if(!b) return;
+    if(f.dataset.open==='1'){
+      b.style.maxHeight=b.scrollHeight+'px';
+      requestAnimationFrame(function(){requestAnimationFrame(function(){
+        f.dataset.open='0'; h.setAttribute('aria-expanded','false'); b.style.maxHeight='0px';
+      });});
+    }else{
+      f.dataset.open='1'; h.setAttribute('aria-expanded','true');
+      b.style.maxHeight=b.scrollHeight+'px';
+      setTimeout(function(){ setMax(f,b); },700);
+    }
+  });
+  window.addEventListener('load',function(){
+    document.querySelectorAll('.fold[data-open="1"] .fold__body').forEach(function(b){ b.style.maxHeight='none'; });
+  });
 })();
 </script>
 </body>
