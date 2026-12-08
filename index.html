@@ -2441,7 +2441,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     const down=$('#heroDown'), list=$('.home');
     /* 只有两层图片交替使用：旧图始终不透明地垫在下面，新图淡入盖上去。
        以前是 9 张全屏图各自一个合成层，切换时会重建图层，看起来就是整体一明一暗地闪。 */
-    const SRC=['02','01','03','04','05','06','07','08','09'].map(n=>'assets/banner/bn_'+n+'.webp');
+    const SRC=['02','01','03','04','05','06','07','08','09','10','11','12','13'].map(n=>'assets/banner/bn_'+n+'.webp');
     const A=$('#heroA'), B=$('#heroB');
     let i=0, timer=null, busy=false, front=A, back=B;
 
@@ -2456,7 +2456,11 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       {t:"Don't Let the Big Goose Catch You",cat:'VR Game',year:'2026'},
       {t:'Sounds from Macao — AR Puzzle',cat:'Game Design',year:'2026'},
       {t:'Sounds from Jelly',cat:'Exhibition view · Installation',year:'2026'},
-      {t:'What Is This?',cat:'Installation',year:'2026'}
+      {t:'What Is This?',cat:'Installation',year:'2026'},
+      {t:'Childlike Innocence',cat:'Game Development',year:'2025'},
+      {t:'The Secret World in the Kitchen',cat:'3D Animation',year:'2026'},
+      {t:'RAMPAGE RALLY — Toy Story',cat:'3D Animation',year:'2025'},
+      {t:"Chasm's Call — Mountain Traveler",cat:'3D Animation',year:'2025'}
     ];
     function setGlass(k,instant){
       if(!GLASS) return;
