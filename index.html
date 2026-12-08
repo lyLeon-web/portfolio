@@ -105,12 +105,33 @@ body.night .hdr::before{
     radial-gradient(120% 180% at 8% -40%,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 55%),
     radial-gradient(90% 160% at 88% 140%,rgba(90,130,200,.30) 0%,rgba(90,130,200,0) 60%);
 }
-.hdr__l{display:flex;align-items:baseline;gap:10px;font-weight:500;letter-spacing:.16em}
+.hdr__l{display:flex;align-items:baseline;gap:10px;font-weight:500;letter-spacing:.16em;flex:none;white-space:nowrap}
 .hdr__l em{font-style:normal;color:var(--mute);font-size:10px;letter-spacing:.2em}
-.hdr__r{display:flex;gap:26px}
-.hdr__r a,.hdr__r button{position:relative;padding:2px 0}
+.hdr__r{display:flex;align-items:center;gap:26px}
+.hdr{column-gap:16px}
+.hdr__r a,.hdr__r button{position:relative;padding:2px 0;line-height:1;white-space:nowrap}
 .hdr__r a::after,.hdr__r button::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .4s var(--ease)}
 .hdr__r a:hover::after,.hdr__r button:hover::after{width:100%}
+/* 语言切换：EN / 中 / 粵 */
+.lang{
+  display:flex;align-items:center;gap:2px;padding:2px;border-radius:999px;
+  background:rgba(0,0,0,.05);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 1px 0 rgba(255,255,255,.6);
+}
+body.night .lang{
+  background:rgba(255,255,255,.08);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 1px 0 rgba(0,0,0,.3);
+}
+.lang button{
+  padding:3px 7px;border:0;background:none;border-radius:999px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;line-height:1;
+  color:var(--ink);opacity:.62;cursor:pointer;
+  transition:opacity .3s var(--ease),background .3s var(--ease),color .3s var(--ease);
+}
+.lang button:hover{opacity:.9}
+.lang button.is-on{background:var(--ink);color:var(--paper);opacity:1}
+body.night .lang button.is-on{background:var(--paper);color:var(--ink)}
+.lang button::after{display:none}
 
 /* ============ 页面切换 ============ */
 .page{display:none}
@@ -283,7 +304,15 @@ body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,
   .hero__nav svg{width:20px;height:20px}
   .hdr{padding:0 calc(var(--pad)*.85);font-size:10px;letter-spacing:.1em}
   .hdr__l{gap:6px}
-  .hdr__r{gap:13px}
+  .hdr__r{gap:10px}
+  .lang{padding:1px}
+  .lang button{padding:3px 4px;font-size:9px;letter-spacing:.06em}
+  #themeBtn{min-width:0}
+}
+@media (max-width:430px){
+  .hdr__l em{display:none}
+  .hdr{font-size:9px;column-gap:10px}
+  .hdr__r{gap:8px}
 }
 @media (max-width:820px){
   /* 手机：WORK 用固定定位贴在视口里（浏览器底部工具栏之上），
@@ -853,7 +882,7 @@ body.introing .hdr{visibility:hidden}
 .reveal.in{opacity:1;transform:none}
 
 /* ============ 白天 / 黑夜 ============ */
-#themeBtn{letter-spacing:.14em}
+#themeBtn{letter-spacing:.14em;text-transform:uppercase;min-width:46px;text-align:left}
 #musicBtn{display:inline-flex;align-items:center;color:var(--ink);opacity:.85;transition:opacity .3s var(--ease)}
 #musicBtn:hover{opacity:1}
 #musicBtn svg{display:block}
@@ -926,9 +955,9 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 <header class="hdr">
   <a class="hdr__l" id="brand" href="#">LI YANG <em>李飏</em></a>
   <nav class="hdr__r">
-    <a href="#" data-act="work">Work</a>
-    <a href="#about" data-act="about">About</a>
-    <button id="themeBtn" type="button" aria-label="切换白天与黑夜">Night</button>
+    <a href="#" data-act="work" data-i18n="work">Work</a>
+    <a href="#about" data-act="about" data-i18n="about">About</a>
+    <button id="themeBtn" type="button" aria-label="切换白天与黑夜" data-i18n="night">Night</button>
     <button id="musicBtn" type="button" aria-label="Music on" aria-pressed="true" title="Music: Bensound — bensound.com">
       <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 9.2h3.6L13 5v14L7.6 14.8H4z"/>
@@ -937,7 +966,12 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         <path class="mslash" d="M16.4 9.2l5.2 5.6M21.6 9.2l-5.2 5.6"/>
       </svg>
     </button>
-    <a href="mailto:leonliyanglab@outlook.com">Contact</a>
+    <div class="lang" id="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="is-on" aria-pressed="true">EN</button>
+      <button type="button" data-lang="yue" aria-pressed="false">粵</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中</button>
+    </div>
+    <a href="mailto:leonliyanglab@outlook.com" data-i18n="contact">Contact</a>
   </nav>
 </header>
 
@@ -962,7 +996,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5L16.5 12 9 19.5"/></svg>
     </button>
     <button class="hero__down" id="heroDown" type="button" aria-label="Scroll down to work">
-      <span>Work</span>
+      <span data-i18n="workDown">Work</span>
       <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 4v15"/><path d="M5.5 12.5L12 19l6.5-6.5"/>
       </svg>
@@ -1032,16 +1066,16 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     <div class="bio">
       <div class="bio__head">
         <div>
-          <h1 class="bio__name">Yang Li<em>李飏</em></h1>
+          <h1 class="bio__name">Li Yang<em>李飏</em></h1>
           <p class="bio__role">Game Developer &amp; Creative Technologist</p>
         </div>
-        <figure class="bio__portrait"><img loading="lazy" decoding="async" src="assets/portrait.webp" alt="Yang Li"></figure>
+        <figure class="bio__portrait"><img loading="lazy" decoding="async" src="assets/portrait.webp" alt="Li Yang"></figure>
       </div>
 
       <div class="bio__text">
         <div class="bio__col">
           <div class="bio__colhd">English</div>
-          <p>Hello, I'm Yang Li, an undergraduate student majoring in Media Arts at Macao Polytechnic University. I am a Game Developer and Creative Technologist dedicated to pushing the boundaries between technical development and immersive storytelling.</p>
+          <p>Hello, I'm Li Yang, an undergraduate student majoring in Media Arts at Macao Polytechnic University. I am a Game Developer and Creative Technologist dedicated to pushing the boundaries between technical development and immersive storytelling.</p>
           <p>My core expertise lies in VR/PC game development and AI-driven interactive systems. I have led a four-member team as the core designer to develop the psychological VR puzzle game, <i>The Goose You Ignored</i>, which received the Level A (Game of the Year) in Immersive Media at the Rookie Awards 2026. In addition, I have independently developed 3 PC games and integrated AI audio classification models into Unity to create real-time audiovisual interactive systems.</p>
           <p>Beyond my independent development capabilities, I possess solid experience in the commercial game production pipeline. During my internship at a game tech company, I provided visual support for multiple commercial titles and delivered thousands of 3D game advertising videos. Furthermore, as a Member of the Shenzhen Illustration Association, my interdisciplinary design work has been recognized by international awards including the Rookie Awards and MUSE Creative Awards. Notably, my work has been published in the prestigious American journal, <i>Communication Arts Interactive Annual 32</i>. I also hold a Chinese design patent.</p>
           <p>Core Tech Stack: Unity, Unreal Engine, C#, Blender/Maya, AI Deployment (TensorFlow Lite), and Physical Computing (Arduino). Let's create immersive experiences together.</p>
@@ -1218,6 +1252,11 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         <a href="assets/awd_22.webp" target="_blank" rel="noopener"><img src="assets/awd_22.webp" alt="Award certificate" loading="lazy"></a>
         <a href="assets/awd_23.webp" target="_blank" rel="noopener"><img src="assets/awd_23.webp" alt="Award certificate" loading="lazy"></a>
         <a href="assets/awd_24.webp" target="_blank" rel="noopener"><img src="assets/awd_24.webp" alt="Award certificate" loading="lazy"></a>
+        <a href="assets/cert_01.jpg" target="_blank" rel="noopener"><img src="assets/cert_01.jpg" alt="Shanxi Design Award 2025 — Student Group, Second Prize" loading="lazy"></a>
+        <a href="assets/cert_02.jpg" target="_blank" rel="noopener"><img src="assets/cert_02.jpg" alt="5th Rayvision 3D Animation Challenge — Finalist Certificate" loading="lazy"></a>
+        <a href="assets/cert_03.jpg" target="_blank" rel="noopener"><img src="assets/cert_03.jpg" alt="KTK Kan Tai-keung Design Award 2025 — Nominating Award" loading="lazy"></a>
+        <a href="assets/cert_04.jpg" target="_blank" rel="noopener"><img src="assets/cert_04.jpg" alt="Hong Kong Youth Design Award 2023 — First Prize" loading="lazy"></a>
+        <a href="assets/cert_05.jpg" target="_blank" rel="noopener"><img src="assets/cert_05.jpg" alt="Youth Designer Competition 2026 — Third Prize" loading="lazy"></a>
       </div>
     </div>
   </div>
@@ -1299,7 +1338,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 <!-- ================= 类别页 ================= -->
 <div class="page" id="catview">
   <div class="bar">
-    <button id="cvBack">← Back</button>
+    <button id="cvBack">← <span data-i18n="back">Back</span></button>
     <span class="bar__mid" id="cvMid">Work</span>
     <span id="cvCount">04 Projects</span>
   </div>
@@ -1597,7 +1636,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 
   <footer class="ft">
     <div class="ft__rule"></div>
-    <a class="ft__mail" href="mailto:leonliyanglab@outlook.com">LEONLIYANGLAB@OUTLOOK.COM</a>
+    <a class="ft__mail" href="mailto:leonliyanglab@outlook.com">LI YANGLIYANGLAB@OUTLOOK.COM</a>
     <div class="ft__row">
       <span>© 2026 Li Yang</span>
       <span>Set in Archivo &amp; IBM Plex Mono</span>
@@ -1610,7 +1649,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 <!-- ================= 项目详情 ================= -->
 <div class="page" id="detailview">
   <div class="bar">
-    <button id="dtBack">← Back</button>
+    <button id="dtBack">← <span data-i18n="back">Back</span></button>
     <span class="bar__mid" id="dtCat">Category</span>
     <span id="dtIdx">01 / 04</span>
   </div>
@@ -1640,13 +1679,13 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     </div>
     <div class="dtx" id="dtRich"></div>
     <div class="dt__nav">
-      <button id="dtPrev">← Prev</button>
-      <button id="dtNext">Next →</button>
+      <button id="dtPrev">← <span data-i18n="prev">Prev</span></button>
+      <button id="dtNext"><span data-i18n="next">Next</span> →</button>
     </div>
   </div>
   <footer class="ft">
     <div class="ft__rule"></div>
-    <a class="ft__mail" href="mailto:leonliyanglab@outlook.com">LEONLIYANGLAB@OUTLOOK.COM</a>
+    <a class="ft__mail" href="mailto:leonliyanglab@outlook.com">LI YANGLIYANGLAB@OUTLOOK.COM</a>
     <div class="ft__row"><span>© 2026 Li Yang</span><span>Music — Bensound.com</span><span>Macau</span></div>
   </footer>
 </div>
@@ -2256,6 +2295,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   <img loading="lazy" decoding="async" id="pvImg" src="assets/identity.webp" alt="">
 </div>
 
+<script src="assets/i18n.js"></script>
 <script>
 (function(){
   const $=(s,c=document)=>c.querySelector(s);
@@ -2320,10 +2360,12 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     ];
     function setGlass(k,instant){
       if(!GLASS) return;
+      const T=window.__tr||function(x){ return x; };
       const d=SLIDES[k]||{};
       gIdx.textContent=String(k+1).padStart(2,'0')+' / '+String(SLIDES.length).padStart(2,'0');
-      gTitle.textContent=d.t||'Selected work';
-      const meta=[d.cat,d.year].filter(Boolean).join(' · ');
+      gTitle.textContent=T(d.t||__t('selected'));
+      gTitle.dataset.placeholder=d.t?'0':'1';
+      const meta=[T(d.cat||''),d.year].filter(Boolean).join(' · ');
       gMeta.textContent=meta;
       gMeta.style.display=meta?'':'none';
       if(!instant){
@@ -2333,6 +2375,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       }
     }
     setGlass(0,true);
+    window.__heroRefresh=function(){ try{ setGlass(i,true); }catch(e){} };
 
     /* 只先把前两张（当前 + 下一张）解码好，其余等页面空下来再逐个预载，
        避免打开页面时把 9 张全屏图一起下载、和首屏抢带宽 */
@@ -2511,12 +2554,120 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     });
   })();
 
+  /* ---------- 语言切换：EN / 中文 / 粵語（默认英文） ---------- */
+  (function(){
+    const DICT={
+      en:{work:'Work',about:'About',contact:'Contact',night:'Night',light:'Light',
+          back:'Back',prev:'Prev',next:'Next',workDown:'Work',
+          year:'Year',role:'Role',category:'Category',materials:'Materials',shown:'Shown',
+          selected:'Selected work'},
+      zh:{work:'作品',about:'关于',contact:'联系',night:'夜间',light:'日间',
+          back:'返回',prev:'上一件',next:'下一件',workDown:'作品',
+          year:'年份',role:'角色',category:'类别',materials:'材料',shown:'展出',
+          selected:'精选作品'},
+      yue:{work:'作品',about:'關於',contact:'聯絡',night:'夜間',light:'日間',
+          back:'返回',prev:'上一件',next:'下一件',workDown:'作品',
+          year:'年份',role:'角色',category:'類別',materials:'材料',shown:'展出',
+          selected:'精選作品'}
+    };
+    let lang='en';
+    try{ lang=localStorage.getItem('ly-lang')||'en'; }catch(e){}
+    if(!DICT[lang]) lang='en';
+    window.__t=function(k){ return (DICT[lang][k]!==undefined)?DICT[lang][k]:DICT.en[k]; };
+    window.__lang=function(){ return lang; };
+
+    /* ---- 内容层三语词典（assets/i18n.js 生成） ---- */
+    const ZH=(window.I18N&&window.I18N.zh)||{};
+    const YUE=(window.I18N&&window.I18N.yue)||{};
+    function norm(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }
+    const REV={};
+    Object.keys(ZH).forEach(function(k){ const v=norm(ZH[k]); if(v&&!REV[v]) REV[v]=k; });
+    Object.keys(YUE).forEach(function(k){ const v=norm(YUE[k]); if(v&&!REV[v]) REV[v]=k; });
+    window.__tr=function(s){
+      const t=norm(s);
+      if(!t) return s;
+      const en=REV[t]||t;
+      if(lang==='en') return en;
+      const d=(lang==='yue'?YUE:ZH)[en];
+      return d===undefined?en:d;
+    };
+    /* 带内联标签（<i>、<span>）的长段落：整段映射，避免按文本节点切开 */
+    window.__trHtml=function(s){
+      if(lang==='en') return s;
+      const H=(window.I18N&&window.I18N.html&&window.I18N.html[lang])||{};
+      if(H[s]!==undefined) return H[s];
+      return window.__tr(s);
+    };
+    function eachText(root,fn){
+      if(!root) return;
+      const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+        const p=n.parentNode;
+        if(!p) return NodeFilter.FILTER_REJECT;
+        const tn=p.nodeName;
+        if(tn==='SCRIPT'||tn==='STYLE'||tn==='TEXTAREA') return NodeFilter.FILTER_REJECT;
+        if(p.closest&&p.closest('.lang')) return NodeFilter.FILTER_REJECT;
+        if(!n.nodeValue||!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }});
+      const list=[]; let n; while((n=tw.nextNode())) list.push(n);
+      list.forEach(fn);
+    }
+    window.__applyContent=function(root){
+      const r=root||document.body;
+      eachText(r,function(n){
+        const raw=n.nodeValue;
+        const lead=raw.match(/^\s*/)[0], tail=raw.match(/\s*$/)[0];
+        const v=lead+__tr(raw)+tail;
+        if(v!==raw) n.nodeValue=v;
+      });
+      if(r.querySelectorAll) Array.prototype.forEach.call(r.querySelectorAll('template'),function(t){
+        if(t.content) window.__applyContent(t.content);
+      });
+    };
+
+    function paint(){
+      document.documentElement.lang = lang==='yue' ? 'zh-HK' : (lang==='zh' ? 'zh-CN' : 'en');
+      document.querySelectorAll('[data-i18n]').forEach(function(el){
+        if(el.dataset.i18n==='night') return;   /* 主题按钮由主题模块按当前明暗写文案 */
+        el.textContent=__t(el.dataset.i18n);
+      });
+      document.querySelectorAll('#dtFacts dt[data-k]').forEach(function(dt){
+        dt.textContent=__t(dt.dataset.k);
+      });
+      const g=$('#hgTitle');
+      if(g && g.dataset.placeholder==='1') g.textContent=__t('selected');
+      window.__applyContent(document.body);
+      if(window.__catRefresh) window.__catRefresh();
+      if(window.__dtRerender) window.__dtRerender();
+      if(window.__heroRefresh) window.__heroRefresh();
+      const box=$('#lang');
+      if(box) box.querySelectorAll('button').forEach(function(b){
+        const on=b.dataset.lang===lang;
+        b.classList.toggle('is-on',on);
+        b.setAttribute('aria-pressed',on?'true':'false');
+      });
+      if(window.__applyTheme) window.__applyTheme(document.body.classList.contains('night'));
+    }
+    window.__setLang=function(l){
+      if(!DICT[l]) return;
+      lang=l;
+      try{ localStorage.setItem('ly-lang',l); }catch(e){}
+      paint();
+    };
+    const box=$('#lang');
+    if(box) box.addEventListener('click',function(e){
+      const b=e.target.closest('button[data-lang]');
+      if(b) window.__setLang(b.dataset.lang);
+    });
+    paint();
+  })();
+
   /* ---------- 白天 / 黑夜 ---------- */
   (function(){
     const btn=$('#themeBtn');
     function apply(night){
       document.body.classList.toggle('night',night);
-      if(btn) btn.textContent=night?'Light':'Night';
+      if(btn) btn.textContent=night?__t('light'):__t('night');
       try{localStorage.setItem('ly-theme',night?'night':'light');}catch(e){}
     }
     let saved='light';
@@ -2934,14 +3085,15 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     if(!grid) return;
     currentGrid=grid; currentKey=key;
     const btn=$('.cat[data-cat="'+key+'"]');
-    const label=(btn&&btn.dataset.en)||grid.dataset.en||'';
+    const cn=function(t){ return window.__tr?window.__tr(t):t; };
+    const label=cn((btn&&btn.dataset.en)||grid.dataset.en||'');
     const pgrid=grid.dataset.parent?grids.find(g=>g.dataset.cat===grid.dataset.parent):null;
     cvTitle.textContent=label;
-    cvSub.textContent=grid.dataset.subtitle||'Selected Projects';
-    cvMid.textContent=(pgrid&&pgrid.dataset.en)?pgrid.dataset.en+' / '+label:label;
-    cvCount.textContent=grid.dataset.count||(function(){
+    cvSub.textContent=cn(grid.dataset.subtitle||'Selected Projects');
+    cvMid.textContent=(pgrid&&pgrid.dataset.en)?cn(pgrid.dataset.en)+' / '+label:label;
+    cvCount.textContent=grid.dataset.count?cn(grid.dataset.count):(function(){
       const n=$$('.card',grid).length||$$('.exh__row',grid).length;
-      return String(n).padStart(2,'0')+(n===1?' Project':' Projects');
+      return String(n).padStart(2,'0')+' '+cn(n===1?'Project':'Projects');
     })();
     grids.forEach(g=>g.classList.toggle('on',g===grid));
     preview.classList.remove('on');
@@ -2954,6 +3106,10 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     show(about);
     history.replaceState(null,'','#about');
   }
+  /* 语言切换时刷新分类页上由 JS 写进去的标题/计数 */
+  window.__catRefresh=function(){
+    try{ if(catview.classList.contains('on') && currentKey) openCat(currentKey); }catch(e){}
+  };
 
   $$('.cat').forEach(btn=>btn.addEventListener('click',()=>{
     const k=btn.dataset.cat;
@@ -3065,21 +3221,23 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     }
     if(c.dataset.link){
       dtLink.href=c.dataset.link;
-      dtLink.textContent=(c.dataset.linklabel||'View project')+' ↗';
+      dtLink.textContent=(window.__tr?window.__tr(c.dataset.linklabel||'View project'):(c.dataset.linklabel||'View project'))+' ↗';
       dtLink.hidden=false;
     }else{ dtLink.hidden=true; dtLink.removeAttribute('href'); }
     dtTitle.textContent=c.dataset.en||c.dataset.name;
     likeInit(c);
-    dtDesc.innerHTML=c.dataset.desc||'';
-    dtCat.textContent=catEn;
+    dtDesc.innerHTML=window.__trHtml?window.__trHtml(c.dataset.desc||''):(c.dataset.desc||'');
+    const catLoc=window.__tr(catEn);
+    dtCat.textContent=catLoc;
     dtIdx.textContent=String(idx+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
-    dtSub.textContent=[catEn,c.dataset.year].filter(Boolean).join(' — ');
+    dtSub.textContent=[catLoc,c.dataset.year].filter(Boolean).join(' — ');
+    const fact=function(k,v){ return '<div><dt data-k="'+k+'">'+__t(k)+'</dt><dd>'+v+'</dd></div>'; };
     dtFacts.innerHTML=
-      '<div><dt>Year</dt><dd>'+(c.dataset.year||'—')+'</dd></div>'+
-      '<div><dt>Role</dt><dd>'+(c.dataset.role||'—')+'</dd></div>'+
-      '<div><dt>Category</dt><dd>'+(catEn||'—')+'</dd></div>'+
-      (c.dataset.medium?'<div><dt>Materials</dt><dd>'+c.dataset.medium+'</dd></div>':'')+
-      (c.dataset.credit?'<div><dt>Shown</dt><dd>'+c.dataset.credit+'</dd></div>':'');
+      fact('year',c.dataset.year||'—')+
+      fact('role',c.dataset.role||'—')+
+      fact('category',catLoc||'—')+
+      (c.dataset.medium?fact('materials',c.dataset.medium):'')+
+      (c.dataset.credit?fact('shown',c.dataset.credit):'');
 
     /* 长文模板：有 data-tpl 的项目渲染深页正文 */
     dtRich.innerHTML='';
@@ -3089,6 +3247,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     }
     const nav=document.querySelector('.dt__nav');
     if(nav) nav.style.display = cards.length<2 ? 'none' : '';
+    if(window.__applyContent) window.__applyContent(detailview);
   }
   function openDetail(card){
     const grid=card.closest('.cv__grid');
@@ -3098,6 +3257,10 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     show(detailview);
     history.replaceState(null,'','#'+(grid?grid.dataset.cat:currentKey)+'-'+(idx+1));
   }
+  /* 语言切换时，详情页里由 JS 拼出来的复合文案（分类 + 年份等）需要重渲染 */
+  window.__dtRerender=function(){
+    try{ if(detailview.classList.contains('on') && cards.length) render(); }catch(e){}
+  };
   $$('.card').forEach(card=>{
     card.addEventListener('click',e=>{e.preventDefault();openDetail(card);});
   });
