@@ -1352,11 +1352,11 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         <a href="assets/awd_22.webp" target="_blank" rel="noopener"><img src="assets/awd_22.webp" alt="Award certificate" loading="lazy"></a>
         <a href="assets/awd_23.webp" target="_blank" rel="noopener"><img src="assets/awd_23.webp" alt="Award certificate" loading="lazy"></a>
         <a href="assets/awd_24.webp" target="_blank" rel="noopener"><img src="assets/awd_24.webp" alt="Award certificate" loading="lazy"></a>
-        <a href="assets/cert_01.webp" target="_blank" rel="noopener"><img src="assets/cert_01.webp" alt="Shanxi Design Award 2025 — Student Group, Second Prize" loading="lazy"></a>
-        <a href="assets/cert_02.webp" target="_blank" rel="noopener"><img src="assets/cert_02.webp" alt="5th Rayvision 3D Animation Challenge — Finalist Certificate" loading="lazy"></a>
-        <a href="assets/cert_03.webp" target="_blank" rel="noopener"><img src="assets/cert_03.webp" alt="KTK Kan Tai-keung Design Award 2025 — Nominating Award" loading="lazy"></a>
-        <a href="assets/cert_04.webp" target="_blank" rel="noopener"><img src="assets/cert_04.webp" alt="Hong Kong Youth Design Award 2023 — First Prize" loading="lazy"></a>
-        <a href="assets/cert_05.webp" target="_blank" rel="noopener"><img src="assets/cert_05.webp" alt="Youth Designer Competition 2026 — Third Prize" loading="lazy"></a>
+        <a href="assets/cert_01.webp" target="_blank" rel="noopener"><img src="assets/thumbs/cert_01.webp" alt="Shanxi Design Award 2025 — Student Group, Second Prize" loading="lazy"></a>
+        <a href="assets/cert_02.webp" target="_blank" rel="noopener"><img src="assets/thumbs/cert_02.webp" alt="5th Rayvision 3D Animation Challenge — Finalist Certificate" loading="lazy"></a>
+        <a href="assets/cert_03.webp" target="_blank" rel="noopener"><img src="assets/thumbs/cert_03.webp" alt="KTK Kan Tai-keung Design Award 2025 — Nominating Award" loading="lazy"></a>
+        <a href="assets/cert_04.webp" target="_blank" rel="noopener"><img src="assets/thumbs/cert_04.webp" alt="Hong Kong Youth Design Award 2023 — First Prize" loading="lazy"></a>
+        <a href="assets/cert_05.webp" target="_blank" rel="noopener"><img src="assets/thumbs/cert_05.webp" alt="Youth Designer Competition 2026 — Third Prize" loading="lazy"></a>
       </div>
     </div>
   </div>
@@ -2481,23 +2481,19 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     setGlass(0,true);
     window.__heroRefresh=function(){ try{ setGlass(i,true); }catch(e){} };
 
-    /* 首屏只保证当前这张到位；其余 8 张等页面 load 完、空闲下来再按顺序预取，
-       并且放慢节奏（每 420ms 一张），把带宽先让给当前视口里的作品缩略图 */
-    SRC.slice(0,1).forEach(s=>{ try{ const im=new Image(); im.decoding='async'; im.src=s; if(im.decode) im.decode().catch(()=>{}); }catch(e){} });
-    let heroWarmStarted=false;
-    function heroWarm(){
-      if(heroWarmStarted) return; heroWarmStarted=true;
-      const rest=SRC.slice(1);
-      (function step(){
-        if(!rest.length) return;
-        const s=rest.shift();
-        try{ const im=new Image(); im.decoding='async'; im.src=s; if(im.decode) im.decode().catch(()=>{}); }catch(e){}
-        setTimeout(step,420);
-      })();
+    /* 首屏只保证当前这张到位；之后只预取"接下来两张"，随轮播推进滚雪球式预热。
+       以前是一次性把剩下 12 张（约 1MB）全灌下去，手机上会和正在看的缩略图抢带宽 */
+    const warmed={}; warmed[SRC[0]]=1;
+    function preloadAt(k){
+      const s=SRC[((k%SRC.length)+SRC.length)%SRC.length];
+      if(!s||warmed[s]) return; warmed[s]=1;
+      try{ const im=new Image(); im.decoding='async'; im.src=s; if(im.decode) im.decode().catch(function(){}); }catch(e){}
     }
-    if(document.readyState==='complete') setTimeout(heroWarm,500);
-    else window.addEventListener('load',function(){ setTimeout(heroWarm,300); },{once:true});
-    setTimeout(heroWarm,2600);   /* 兜底：load 事件迟迟不来时也不会断档 */
+    const saveData=!!(navigator.connection&&navigator.connection.saveData);
+    function warmAhead(){ if(saveData) return; preloadAt(i+1); preloadAt(i+2); }
+    if(document.readyState==='complete') setTimeout(warmAhead,400);
+    else window.addEventListener('load',function(){ setTimeout(warmAhead,300); },{once:true});
+    setTimeout(warmAhead,2600);   /* 兜底：load 事件迟迟不来时也不会断档 */
     if(A){ A.src=SRC[0]; A.style.zIndex='2'; A.style.opacity='1'; }
     if(B){ B.style.zIndex='1'; B.style.opacity='0'; }
 
@@ -2531,6 +2527,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
             into.style.opacity='1'; into.style.zIndex='2';
             out.style.opacity='0'; out.style.zIndex='1';
             front=into; back=out; busy=false;
+            warmAhead();                        /* 切好之后再预热下两张 */
           }
         },16);
       };
