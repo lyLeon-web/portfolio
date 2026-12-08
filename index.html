@@ -31,10 +31,10 @@
 })();
 </script>
 <title>LI YANG — 李飏</title>
-<link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="preload" as="image" href="assets/banner/bn_02.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/banner/bn_01.webp" fetchpriority="high">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Archivo-400-normal-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexMono-400-normal-latin.woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
 /* ============ 基础 ============ */
 :root{
@@ -1352,11 +1352,11 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         <a href="assets/awd_22.webp" target="_blank" rel="noopener"><img src="assets/awd_22.webp" alt="Award certificate" loading="lazy"></a>
         <a href="assets/awd_23.webp" target="_blank" rel="noopener"><img src="assets/awd_23.webp" alt="Award certificate" loading="lazy"></a>
         <a href="assets/awd_24.webp" target="_blank" rel="noopener"><img src="assets/awd_24.webp" alt="Award certificate" loading="lazy"></a>
-        <a href="assets/cert_01.jpg" target="_blank" rel="noopener"><img src="assets/cert_01.jpg" alt="Shanxi Design Award 2025 — Student Group, Second Prize" loading="lazy"></a>
-        <a href="assets/cert_02.jpg" target="_blank" rel="noopener"><img src="assets/cert_02.jpg" alt="5th Rayvision 3D Animation Challenge — Finalist Certificate" loading="lazy"></a>
-        <a href="assets/cert_03.jpg" target="_blank" rel="noopener"><img src="assets/cert_03.jpg" alt="KTK Kan Tai-keung Design Award 2025 — Nominating Award" loading="lazy"></a>
-        <a href="assets/cert_04.jpg" target="_blank" rel="noopener"><img src="assets/cert_04.jpg" alt="Hong Kong Youth Design Award 2023 — First Prize" loading="lazy"></a>
-        <a href="assets/cert_05.jpg" target="_blank" rel="noopener"><img src="assets/cert_05.jpg" alt="Youth Designer Competition 2026 — Third Prize" loading="lazy"></a>
+        <a href="assets/cert_01.webp" target="_blank" rel="noopener"><img src="assets/cert_01.webp" alt="Shanxi Design Award 2025 — Student Group, Second Prize" loading="lazy"></a>
+        <a href="assets/cert_02.webp" target="_blank" rel="noopener"><img src="assets/cert_02.webp" alt="5th Rayvision 3D Animation Challenge — Finalist Certificate" loading="lazy"></a>
+        <a href="assets/cert_03.webp" target="_blank" rel="noopener"><img src="assets/cert_03.webp" alt="KTK Kan Tai-keung Design Award 2025 — Nominating Award" loading="lazy"></a>
+        <a href="assets/cert_04.webp" target="_blank" rel="noopener"><img src="assets/cert_04.webp" alt="Hong Kong Youth Design Award 2023 — First Prize" loading="lazy"></a>
+        <a href="assets/cert_05.webp" target="_blank" rel="noopener"><img src="assets/cert_05.webp" alt="Youth Designer Competition 2026 — Third Prize" loading="lazy"></a>
       </div>
     </div>
   </div>
@@ -2477,15 +2477,23 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     setGlass(0,true);
     window.__heroRefresh=function(){ try{ setGlass(i,true); }catch(e){} };
 
-    /* 只先把前两张（当前 + 下一张）解码好，其余等页面空下来再逐个预载，
-       避免打开页面时把 9 张全屏图一起下载、和首屏抢带宽 */
-    SRC.slice(0,2).forEach(s=>{ try{ const im=new Image(); im.decoding='async'; im.src=s; if(im.decode) im.decode().catch(()=>{}); }catch(e){} });
-    (function warm(rest){
-      if(!rest.length) return;
-      const s=rest.shift();
-      try{ const im=new Image(); im.decoding='async'; im.src=s; if(im.decode) im.decode().catch(()=>{}); }catch(e){}
-      setTimeout(()=>warm(rest), 260);
-    })(SRC.slice(2));
+    /* 首屏只保证当前这张到位；其余 8 张等页面 load 完、空闲下来再按顺序预取，
+       并且放慢节奏（每 420ms 一张），把带宽先让给当前视口里的作品缩略图 */
+    SRC.slice(0,1).forEach(s=>{ try{ const im=new Image(); im.decoding='async'; im.src=s; if(im.decode) im.decode().catch(()=>{}); }catch(e){} });
+    let heroWarmStarted=false;
+    function heroWarm(){
+      if(heroWarmStarted) return; heroWarmStarted=true;
+      const rest=SRC.slice(1);
+      (function step(){
+        if(!rest.length) return;
+        const s=rest.shift();
+        try{ const im=new Image(); im.decoding='async'; im.src=s; if(im.decode) im.decode().catch(()=>{}); }catch(e){}
+        setTimeout(step,420);
+      })();
+    }
+    if(document.readyState==='complete') setTimeout(heroWarm,500);
+    else window.addEventListener('load',function(){ setTimeout(heroWarm,300); },{once:true});
+    setTimeout(heroWarm,2600);   /* 兜底：load 事件迟迟不来时也不会断档 */
     if(A){ A.src=SRC[0]; A.style.zIndex='2'; A.style.opacity='1'; }
     if(B){ B.style.zIndex='1'; B.style.opacity='0'; }
 
