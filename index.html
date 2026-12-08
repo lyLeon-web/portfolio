@@ -593,8 +593,8 @@ body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,
   padding:clamp(16px,3vh,40px) var(--pad) clamp(24px,4vh,52px);
   display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,26px);
 }
-/* 详情页所有图片统一为同一尺寸的方框（contain 不裁切），底色透明以跟随页面背景 */
-.dt__hero img{width:min(860px,100%);aspect-ratio:1/1;height:auto;max-height:none;object-fit:contain;background:transparent;display:block}
+/* 详情页图片按原始比例排（不再强制套方框，避免图片上下出现大片空白） */
+.dt__hero img{width:min(860px,100%);height:auto;max-height:none;object-fit:contain;background:transparent;display:block}
 .dt__hero img.dt__extra{width:min(860px,100%);max-height:none}
 .dt__hero img.dt__extra.dt__extra--tall{width:min(860px,100%);max-height:none}
 .dt__hero.ar169 img,.dt__hero.ar169 img.dt__extra{aspect-ratio:16/9}
