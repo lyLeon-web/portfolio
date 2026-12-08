@@ -204,6 +204,35 @@ body.night .bubble__cv{box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 0 26px rgb
   position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.10) 58%,rgba(0,0,0,.62) 92%,rgba(0,0,0,.72) 100%);
 }
+/* 首屏左上角：液态玻璃作品信息卡 */
+.hero__glass{
+  position:absolute;z-index:5;
+  left:clamp(18px,3.2vw,52px);top:clamp(16px,3.2vh,36px);
+  width:max-content;max-width:min(380px,calc(100% - 2*clamp(18px,3.2vw,52px)));
+  padding:15px 20px 16px;border-radius:20px;
+  color:#fff;pointer-events:none;
+  background:
+    radial-gradient(140% 130% at 8% -20%,rgba(255,255,255,.46),rgba(255,255,255,0) 62%),
+    linear-gradient(158deg,rgba(16,16,20,.52),rgba(16,16,20,.30));
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:
+    0 26px 60px -26px rgba(0,0,0,.65),
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(26px) saturate(190%);
+  backdrop-filter:blur(26px) saturate(190%);
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.hg__idx{font-family:var(--mono);font-size:10px;letter-spacing:.16em;opacity:.72;margin-bottom:8px}
+.hg__title{font-size:clamp(15px,1.35vw,18px);font-weight:700;line-height:1.22;letter-spacing:-.01em}
+.hg__meta{margin-top:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.82}
+.hero__glass.is-swap .hg__idx,.hero__glass.is-swap .hg__title,.hero__glass.is-swap .hg__meta{
+  animation:hgSwap .55s var(--ease) both
+}
+@keyframes hgSwap{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .hero__glass.is-swap .hg__idx,.hero__glass.is-swap .hg__title,.hero__glass.is-swap .hg__meta{animation:none}
+}
 .hero__down{
   position:absolute;left:50%;bottom:calc(clamp(18px,4vh,42px) + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%);
@@ -921,6 +950,11 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       <img class="hero__img" id="heroB" alt="" decoding="async">
     </div>
     <div class="hero__shade"></div>
+    <div class="hero__glass" id="heroGlass" aria-live="polite">
+      <div class="hg__idx" id="hgIdx">01 / 09</div>
+      <div class="hg__title" id="hgTitle">Selected work</div>
+      <div class="hg__meta" id="hgMeta"></div>
+    </div>
     <button class="hero__nav hero__nav--prev" id="heroPrev" type="button" aria-label="Previous image">
       <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg>
     </button>
@@ -2271,6 +2305,35 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     const A=$('#heroA'), B=$('#heroB');
     let i=0, timer=null, busy=false, front=A, back=B;
 
+    /* 首屏左上角玻璃卡：与 SRC 顺序一一对应（为空则只显示序号） */
+    const GLASS=$('#heroGlass'), gIdx=$('#hgIdx'), gTitle=$('#hgTitle'), gMeta=$('#hgMeta');
+    const SLIDES=[
+      {t:'The Sins of the Mang',cat:'Game Design',year:''},
+      {t:'Beyond',cat:'Information Experience Design',year:''},
+      {t:'The Sound of the Ocean',cat:"Children's Education · Game Interaction",year:''},
+      {t:'We Heard You',cat:'Interactive Installation · Critical & Satirical',year:''},
+      {t:'Sounds from Jelly',cat:'Installation',year:'2026'},
+      {t:"Don't Let the Big Goose Catch You",cat:'VR Game',year:'2026'},
+      {t:'Sounds from Macao — AR Puzzle',cat:'Game Design',year:'2026'},
+      {t:'Sounds from Jelly',cat:'Exhibition view · Installation',year:'2026'},
+      {t:'What Is This?',cat:'Installation',year:'2026'}
+    ];
+    function setGlass(k,instant){
+      if(!GLASS) return;
+      const d=SLIDES[k]||{};
+      gIdx.textContent=String(k+1).padStart(2,'0')+' / '+String(SLIDES.length).padStart(2,'0');
+      gTitle.textContent=d.t||'Selected work';
+      const meta=[d.cat,d.year].filter(Boolean).join(' · ');
+      gMeta.textContent=meta;
+      gMeta.style.display=meta?'':'none';
+      if(!instant){
+        GLASS.classList.remove('is-swap');
+        void GLASS.offsetWidth;
+        GLASS.classList.add('is-swap');
+      }
+    }
+    setGlass(0,true);
+
     /* 只先把前两张（当前 + 下一张）解码好，其余等页面空下来再逐个预载，
        避免打开页面时把 9 张全屏图一起下载、和首屏抢带宽 */
     SRC.slice(0,2).forEach(s=>{ try{ const im=new Image(); im.decoding='async'; im.src=s; if(im.decode) im.decode().catch(()=>{}); }catch(e){} });
@@ -2292,6 +2355,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       if(k===i || busy) return;
       if(!A || !B) return;
       i=k;
+      setGlass(k);
       const out=front, into=back;
       busy=true;
       into.src=SRC[k];
