@@ -395,6 +395,7 @@ body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,
 }
 .bio__name{font-size:clamp(30px,4.4vw,64px);font-weight:800;line-height:1.02;letter-spacing:-.045em}
 .bio__name em{font-style:normal;font-weight:700;font-size:.56em;color:var(--mute);letter-spacing:-.02em;margin-left:.2em}
+.bio__name .bio__aka{margin-left:.42em;font-weight:600;letter-spacing:.01em;color:#8A8A8A}
 .bio__role{
   margin-top:clamp(12px,2vh,20px);
   font-family:var(--mono);font-size:clamp(10px,1vw,12px);letter-spacing:.16em;text-transform:uppercase;color:#4A4A4A;
@@ -411,9 +412,39 @@ body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,
   margin-bottom:clamp(16px,2.4vh,24px);padding-bottom:12px;border-bottom:1px solid var(--line);
   font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);
 }
+/* 简介按当前语言切换显示 */
+.bio__lang{display:none}
+html[lang="en"] .bio__lang[data-l="en"],
+html[lang="zh-CN"] .bio__lang[data-l="zh"],
+html[lang="zh-HK"] .bio__lang[data-l="yue"]{display:block}
+
+/* About · CV 三分栏 */
+.cv{display:flex;flex-direction:column;gap:clamp(20px,3.2vh,32px);max-width:52ch}
+.cv__blk{border-top:1px solid var(--line);padding-top:14px}
+.cv__blk:first-child{border-top:none;padding-top:0}
+.cv__hd{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);
+  margin-bottom:clamp(12px,1.8vh,18px);
+}
+.cv__row{display:grid;grid-template-columns:max-content 1fr;gap:clamp(12px,1.8vw,22px);align-items:baseline}
+.cv__row+.cv__row{margin-top:13px}
+.cv__yr{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mute);white-space:nowrap}
+.cv__t{font-size:clamp(13px,.95vw,15px);line-height:1.72;color:#1C1C1C}
+.cv__t b{font-weight:600}
+.cv__t span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:var(--mute);margin-top:4px;text-transform:uppercase}
+.cv__list{list-style:none;padding:0;margin:0}
+.cv__list li{
+  position:relative;padding-left:16px;font-size:clamp(13px,.95vw,15px);line-height:1.72;color:#1C1C1C;
+}
+.cv__list li+li{margin-top:9px}
+.cv__list li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:1px;background:var(--ink);opacity:.5}
+body.night .cv__t,body.night .cv__list li{color:#E4E4E4}
+body.night .cv__yr,body.night .cv__hd,body.night .cv__t span{color:#9A9A9A}
+
 @media (max-width:1000px){
   .bio__text{grid-template-columns:1fr;gap:clamp(28px,4vh,40px)}
   .bio__col{max-width:none}
+  .cv{max-width:none}
 }
 
 .bio__certs{
@@ -1066,7 +1097,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     <div class="bio">
       <div class="bio__head">
         <div>
-          <h1 class="bio__name">Li Yang<em>李飏</em></h1>
+          <h1 class="bio__name">Li Yang<em>李飏</em><em class="bio__aka">Leon</em></h1>
           <p class="bio__role">Game Developer &amp; Creative Technologist</p>
         </div>
         <figure class="bio__portrait"><img loading="lazy" decoding="async" src="assets/portrait.webp" alt="Li Yang"></figure>
@@ -1074,19 +1105,65 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 
       <div class="bio__text">
         <div class="bio__col">
-          <div class="bio__colhd">English</div>
-          <p>Hello, I'm Li Yang, an undergraduate student majoring in Media Arts at Macao Polytechnic University. I am a Game Developer and Creative Technologist dedicated to pushing the boundaries between technical development and immersive storytelling.</p>
-          <p>My core expertise lies in VR/PC game development and AI-driven interactive systems. I have led a four-member team as the core designer to develop the psychological VR puzzle game, <i>The Goose You Ignored</i>, which received the Level A (Game of the Year) in Immersive Media at the Rookie Awards 2026. In addition, I have independently developed 3 PC games and integrated AI audio classification models into Unity to create real-time audiovisual interactive systems.</p>
-          <p>Beyond my independent development capabilities, I possess solid experience in the commercial game production pipeline. During my internship at a game tech company, I provided visual support for multiple commercial titles and delivered thousands of 3D game advertising videos. Furthermore, as a Member of the Shenzhen Illustration Association, my interdisciplinary design work has been recognized by international awards including the Rookie Awards and MUSE Creative Awards. Notably, my work has been published in the prestigious American journal, <i>Communication Arts Interactive Annual 32</i>. I also hold a Chinese design patent.</p>
-          <p>Core Tech Stack: Unity, Unreal Engine, C#, Blender/Maya, AI Deployment (TensorFlow Lite), and Physical Computing (Arduino). Let's create immersive experiences together.</p>
+          <div class="bio__colhd">Profile</div>
+          <div class="bio__lang" data-l="en">
+            <p>Hello, I'm Li Yang, an undergraduate student majoring in Media Arts at Macao Polytechnic University. I am a Game Developer and Creative Technologist dedicated to pushing the boundaries between technical development and immersive storytelling.</p>
+            <p>My core expertise lies in VR/PC game development and AI-driven interactive systems. I have led a four-member team as the core designer to develop the psychological VR puzzle game, <i>The Goose You Ignored</i>, which received the Level A (Game of the Year) in Immersive Media at the Rookie Awards 2026. In addition, I have independently developed 3 PC games and integrated AI audio classification models into Unity to create real-time audiovisual interactive systems.</p>
+            <p>Beyond my independent development capabilities, I possess solid experience in the commercial game production pipeline. During my internship at a game tech company, I provided visual support for multiple commercial titles and delivered thousands of 3D game advertising videos. Furthermore, as a Member of the Shenzhen Illustration Association, my interdisciplinary design work has been recognized by international awards including the Rookie Awards and MUSE Creative Awards. Notably, my work has been published in the prestigious American journal, <i>Communication Arts Interactive Annual 32</i>. I also hold a Chinese design patent.</p>
+            <p>Core Tech Stack: Unity, Unreal Engine, C#, Blender/Maya, AI Deployment (TensorFlow Lite), and Physical Computing (Arduino). Let's create immersive experiences together.</p>
+          </div>
+          <div class="bio__lang" data-l="zh">
+            <p>你好，我是李飏，本科就读于澳门理工大学媒体艺术专业。我是一名游戏开发者与创意技术工程师，致力于将前沿技术转化为极具沉浸感的游戏与交互体验。</p>
+            <p>我的核心专长在于 VR/PC 游戏开发与 AI 驱动的系统设计。我曾作为主创带领团队开发第一人称心理探索 VR 游戏《The Goose You Ignored》，并荣获 2026 年 Rookie Awards 沉浸媒体类「年度游戏」提名；此外，我独立／主导开发了 3 款 PC 端游戏，并成功将 AI 音频识别技术融入 Unity，打造了实时的视听交互游戏系统。</p>
+            <p>除了扎实的独立开发能力，我也具备成熟的商业游戏工业管线经验。曾于游戏大厂实习期间，为多款商业游戏提供视觉支持，并量产了数千条 3D 游戏广告。同时，作为深圳插画协会会员，我具备卓越的跨学科设计能力，不仅荣获 Rookie Awards、MUSE 等国际奖项，作品更被收录出版于美国《Communication Arts Interactive Annual 32》杂志，并持有一项中国设计专利。</p>
+            <p>核心技术栈：Unity、Unreal Engine (UE)、C#、Blender/Maya、AI 模型部署 (TensorFlow Lite)、Arduino 与实体交互。期待与你共同创造下一个出色的交互世界。</p>
+          </div>
+          <div class="bio__lang" data-l="yue">
+            <p>你好，我是李飏，本科就讀於澳門理工大學媒體藝術專業。我是一名遊戲開發者與創意技術工程師，致力於將前沿技術轉化為極具沉浸感的遊戲與互動體驗。</p>
+            <p>我的核心專長在於 VR/PC 遊戲開發與 AI 驅動的系統設計。我曾作為主創帶領團隊開發第一人稱心理探索 VR 遊戲《The Goose You Ignored》，並榮獲 2026 年 Rookie Awards 沉浸媒體類「年度遊戲」提名；此外，我獨立／主導開發了 3 款 PC 端遊戲，並成功將 AI 音頻識別技術融入 Unity，打造了實時的視聽互動遊戲系統。</p>
+            <p>除了紮實的獨立開發能力，我也具備成熟的商業遊戲工業管線經驗。曾於遊戲大廠實習期間，為多款商業遊戲提供視覺支持，並量產了數千條 3D 遊戲廣告。同時，作為深圳插畫協會會員，我具備卓越的跨學科設計能力，不僅榮獲 Rookie Awards、MUSE 等國際獎項，作品更被收錄出版於美國《Communication Arts Interactive Annual 32》雜誌，並持有一項中國設計專利。</p>
+            <p>核心技術棧：Unity、Unreal Engine (UE)、C#、Blender/Maya、AI 模型部署 (TensorFlow Lite)、Arduino 與實體互動。期待與你共同創造下一個出色的互動世界。</p>
+          </div>
         </div>
 
-        <div class="bio__col cn">
-          <div class="bio__colhd">中文</div>
-          <p>你好，我是李飏，本科就读于澳门理工大学媒体艺术专业。我是一名游戏开发者与创意技术工程师，致力于将前沿技术转化为极具沉浸感的游戏与交互体验。</p>
-          <p>我的核心专长在于 VR/PC 游戏开发与 AI 驱动的系统设计。我曾作为主创带领团队开发第一人称心理探索 VR 游戏《The Goose You Ignored》，并荣获 2026 年 Rookie Awards 沉浸媒体类「年度游戏」提名；此外，我独立／主导开发了 3 款 PC 端游戏，并成功将 AI 音频识别技术融入 Unity，打造了实时的视听交互游戏系统。</p>
-          <p>除了扎实的独立开发能力，我也具备成熟的商业游戏工业管线经验。曾于游戏大厂实习期间，为多款商业游戏提供视觉支持，并量产了数千条 3D 游戏广告。同时，作为深圳插画协会会员，我具备卓越的跨学科设计能力，不仅荣获 Rookie Awards、MUSE 等国际奖项，作品更被收录出版于美国《Communication Arts Interactive Annual 32》杂志，并持有一项中国设计专利。</p>
-          <p>核心技术栈：Unity、Unreal Engine (UE)、C#、Blender/Maya、AI 模型部署 (TensorFlow Lite)、Arduino 与实体交互。期待与你共同创造下一个出色的交互世界。</p>
+        <div class="cv">
+          <div class="cv__blk">
+            <div class="cv__hd">Education</div>
+            <div class="cv__row">
+              <div class="cv__yr">2023 — 27</div>
+              <div class="cv__t"><b>BA (Hons) Media Arts</b> — Macao Polytechnic University<span>Macau, CN</span></div>
+            </div>
+          </div>
+
+          <div class="cv__blk">
+            <div class="cv__hd">Research Interests</div>
+            <ul class="cv__list">
+              <li>Immersive experience</li>
+              <li>Child-computer interaction</li>
+              <li>Virtual reality &amp; augmented reality</li>
+              <li>Game development</li>
+            </ul>
+          </div>
+
+          <div class="cv__blk">
+            <div class="cv__hd">Work Experience</div>
+            <div class="cv__row">
+              <div class="cv__yr">2026.5 — 2026.7</div>
+              <div class="cv__t"><b>Game Ad Media Buying Intern</b> — Beijing Xiaoniu Interactive United Technology Co., Ltd.</div>
+            </div>
+            <div class="cv__row">
+              <div class="cv__yr">2025.5 — 2025.8</div>
+              <div class="cv__t"><b>Visual Design Intern</b> — Sichuan Yuanrui Pharmaceutical Co., Ltd.</div>
+            </div>
+            <div class="cv__row">
+              <div class="cv__yr">2024.5 — 2024.8</div>
+              <div class="cv__t"><b>Teaching Assistant</b> — Sichuan Wilderness Art Museum</div>
+            </div>
+            <div class="cv__row">
+              <div class="cv__yr">2024.3 — 2027.3</div>
+              <div class="cv__t"><b>Member</b> — Shenzhen Illustration Association</div>
+            </div>
+          </div>
         </div>
       </div>
 
