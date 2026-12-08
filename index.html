@@ -3,6 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* 图片容错：任何一张图加载失败（网络抖动 / 连接被打断 / 图源限流），
+   自动退避重试，最多 4 次，仍失败则回落到 data-fallback 指定的备用图。
+   只补齐加载可靠性，不改动任何布局与视觉效果。 */
+(function(){
+  var MAX=4, DELAY=[300,800,1800,3500];
+  document.addEventListener('error',function(e){
+    var im=e.target;
+    if(!im||im.tagName!=='IMG') return;
+    if(im.dataset.dead) return;
+    if(!im.dataset.base) im.dataset.base=im.getAttribute('src')||'';
+    var n=parseInt(im.dataset.rc||'0',10);
+    if(n>=MAX){
+      var fb=im.dataset.fallback;
+      if(fb&&!im.dataset.fbDone){ im.dataset.fbDone='1'; im.src=fb; return; }
+      im.dataset.dead='1'; im.classList.add('is-imgfail'); return;
+    }
+    var base=im.dataset.base;
+    if(!base||base.slice(0,5)==='data:') return;
+    im.dataset.rc=String(n+1);
+    setTimeout(function(){
+      if(im.dataset.dead) return;
+      im.src=base+(base.indexOf('?')<0?'?r=':'&r=')+(n+1)+'&t='+Date.now();
+    },DELAY[n]||3500);
+  },true);
+})();
+</script>
 <title>LI YANG — 李飏</title>
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="preload" as="image" href="assets/banner/bn_02.webp" fetchpriority="high">
@@ -32,6 +59,7 @@ body{
 }
 ::selection{background:var(--ink);color:var(--paper)}
 img{display:block;max-width:100%}
+img.is-imgfail{color:transparent}
 [hidden]{display:none!important}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
@@ -1526,7 +1554,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   </div>
   <div class="dt">
     <div class="dt__hero" id="dtHero">
-      <img loading="lazy" decoding="async" id="dtImg" src="assets/type.webp" alt="">
+      <img loading="eager" decoding="async" fetchpriority="high" id="dtImg" src="assets/type.webp" alt="">
       <div class="dt__video" id="dtVideo" hidden><iframe id="dtIframe" src="" title="Project film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     </div>
     <div class="dt__head">
@@ -2854,8 +2882,14 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     const grid=c.closest('.cv__grid');
     const catEn=(grid&&grid.dataset.en)||'';
     const thumb=$('img',c).getAttribute('src');
-    /* 卡片用的是 900px 缩略图；详情页要原图，换回 assets/ 下的全尺寸版本 */
-    dtImg.onerror=function(){ dtImg.onerror=null; dtImg.src=thumb; };
+    /* 卡片用的是 900px 缩略图；详情页要原图，换回 assets/ 下的全尺寸版本
+       （原图若彻底加载不出来，由全局图片容错机回落到 data-fallback 指定的缩略图） */
+    delete dtImg.dataset.base;
+    delete dtImg.dataset.rc;
+    delete dtImg.dataset.dead;
+    delete dtImg.dataset.fbDone;
+    dtImg.dataset.fallback=thumb;
+    dtImg.onerror=null;
     dtImg.src=thumb.indexOf('assets/thumbs/')===0 ? thumb.replace('assets/thumbs/','assets/') : thumb;
     dtImg.alt=c.dataset.en||c.dataset.name;
     $$('.dt__hero img[data-extra]').forEach(n=>n.remove());
