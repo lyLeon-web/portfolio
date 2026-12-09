@@ -50,7 +50,18 @@
   --mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-gutter:stable}
+/* 本地自托管字体（Archivo 可变字重 100–900，含 latin / latin-ext） */
+@font-face{
+  font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(assets/fonts/Archivo-400-normal-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;
+  src:url(assets/fonts/Archivo-400-normal-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+html{scroll-behavior:auto;scrollbar-gutter:stable;overscroll-behavior-y:auto}
 body{
   background:var(--paper);color:var(--ink);
   font-family:var(--sans);
@@ -144,8 +155,11 @@ body.night .lang button.is-on{background:var(--paper);color:var(--ink)}
   padding:var(--hdr) var(--pad) 0;
   display:flex;flex-direction:column;justify-content:center;
 }
-/* 漂浮泡泡（放大镜式） */
-.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+/* 漂浮泡泡（放大镜式）：固定在视口，滚动时也一直留在可见区域 */
+.bubbles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3;
+  opacity:0;transition:opacity .55s var(--ease)}
+body.bubblesOn .bubbles{opacity:1}
+body.introing .bubbles{opacity:0!important}
 .bubble{position:absolute;top:0;left:0;will-change:transform}
 .bubble__sq{position:absolute;inset:0;will-change:transform}
 .bubble__lens{
@@ -201,6 +215,123 @@ body.night .bubble__spec,body.night .bubble__spec2{opacity:.5}
 body.night .bubble__cv{box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 0 26px rgba(120,150,200,.18),inset 0 -10px 20px rgba(110,140,200,.16)}
 .cats{position:relative;z-index:1;list-style:none;width:100%}
 
+/* ---------- 作品类别：超粗字 + 无限重复（一直往下滑） ---------- */
+.home.is-loop{justify-content:flex-start;padding-top:calc(var(--hdr) + 10vh);padding-bottom:12vh}
+.cats[data-loop] .cat{
+  font-size:var(--catfit,clamp(25px,5.8vw,98px));
+  line-height:.94;letter-spacing:-.045em;
+}
+.cats[data-loop] .row{padding:.012em 0}
+
+/* ---------- 视图切换：List / Showcase / Gallery ---------- */
+.modes{
+  position:fixed;z-index:90;left:50%;top:calc(var(--hdr) + 12px);transform:translateX(-50%);
+  display:flex;align-items:center;gap:clamp(10px,1.7vw,26px);
+  padding:8px 18px;border-radius:999px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(0,0,0,.07);
+  box-shadow:0 14px 34px -22px rgba(0,0,0,.45);
+  transition:opacity .3s var(--ease),visibility .3s var(--ease),background .3s,color .3s,border-color .3s;
+}
+.modes.is-off{opacity:0;visibility:hidden;pointer-events:none}
+.modes button{
+  font:inherit;color:inherit;background:none;border:0;padding:2px 1px;cursor:pointer;
+  position:relative;opacity:.38;transition:opacity .22s var(--ease);
+}
+.modes button:hover{opacity:.72}
+.modes button.on{opacity:1}
+.modes button.on::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor}
+body[data-mode="showcase"] .modes,
+body.night[data-mode="showcase"] .modes{background:rgba(12,12,14,.44);border-color:rgba(255,255,255,.26);color:#fff}
+body.night .modes{background:rgba(22,22,24,.8);color:#fff;border-color:rgba(255,255,255,.12)}
+@media (max-width:560px){
+  .modes{gap:14px;padding:7px 14px;font-size:10px;letter-spacing:.1em}
+}
+
+/* ---------- Teaser：待公开作品预告 ---------- */
+.teaser{
+  min-height:100svh;background:#0A0A0A;color:#F2F2F2;
+  padding:calc(var(--hdr) + 12vh) var(--pad) 12vh;
+}
+.ts__head{
+  display:flex;justify-content:space-between;gap:16px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.5;margin-bottom:clamp(22px,4vh,46px);
+}
+.ts__big{
+  font-size:clamp(52px,10.5vw,168px);line-height:.86;letter-spacing:-.05em;
+  font-weight:800;text-transform:uppercase;margin:0 0 clamp(18px,3vh,32px);
+}
+.ts__sub{
+  max-width:52ch;font-size:clamp(13px,1.15vw,16px);line-height:1.6;
+  opacity:.62;margin-bottom:clamp(28px,5vh,60px);
+}
+.ts__list{
+  list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(24px,4vw,72px);border-top:1px solid rgba(255,255,255,.16);
+}
+.ts__list li{
+  display:flex;align-items:baseline;gap:14px;padding:13px 0;
+  border-bottom:1px solid rgba(255,255,255,.10);font-size:14px;letter-spacing:-.01em;
+}
+.ts__list i{font-family:var(--mono);font-style:normal;font-size:10px;letter-spacing:.12em;opacity:.38;flex:0 0 auto}
+.ts__list b{font-weight:600}
+.ts__list em{
+  margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;opacity:.36;text-align:right;
+}
+.ts__foot{margin-top:clamp(26px,4vh,50px);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.4}
+@media (max-width:820px){
+  .teaser{padding:calc(var(--hdr) + 10vh) var(--pad) 10vh}
+  .ts__list{grid-template-columns:1fr}
+  .ts__list em{display:none}
+}
+
+/* ---------- Gallery：全部作品小图网格（悬停去色） ---------- */
+.gal{padding:calc(var(--hdr) + 12vh) var(--pad) 12vh;min-height:100svh}
+.gal__grid{
+  list-style:none;display:grid;grid-template-columns:repeat(6,1fr);
+  gap:clamp(24px,3.6vw,58px) clamp(12px,1.8vw,32px);
+}
+.gal__item{
+  display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1vw,14px);
+  text-decoration:none;color:inherit;
+  transition:filter .4s var(--ease),opacity .4s var(--ease),transform .4s var(--ease);
+}
+.gal__thumb{width:100%;height:clamp(74px,9.5vw,132px);display:flex;align-items:center;justify-content:center}
+.gal__thumb img{
+  max-width:100%;max-height:100%;width:auto;height:auto;display:block;
+  box-shadow:0 8px 26px -18px rgba(0,0,0,.55);
+}
+.gal__num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;opacity:.45;transition:opacity .3s}
+/* 悬停：只有鼠标真的落在某张作品图上时才整片去色，鼠标不在图上全部恢复彩色 */
+.gal__grid:has(.gal__thumb img:hover) .gal__item{filter:grayscale(1);opacity:.3}
+.gal__item:has(.gal__thumb img:hover){filter:none!important;opacity:1!important;transform:translateY(-2px)}
+.gal__item:has(.gal__thumb img:hover) .gal__num{opacity:1}
+/* 待公开：能看不能点 */
+.gal__item.is-soon{cursor:default}
+.gal__item.is-soon .gal__num{font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.gal__item.is-soon .gal__thumb img{box-shadow:0 8px 26px -18px rgba(0,0,0,.45)}
+.gal__item:focus-visible{outline:1px solid currentColor;outline-offset:6px}
+.gal__item:hover .gal__num{opacity:1}
+/* 进入视口：每个作品轻微上移 + 淡入（同排错峰） */
+.gal__item.gal-reveal{
+  opacity:0;transform:translateY(26px);
+  transition:opacity .72s var(--ease),transform .82s var(--ease),filter .4s var(--ease);
+  will-change:opacity,transform;
+}
+.gal__item.gal-reveal.in{opacity:1;transform:none}
+.gal__item.gal-reveal:has(.gal__thumb img:hover){transform:translateY(-2px)}
+.gal__item.gal-reveal.in:has(.gal__thumb img:hover){opacity:1;transform:translateY(-2px)}
+@media (max-width:1100px){.gal__grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:680px){
+  .gal{padding:calc(var(--hdr) + 11vh) var(--pad) 10vh}
+  .gal__grid{grid-template-columns:repeat(2,1fr);gap:26px 16px}
+  .gal__thumb{height:104px}
+}
+
 /* ---------- 首页全屏图片层（首屏 Hero） ---------- */
 .hero{
   position:relative;
@@ -247,6 +378,22 @@ body.night .bubble__cv{box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 0 26px rgb
 .hg__idx{font-family:var(--mono);font-size:10px;letter-spacing:.16em;opacity:.72;margin-bottom:8px}
 .hg__title{font-size:clamp(15px,1.35vw,18px);font-weight:700;line-height:1.22;letter-spacing:-.01em}
 .hg__meta{margin-top:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.82}
+.hg__top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:9px}
+.hg__top .hg__idx{margin-bottom:0}
+.hg__soon{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  padding:3px 9px 3px 8px;border-radius:999px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.hg__soon::before{
+  content:"";width:5px;height:5px;border-radius:50%;background:#fff;
+  opacity:.85;animation:soonPulse 2.4s var(--ease) infinite;
+}
+@keyframes soonPulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hg__soon::before{animation:none}}
 .hero__glass.is-swap .hg__idx,.hero__glass.is-swap .hg__title,.hero__glass.is-swap .hg__meta{
   animation:hgSwap .55s var(--ease) both
 }
@@ -333,25 +480,32 @@ body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,
   line-height:.96;letter-spacing:-.05em;
 }
 .cat__en{
-  display:inline-block;font-weight:800;text-transform:uppercase;
-  transform-origin:50% 55%;will-change:transform;
+  display:inline-block;font-weight:800;text-transform:uppercase;white-space:nowrap;
+  transform-origin:50% 55%;
   transition:filter .5s var(--ease);
 }
 .cat__cn{display:none}
+/* 中文/粤语字形比英文高，字号略收一点，避免行与行贴到一起 */
+html.is-cjk .cats .cat__en{font-size:.82em;line-height:1;letter-spacing:0}
+html.is-cjk .cats .cat{line-height:1.18}
 @media (hover:hover){
-  .row:hover .cat__en{filter:blur(3.5px)}
+  .cat__en:hover{filter:blur(3.5px)}
 }
 
-/* 右下角悬停预览 */
+/* 右下角悬停预览：尺寸跟随作品图本身的比例，不做固定框 */
 .preview{
   position:fixed;right:var(--pad);bottom:calc(var(--pad) + 6px);z-index:60;
-  width:clamp(120px,15vw,250px);aspect-ratio:3/4;
-  background:#F1F1F1;overflow:hidden;pointer-events:none;
+  display:flex;align-items:flex-end;justify-content:flex-end;
+  pointer-events:none;
   opacity:0;transform:translateY(8px);
   transition:opacity .38s var(--ease),transform .5s var(--ease);
 }
 .preview.on{opacity:1;transform:none}
-.preview img{width:100%;height:100%;object-fit:cover}
+.preview img{
+  display:block;width:auto;height:auto;
+  max-width:min(29vw,344px);max-height:36vh;
+  box-shadow:0 18px 50px -24px rgba(0,0,0,.45);
+}
 
 /* ============ 子页顶条 ============ */
 .bar{
@@ -915,13 +1069,36 @@ body.night .dtx__fig img{background:#151515}
 .intro{
   position:relative;z-index:20;height:100svh;min-height:100vh;
   background:#000;color:#fff;
-  display:flex;align-items:center;justify-content:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
   font-family:var(--mono);font-size:clamp(12px,1.25vw,15px);
   letter-spacing:.36em;text-transform:lowercase;text-indent:.36em;
 }
 .intro span{display:inline-block;opacity:0;will-change:transform,opacity,filter}
+.intro__year{
+  font-style:normal;font-size:.86em;letter-spacing:.42em;text-indent:.42em;
+  color:rgba(255,255,255,.62);opacity:.62;
+  animation:introYear 1.5s .5s both;
+}
+@keyframes introYear{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:.62;transform:none}
+}
+/* 开场黑屏右下角落：快速闪切作品，原画幅不裁切 */
+.intro__shot{
+  position:absolute;right:var(--pad);bottom:calc(var(--pad) + 6px);margin:0;
+  opacity:0;transition:opacity .16s linear;
+}
+.intro__shot.on{opacity:1}
+.intro__shot img{
+  display:block;width:auto;height:auto;
+  max-width:min(19vw,236px);max-height:26vh;
+  box-shadow:0 28px 66px -30px rgba(0,0,0,.9);
+}
 body.introing{overflow:hidden}
 body.introing .hdr{visibility:hidden}
+/* 开场黑屏期间，视图切换条和声音提示都不该冒出来 */
+body.introing .modes,
+body.introing .sndhint{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 
 /* ============ 滚动出现 ============ */
 .reveal{opacity:0;transform:translateY(46px);will-change:opacity,transform;
@@ -938,7 +1115,7 @@ body.introing .hdr{visibility:hidden}
 #musicBtn.off .mwave{display:none}
 #musicBtn.off .mslash{display:block}
 .sndhint{
-  position:fixed;left:50%;top:calc(var(--hdr) + 16px);z-index:60;transform:translate(-50%,-14px);
+  position:fixed;left:50%;top:calc(var(--hdr) + 62px);z-index:60;transform:translate(-50%,-14px);
   display:inline-flex;align-items:center;gap:9px;
   padding:9px 15px;border:1px solid var(--line);border-radius:999px;
   background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
@@ -995,7 +1172,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 </head>
 <body>
 
-<div class="intro" id="intro" aria-hidden="true"><span>welcome to my world</span></div>
+<div class="intro" id="intro" aria-hidden="true"><span data-i18n="intro">welcome to my world</span><em class="intro__year">2026</em><figure class="intro__shot" id="introShot"><img id="introShotImg" alt="" src="assets/thumbs/anim_01.webp"></figure></div>
 
 <audio id="bgm" src="assets/bensound-entenca.mp3" loop preload="none" playsinline></audio>
 
@@ -1023,32 +1200,43 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 </header>
 
 <main>
-<!-- ================= 首页：纯类别清单 ================= -->
-<div class="page on" id="home">
-  <section class="hero" id="hero" aria-label="Selected work, slideshow">
-    <div class="hero__stage">
-      <img class="hero__img is-on" id="heroA" src="assets/banner/bn_02.webp" alt="" decoding="async">
+<!-- ================= 视图切换条 ================= -->
+<nav class="modes" id="modes" aria-label="View mode">
+  <button type="button" data-mode="list" class="on">List</button>
+  <button type="button" data-mode="showcase">Teaser</button>
+  <button type="button" data-mode="gallery">Gallery</button>
+</nav>
+
+<!-- ================= Teaser：全屏大图预览（作品待公开） ================= -->
+<div class="page" id="showcase">
+  <section class="hero" id="hero" aria-label="Upcoming works">
+    <div class="hero__stage" aria-hidden="true">
+      <img class="hero__img" id="heroA" alt="" decoding="async">
       <img class="hero__img" id="heroB" alt="" decoding="async">
     </div>
-    <div class="hero__shade"></div>
-    <div class="hero__glass" id="heroGlass" aria-live="polite">
-      <div class="hg__idx" id="hgIdx">01 / 09</div>
-      <div class="hg__title" id="hgTitle">Selected work</div>
-      <div class="hg__meta" id="hgMeta"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="hero__glass" id="heroGlass">
+      <div class="hg__top">
+        <span class="hg__idx" id="hgIdx">01 / 13</span>
+        <span class="hg__soon" data-i18n="soon">Coming soon</span>
+      </div>
+      <div class="hg__title" id="hgTitle">The Sins of the Mang</div>
+      <div class="hg__meta" id="hgMeta">Game Design</div>
     </div>
-    <button class="hero__nav hero__nav--prev" id="heroPrev" type="button" aria-label="Previous image">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg>
+
+    <button class="hero__nav hero__nav--prev" id="heroPrev" type="button" aria-label="Previous work">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
-    <button class="hero__nav hero__nav--next" id="heroNext" type="button" aria-label="Next image">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5L16.5 12 9 19.5"/></svg>
+    <button class="hero__nav hero__nav--next" id="heroNext" type="button" aria-label="Next work">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
     </button>
-    <button class="hero__down" id="heroDown" type="button" aria-label="Scroll down to work">
-      <span data-i18n="workDown">Work</span>
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 4v15"/><path d="M5.5 12.5L12 19l6.5-6.5"/>
-      </svg>
-    </button>
-  </section>
+
+    </section>
+</div>
+
+<!-- ================= 首页：纯类别清单 ================= -->
+<div class="page on" id="home">
   <section class="home">
     <div class="bubbles" aria-hidden="true"></div>
     <ul class="cats">
@@ -1086,11 +1274,13 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         <button class="cat" data-cat="portfolio" data-en="Portfolio"><span class="cat__en">Portfolio</span></button>
       </li>
     </ul>
-    <button class="totop" id="toTop" type="button" aria-label="Back to images">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 20V5"/><path d="M5.5 11.5L12 5l6.5 6.5"/>
-      </svg>
-    </button>
+  </section>
+</div>
+
+<!-- ================= Gallery：全部作品小图 ================= -->
+<div class="page" id="gallery">
+  <section class="gal">
+    <ul class="gal__grid" id="galGrid" aria-label="All works"></ul>
   </section>
 </div>
 
@@ -2402,16 +2592,18 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
 
   const home=$('#home'), about=$('#about'), catview=$('#catview'), detailview=$('#detailview');
-  const pages=[home,about,catview,detailview];
+  const showcase=$('#showcase'), gallery=$('#gallery');
+  const pages=[home,showcase,gallery,about,catview,detailview];
   const grids=$$('.cv__grid');
 
-  /* 首页条目数量决定字号（增删条目自动适配，保证一屏放下） */
+  /* 首页条目数量决定字号（增删条目自动适配，保证一屏放下）；循环列表模式不参与计算 */
   (function(){
     const cats=$('.cats'), home=$('.home');
     if(!cats||!home) return;
     const rows=$$('.row',cats).length||9;
     cats.style.setProperty('--catrows',String(rows));
     function fit(){
+      if(cats.dataset.loop){ fitLoop(); return; }
       cats.style.removeProperty('--catfit');
       if(!cats.offsetHeight){ setTimeout(fit,180); return; }
       const hs=getComputedStyle(home);
@@ -2425,11 +2617,45 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         cats.style.setProperty('--catfit',next.toFixed(2)+'px');
         guard++;
       }
+      /* 再按宽度兜底：长条目（如 GRADUATION PROJECT）不能超出可视宽度 */
+      let wGuard=0;
+      while(wGuard<10){
+        const availW=cats.clientWidth-2;
+        const ens=$$('.cat__en',cats);
+        let widest=0;
+        ens.forEach(el=>{ widest=Math.max(widest,el.getBoundingClientRect().width); });
+        if(!widest||widest<=availW) break;
+        const cur=parseFloat(getComputedStyle($('.cat',cats)).fontSize);
+        const next=Math.max(12,cur*(availW/widest)*0.99);
+        if(next>=cur) break;
+        cats.style.setProperty('--catfit',next.toFixed(2)+'px');
+        wGuard++;
+      }
       if(window.__bubbleMeasure) window.__bubbleMeasure();
+    }
+    /* 循环列表模式：只按宽度收敛字号，让最长的一条也不出屏 */
+    function fitLoop(){
+      cats.style.removeProperty('--catfit');
+      let guard=0;
+      while(guard<8){
+        const availW=cats.clientWidth-2;
+        let widest=0;
+        $$('.cat__en',cats).forEach(el=>{ widest=Math.max(widest,el.getBoundingClientRect().width); });
+        if(!widest||widest<=availW) break;
+        const cur=parseFloat(getComputedStyle($('.cat',cats)).fontSize);
+        const next=Math.max(14,cur*(availW/widest)*0.99);
+        if(next>=cur) break;
+        cats.style.setProperty('--catfit',next.toFixed(2)+'px');
+        guard++;
+      }
     }
     fit();
     window.__fitCats=fit;
     window.addEventListener('load',fit);
+    if(document.fonts){
+      if(document.fonts.ready) document.fonts.ready.then(fit);
+      document.fonts.addEventListener('loadingdone',fit);
+    }
     setTimeout(fit,120);
     let t=null;
     window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120);});
@@ -2536,20 +2762,12 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     function start(){ clearInterval(timer); timer=setInterval(()=>go(i+1),5200); }
     function stop(){ clearInterval(timer); }
 
-    /* 箭头：滑到类别清单 */
-    /* 滚到类别清单（带一次误差校正，避免停在上沿差十几像素） */
-    function toList(smooth){
-      const t=list.getBoundingClientRect().top+window.scrollY;
-      window.scrollTo({top:t,behavior:smooth?'smooth':'instant'});
-      setTimeout(()=>{
-        const d=list.getBoundingClientRect().top;
-        if(Math.abs(d)>2) window.scrollTo({top:window.scrollY+d,behavior:'instant'});
-        if(window.__bubbleKick) window.__bubbleKick();
-      },smooth?760:60);
-    }
+    /* WORK 箭头 / 向下键：切到类别清单页 */
+    function toList(){ show(home); history.replaceState(null,'','#'); }
     window.__toList=toList;
 
-    if(down&&list) down.addEventListener('click',()=>toList(true));
+    if(down) down.addEventListener('click',()=>toList());
+    /* WORK 圆钮已移除，保留 toList 供其它入口调用 */
 
     /* 首屏左右快速切换键 */
     const prev=$('#heroPrev'), next=$('#heroNext'), toTopBtn=$('#toTop');
@@ -2557,15 +2775,9 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     if(prev) prev.addEventListener('click',()=>{ go(i-1); start(); });
     if(next) next.addEventListener('click',()=>{ go(i+1); start(); });
 
-    /* 向上键：从清单层回到图片首屏 */
-    let goingHero=false;
+    /* 向上键：从清单层回到 Showcase */
     if(toTopBtn){
-      toTopBtn.addEventListener('click',()=>{
-        goingHero=true;
-        window.scrollTo({top:0,behavior:'smooth'});
-        setTimeout(()=>{ window.scrollTo({top:0,behavior:'instant'}); },760);
-        setTimeout(()=>{ goingHero=false; },1000);
-      });
+      toTopBtn.addEventListener('click',()=>{ show(showcase); });
     }
     function syncTopBtn(){
       if(!toTopBtn) return;
@@ -2578,38 +2790,24 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 
     /* 手机上 WORK 是固定定位，滑离首屏要淡出，免得盖在类别清单上 */
     function syncDownBtn(){
-      document.body.classList.toggle('isScrolled', window.scrollY>40 || !homePage.classList.contains('on'));
+      document.body.classList.toggle('isScrolled', window.scrollY>40);
     }
     window.addEventListener('scroll',syncDownBtn,{passive:true});
     setInterval(syncDownBtn,300);
     syncDownBtn();
 
-    /* 只在首屏可见时轮播，滚走后停下省电 */
-    start();
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(es=>{
-        es.forEach(e=>{ e.isIntersecting?start():stop(); });
-      },{threshold:.05}).observe(hero);
-    }
+    /* 只在 Showcase 可见时轮播 */
+    window.__heroStart=function(){ if(showcase && showcase.classList.contains('on')) start(); };
+    window.__heroStop=stop;
+    if(showcase && showcase.classList.contains('on')) start();
 
     document.addEventListener('visibilitychange',()=>{
-      if(document.hidden) stop(); else start();
+      if(document.hidden) stop(); else window.__heroStart();
     });
 
-    /* 首屏只允许点箭头下滑；进了清单后鼠标上滑也不回图片层，必须点向上键 */
-    function atHero(){ return homePage.classList.contains('on') && window.scrollY<=2; }
-    function inList(){ return homePage.classList.contains('on') && window.scrollY>2; }
-    window.addEventListener('wheel',e=>{
-      if(atHero() && e.deltaY>0) e.preventDefault();
-      else if(inList() && e.deltaY<0 && !goingHero) e.preventDefault();
-    },{passive:false});
+    /* 正常滚动：上下都由浏览器原生处理，不做拦截；箭头只是捷径 */
     let ty=0;
     window.addEventListener('touchstart',e=>{ ty=e.touches[0].clientY; },{passive:true});
-    window.addEventListener('touchmove',e=>{
-      const dy=e.touches[0].clientY-ty;
-      if(atHero() && dy<0) e.preventDefault();
-      else if(inList() && dy>0 && !goingHero) e.preventDefault();
-    },{passive:false});
   })();
 
   /* ---------- 轻量定时器动画（不依赖 CSS transition，兼容性更好） ---------- */
@@ -2641,6 +2839,28 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       return;
     }
     const T0=performance.now();
+    /* 开场黑屏时，右下角极快地闪切作品图（硬切，不做过渡） */
+    const shotEl=$('#introShot'), shotImg=$('#introShotImg');
+    let pool=[], si=0, shotTimer=null;
+    if(shotEl&&shotImg){
+      const seen={};
+      $$('.cv__grid .card img').forEach(function(im){
+        const s=im.getAttribute('src');
+        if(s&&!seen[s]){ seen[s]=1; pool.push(s); }
+      });
+      if(pool.length){
+        for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+        shotEl.classList.add('on');
+        const step=function(){
+          shotImg.src=pool[si++ % pool.length];
+        };
+        step();
+        shotTimer=setInterval(step,140);
+      }
+    }
+    const stopShot=function(){
+      if(shotTimer){ clearInterval(shotTimer); shotTimer=null; }
+    };
     animate(now=>{
       const t=now-T0;
       const pIn=Math.min(1,Math.max(0,(t-80)/780));
@@ -2652,6 +2872,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         const pOut=Math.min(1,(t-1750)/780);
         intro.style.opacity=(1-pOut).toFixed(3);
         if(pOut>=1){
+          stopShot();
           if(intro.parentNode) intro.remove();
           document.body.classList.remove('introing');
           /* 开场占位结束后，页面整体上移，重新扫描一次滚动出现 */
@@ -2669,15 +2890,15 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       en:{work:'Work',about:'About',contact:'Contact',night:'Night',light:'Light',
           back:'Back',prev:'Prev',next:'Next',workDown:'Work',
           year:'Year',role:'Role',category:'Category',materials:'Materials',shown:'Shown',
-          selected:'Selected work'},
+          selected:'Selected work',soon:'Coming soon',intro:'welcome to my world'},
       zh:{work:'作品',about:'关于',contact:'联系',night:'夜间',light:'日间',
           back:'返回',prev:'上一件',next:'下一件',workDown:'作品',
           year:'年份',role:'角色',category:'类别',materials:'材料',shown:'展出',
-          selected:'精选作品'},
+          selected:'精选作品',soon:'即将公开',intro:'欢迎来到我的世界'},
       yue:{work:'作品',about:'關於',contact:'聯絡',night:'夜間',light:'日間',
           back:'返回',prev:'上一件',next:'下一件',workDown:'作品',
           year:'年份',role:'角色',category:'類別',materials:'材料',shown:'展出',
-          selected:'精選作品'}
+          selected:'精選作品',soon:'即將公開',intro:'歡迎嚟到我嘅世界'}
     };
     let lang='en';
     try{ lang=localStorage.getItem('ly-lang')||'en'; }catch(e){}
@@ -2736,6 +2957,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 
     function paint(){
       document.documentElement.lang = lang==='yue' ? 'zh-HK' : (lang==='zh' ? 'zh-CN' : 'en');
+      document.documentElement.classList.toggle('is-cjk',lang!=='en');
       document.querySelectorAll('[data-i18n]').forEach(function(el){
         if(el.dataset.i18n==='night') return;   /* 主题按钮由主题模块按当前明暗写文案 */
         el.textContent=__t(el.dataset.i18n);
@@ -2756,6 +2978,14 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         b.setAttribute('aria-pressed',on?'true':'false');
       });
       if(window.__applyTheme) window.__applyTheme(document.body.classList.contains('night'));
+      /* 放大镜泡泡里的文字是 canvas 按测量结果重绘的，语言换了必须重新量一次；
+         中文/粤语字宽和英文不同，字号也要重新收敛一遍 */
+      const relayout=function(){
+        if(window.__fitCats) window.__fitCats();
+        if(window.__bubbleMeasure) window.__bubbleMeasure();
+      };
+      requestAnimationFrame(function(){ requestAnimationFrame(relayout); });
+      setTimeout(relayout,140);
     }
     window.__setLang=function(l){
       if(!DICT[l]) return;
@@ -2913,15 +3143,22 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 
   function show(el){
     pages.forEach(p=>p.classList.toggle('on',p===el));
-    if(el!==home) window.__skipHero=true;
-    window.scrollTo({top:0,behavior:'instant'});
-    /* 回到首页时直接落在类别清单（首屏图片层仍在上面，上滑即可回看） */
-    if(el===home && window.__skipHero && window.__toList){
-      window.__toList(false);
-      setTimeout(()=>window.__toList&&window.__toList(false),140);
+    const mode = el===home ? 'list' : el===showcase ? 'showcase' : el===gallery ? 'gallery' : '';
+    if(mode){ document.body.dataset.mode=mode; } else { delete document.body.dataset.mode; }
+    const modes=$('#modes');
+    if(modes){
+      modes.classList.toggle('is-off',!mode);
+      $$('button',modes).forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
     }
+    window.scrollTo({top:0,behavior:'instant'});
+    if(window.__smoothReset) window.__smoothReset();
+    if(window.__parallaxReset && el!==home) window.__parallaxReset();
+    if(el===showcase){ if(window.__heroStart) window.__heroStart(); }
+    else if(window.__heroStop) window.__heroStop();
     if(window.__revealKick) window.__revealKick();
     if(el===home && window.__fitCats) window.__fitCats();
+    if(el===gallery && window.__galScanNow){ window.__galScanNow(); setTimeout(window.__galScanNow,80); setTimeout(window.__galScanNow,420); }
+    if(el===home && window.__parallaxReset) window.__parallaxReset();
     if(el===home) setTimeout(()=>window.__bubbleMeasure&&window.__bubbleMeasure(),60);
   }
 
@@ -2967,9 +3204,10 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   function measure(){
     const hb=homeEl.getBoundingClientRect();
     if(hb.width<10) return;
-    W=hb.width; H=hb.height;
+    /* 泡泡现在固定在视口里：坐标一律用视口尺寸，滚动只改变文字原点 */
+    W=window.innerWidth; H=window.innerHeight;
     const cb=catsEl.getBoundingClientRect();
-    OX=cb.left-hb.left; OY=cb.top-hb.top;
+    OX=cb.left; OY=cb.top;
 
     rows=$$('.cat__en',catsEl).map(n=>{
       const r=n.getBoundingClientRect(), cs=getComputedStyle(n);
@@ -3074,6 +3312,10 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     if(!pageEl.classList.contains('on')){last=now;return;}
     if(!ready||W<10||H<10){measure(); last=now; return;}
 
+    /* 滚动时文字原点在变，每帧同步一次，镜片里的字才对得上底下真实的字 */
+    const cbr=catsEl.getBoundingClientRect();
+    OX=cbr.left; OY=cbr.top;
+
     let dt=(now-last)/1000; last=now;
     if(!isFinite(dt)||dt<=0) dt=0.016;
     dt=Math.min(dt,0.05);
@@ -3153,6 +3395,24 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   window.addEventListener('load',()=>{measure();setTimeout(measure,260);});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>measure());
   window.__bubbleMeasure=measure;
+
+  /* 文字真正画出来之后再让泡泡淡入：字体就绪 + 开场黑屏结束 + 两帧渲染 */
+  (function(){
+    let shown=false;
+    function reveal(){
+      if(shown) return; shown=true;
+      measure();
+      requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('bubblesOn')));
+    }
+    function waitIntro(){
+      if(document.body.classList.contains('introing')){ setTimeout(waitIntro,100); return; }
+      reveal();
+    }
+    const fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+    fr.then(function(){ setTimeout(waitIntro,60); });
+    /* 兜底：极端情况下字体 promise 不 resolve，也别让泡泡一直不出现 */
+    setTimeout(function(){ if(!shown){ measure(); document.body.classList.add('bubblesOn'); shown=true; } },6000);
+  })();
 })();
 
 /* ---------- 研究条目展开 ---------- */
@@ -3171,18 +3431,47 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     if(n&&c.dataset.en) n.textContent=c.dataset.en;
   });
 
-  /* ---------- 悬停：模糊 + 右下角首图 ---------- */
+  /* ---------- 悬停：模糊 + 右下角预览图（每个类别随机抽一张作品，轮着放） ---------- */
   const preview=$('#preview'), pvImg=$('#pvImg');
   const canHover=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if(canHover){
-    $$('.row').forEach(row=>{
-      row.addEventListener('mouseenter',()=>{
-        const src=row.dataset.img;
-        if(src && pvImg.getAttribute('src')!==src) pvImg.src=src;
-        preview.classList.add('on');
-      });
-      row.addEventListener('mouseleave',()=>preview.classList.remove('on'));
+  const catsEl=$('.cats');
+  /* 类别 → 该类别全部作品缩略图 */
+  const catPool={};
+  $$('.cv__grid').forEach(g=>{
+    const arr=$$('.card',g).map(c=>{ const i=$('img',c); return i?i.getAttribute('src'):null; }).filter(Boolean);
+    if(arr.length) catPool[g.dataset.cat]=arr;
+  });
+  const lastPick={};
+  function pickPreview(key,fallback){
+    const arr=catPool[key];
+    if(!arr||!arr.length) return fallback||'';
+    if(arr.length===1) return arr[0];
+    let k=Math.floor(Math.random()*arr.length);
+    if(arr[k]===lastPick[key]) k=(k+1)%arr.length;
+    lastPick[key]=arr[k];
+    return arr[k];
+  }
+  if(canHover && catsEl){
+    let hoverRow=null;
+    /* 只有指针真正落在文字上才出预览，落在两侧空白不算 */
+    catsEl.addEventListener('mouseover',e=>{
+      const en=e.target.closest('.cat__en');
+      if(!en) return;
+      const row=en.closest('.row');
+      if(!row || row===hoverRow) return;
+      hoverRow=row;
+      const src=pickPreview(row.dataset.key, row.dataset.img);
+      if(src && pvImg.getAttribute('src')!==src) pvImg.src=src;
+      preview.classList.add('on');
     });
+    catsEl.addEventListener('mouseout',e=>{
+      const en=e.target.closest('.cat__en');
+      if(!en) return;
+      if(en.contains(e.relatedTarget)){ preview.classList.remove('on'); hoverRow=null; return; }
+      hoverRow=null;
+      preview.classList.remove('on');
+    });
+    catsEl.addEventListener('scroll',()=>{ hoverRow=null; preview.classList.remove('on'); },{passive:true});
   }
 
   /* ---------- 类别页 ---------- */
@@ -3192,6 +3481,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   function openCat(key){
     const grid=grids.find(g=>g.dataset.cat===key);
     if(!grid) return;
+    window.__dtFrom='';
     currentGrid=grid; currentKey=key;
     const btn=$('.cat[data-cat="'+key+'"]');
     const cn=function(t){ return window.__tr?window.__tr(t):t; };
@@ -3220,11 +3510,121 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     try{ if(catview.classList.contains('on') && currentKey) openCat(currentKey); }catch(e){}
   };
 
-  $$('.cat').forEach(btn=>btn.addEventListener('click',()=>{
+  /* ---------- 作品类别无限循环：往下滑到底自动续一段，往上滑到顶也自动补一段 ---------- */
+  (function(){
+    const cats=$('.cats');
+    if(!cats||cats.dataset.loop) return;
+    const base=$$('.row',cats);
+    if(!base.length) return;
+    const N=base.length;
+    cats.dataset.loop='1';
+    const homeEl=cats.closest('.home');
+    if(homeEl) homeEl.classList.add('is-loop');
+
+    const cloneBlock=()=>base.map(r=>r.cloneNode(true));
+    function appendBlock(){
+      const frag=document.createDocumentFragment();
+      cloneBlock().forEach(n=>frag.appendChild(n));
+      cats.appendChild(frag);
+    }
+
+    appendBlock();
+    appendBlock();
+    appendBlock();
+
+    /* 只会往后接：ABOUT 永远是列表顶端，往上滑到底就停住，
+       不插入、不删除，滚动时字不会自己位移，也不会闪 */
+    let lastY=window.scrollY, pend=false;
+    function watch(){
+      if(pend) return;
+      pend=true;
+      requestAnimationFrame(()=>{
+        pend=false;
+        const y=window.scrollY;
+        const down=y>=lastY;
+        lastY=y;
+        if(!down) return;
+        const bottom=document.documentElement.scrollHeight-y-window.innerHeight;
+        if(bottom<window.innerHeight*1.2) appendBlock();
+      });
+    }
+    window.addEventListener('scroll',watch,{passive:true});
+    window.addEventListener('resize',watch);
+    if(window.__fitCats) window.__fitCats();
+  })();
+
+  /* ---------- 首页：行不做任何位移视差，滚动时文字 1:1 贴着内容走 ---------- */
+  window.__parallaxReset=function(){
+    const cats=$('.cats'); if(!cats) return;
+    Array.prototype.forEach.call(cats.children,function(el){
+      if(el.style.transform) el.style.transform='';
+      if(el.style.opacity) el.style.opacity='';
+    });
+  };
+  window.__parallax=false;
+
+  /* ---------- 首页滚动：1:1 跟手 + 一点点缓动（约 120ms 收尾），只在列表页接管滚轮 ---------- */
+  (function(){
+    if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const home=$('#home');
+    const EASE=0.30;              /* 每帧向目标靠近 30%，越小越软 */
+    let target=null, raf=null, selfScroll=false;
+
+    const maxY=function(){ return Math.max(0,document.documentElement.scrollHeight-window.innerHeight); };
+    const active=function(){
+      return home && home.classList.contains('on') && !document.body.classList.contains('introing');
+    };
+
+    function tick(){
+      raf=null;
+      const y=window.scrollY;
+      target=Math.min(maxY(),Math.max(0,target));
+      const d=target-y;
+      if(Math.abs(d)<0.5){
+        selfScroll=true; window.scrollTo(0,target); selfScroll=false;
+        return;
+      }
+      selfScroll=true;
+      window.scrollTo(0,y+d*EASE);
+      selfScroll=false;
+      raf=requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('wheel',function(e){
+      if(!active()||e.ctrlKey) return;
+      if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+      let dy=e.deltaY;
+      if(e.deltaMode===1) dy*=16;
+      else if(e.deltaMode===2) dy*=window.innerHeight;
+      e.preventDefault();
+      if(target===null) target=window.scrollY;
+      target=Math.min(maxY(),Math.max(0,target+dy));
+      if(!raf) raf=requestAnimationFrame(tick);
+    },{passive:false});
+
+    /* 拖滚动条、按方向键、用触屏时，把目标同步回来，免得抢滚动 */
+    window.addEventListener('scroll',function(){
+      if(!selfScroll && !raf) target=window.scrollY;
+    },{passive:true});
+    window.addEventListener('resize',function(){ if(target!==null) target=Math.min(maxY(),Math.max(0,target)); });
+
+    /* 切页时清掉目标，避免残留惯性把人带回原来的位置 */
+    window.__smoothReset=function(){
+      if(raf){ cancelAnimationFrame(raf); raf=null; }
+      target=null;
+    };
+  })();
+
+  /* 事件委托：循环出来的克隆行没有单独的监听器，必须挂在容器上才能一直点得动 */
+  $('#home') && $('#home').addEventListener('click',e=>{
+    const btn=e.target.closest('.cat');
+    if(!btn) return;
+    e.preventDefault();
     const k=btn.dataset.cat;
     if(k==='about'){openAbout();return;}
     openCat(k);
-  }));
+  });
   $$('.pick').forEach(p=>p.addEventListener('click',e=>{
     e.preventDefault();
     if(p.dataset.goto) openCat(p.dataset.goto);
@@ -3373,7 +3773,132 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   $$('.card').forEach(card=>{
     card.addEventListener('click',e=>{e.preventDefault();openDetail(card);});
   });
-  $('#dtBack').addEventListener('click',()=>{show(catview);history.replaceState(null,'','#'+currentKey);});
+
+  /* ---------- Gallery：全部作品按顺序铺成小图网格 ---------- */
+  (function(){
+    const grid=$('#galGrid'); if(!grid) return;
+    const galMap=new WeakMap();
+    const all=$$('.cv__grid .card').filter(c=>$('img',c));
+    all.forEach((c,k)=>{
+      const src=$('img',c);
+      const li=document.createElement('li');
+      const a=document.createElement('a');
+      a.className='gal__item gal-reveal'; a.href='#';
+      a.setAttribute('aria-label',c.dataset.en||c.dataset.name||'');
+      a.innerHTML='<span class="gal__thumb"><img loading="lazy" decoding="async" alt=""></span>'+
+                  '<span class="gal__num">'+String(k+1).padStart(3,'0')+'</span>';
+      const gi=$('img',a);
+      gi.src=src.getAttribute('src');
+      gi.alt=src.getAttribute('alt')||'';
+      a.addEventListener('click',e=>{ e.preventDefault(); window.__dtFrom='gallery'; window.__galReturnY=window.scrollY; window.__galReturnTop=a.getBoundingClientRect().top; openDetail(c); });
+      galMap.set(c,a);
+      li.appendChild(a);
+      grid.appendChild(li);
+    });
+
+    /* 待公开的作品：只展示，不可跳转 */
+    const SOON=['assets/teaser/soon_1.jpg','assets/teaser/soon_2.jpg',
+                'assets/teaser/soon_3.jpg','assets/teaser/soon_4.jpg'];
+    SOON.forEach(function(src){
+      const li=document.createElement('li');
+      const box=document.createElement('div');
+      box.className='gal__item is-soon gal-reveal';
+      box.innerHTML='<span class="gal__thumb"><img loading="lazy" decoding="async" alt=""></span>'+
+                    '<span class="gal__num" data-i18n="soon">Coming soon</span>';
+      const gi=$('img',box);
+      gi.src=src;
+      gi.alt='Coming soon';
+      li.appendChild(box);
+      grid.appendChild(li);
+    });
+
+    /* 逐屏渐变出现：进视口才淡入，同排按列错峰几十毫秒 */
+    const items=Array.from(grid.querySelectorAll('.gal__item'));
+    if(!items.length) return;
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      items.forEach(i=>i.classList.add('in'));
+      return;
+    }
+    function cols(){
+      const t=getComputedStyle(grid).gridTemplateColumns;
+      return (t&&t.split(' ').length)||6;
+    }
+    function showOne(el,i){
+      if(el.classList.contains('in')) return;
+      el.style.transitionDelay=((i%cols())*55)+'ms';
+      el.classList.add('in');
+      setTimeout(function(){ el.style.transitionDelay=''; },1100);
+    }
+    let scanQueued=false;
+    function scan(){
+      scanQueued=false;
+      if(!gallery.classList.contains('on')) return;
+      const vh=window.innerHeight;
+      for(let i=0;i<items.length;i++){
+        const el=items[i];
+        const r=el.getBoundingClientRect();
+        const on=r.top<vh*0.94 && r.bottom>vh*0.02;
+        if(on){
+          if(!el.classList.contains('in')) showOne(el,i);
+        }else if(el.classList.contains('in')){
+          /* 滚出视口（往上滑出顶部）就反向淡出，滚回来再重新淡入 */
+          el.style.transitionDelay='0ms';
+          el.classList.remove('in');
+        }
+      }
+    }
+    function queueScan(){ if(scanQueued) return; scanQueued=true; requestAnimationFrame(scan); }
+    window.addEventListener('scroll',queueScan,{passive:true});
+    window.addEventListener('resize',queueScan);
+    window.__galScan=queueScan;
+    window.__galScanNow=scan;
+    window.__galItemFor=function(card){ return galMap.get(card)||null; };
+    setTimeout(scan,30);
+  })();
+
+  /* ---------- 视图切换条 ---------- */
+  (function(){
+    const modes=$('#modes'); if(!modes) return;
+    $$('button',modes).forEach(b=>b.addEventListener('click',()=>{
+      const m=b.dataset.mode;
+      show(m==='showcase'?showcase:m==='gallery'?gallery:home);
+      history.replaceState(null,'','#'+m);
+      if(m==='list' && window.__fitCats) setTimeout(window.__fitCats,40);
+    }));
+  })();
+  $('#dtBack').addEventListener('click',()=>{
+    if(window.__dtFrom==='gallery'){
+      window.__dtFrom='';
+      const card=cards[idx];
+      const y=window.__galReturnY;
+      show(gallery);
+      history.replaceState(null,'','#gallery');
+      /* 回到当初点开的那件作品所在的位置，而不是页面顶部 */
+      (function(){
+        const el=window.__galItemFor?window.__galItemFor(card):null;
+        const savedTop=(typeof window.__galReturnTop==='number')?window.__galReturnTop:null;
+        let cancelled=false;
+        const cancel=function(){ cancelled=true; };
+        ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){
+          window.addEventListener(ev,cancel,{once:true,passive:true});
+        });
+        const align=function(){
+          if(cancelled||!el) return;
+          const r=el.getBoundingClientRect();
+          const want=(savedTop!==null)?savedTop:Math.max(60,Math.min(window.innerHeight*0.25,r.top));
+          const dy=r.top-want;
+          if(Math.abs(dy)>2) window.scrollTo({top:Math.max(0,window.scrollY+dy),behavior:'instant'});
+        };
+        align();
+        setTimeout(align,120);
+        setTimeout(align,380);
+        setTimeout(function(){ if(!cancelled&&window.__galScanNow) window.__galScanNow(); },60);
+        setTimeout(function(){ if(!cancelled&&window.__galScanNow) window.__galScanNow(); },420);
+      })();
+      return;
+    }
+    show(catview);history.replaceState(null,'','#'+currentKey);
+  });
   $('#dtPrev').addEventListener('click',()=>{idx=(idx-1+cards.length)%cards.length;render();});
   $('#dtNext').addEventListener('click',()=>{idx=(idx+1)%cards.length;render();});
 
@@ -3388,7 +3913,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   /* ---------- 键盘 ---------- */
   document.addEventListener('keydown',e=>{
     if(detailview.classList.contains('on')){
-      if(e.key==='Escape'){show(catview);history.replaceState(null,'','#'+currentKey);}
+      if(e.key==='Escape'){ $('#dtBack').click(); }
       if(e.key==='ArrowLeft'){idx=(idx-1+cards.length)%cards.length;render();}
       if(e.key==='ArrowRight'){idx=(idx+1)%cards.length;render();}
       return;
@@ -3402,6 +3927,8 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   (function initFromHash(){
     const h=(location.hash||'').replace('#','');
     if(!h) return;
+    if(h==='showcase'){show(showcase);return;}
+    if(h==='gallery'){show(gallery);return;}
     if(h==='about'){openAbout();return;}
     if(h==='exhibition'){openAbout();openTab('exh');history.replaceState(null,'','#exhibition');return;}
     const [k,n]=h.split('-');
