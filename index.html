@@ -60,6 +60,17 @@
   src:url(assets/fonts/Archivo-400-normal-latin-ext.woff2) format('woff2');
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
+/* 首页大标题专用：Archivo Black（真正的 900 级重字，瑞士风格海报字） */
+@font-face{
+  font-family:'Archivo Black';font-style:normal;font-weight:400 900;font-display:swap;
+  src:url(assets/fonts/ArchivoBlack-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Archivo Black';font-style:normal;font-weight:400 900;font-display:swap;
+  src:url(assets/fonts/ArchivoBlack-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
 html{scroll-behavior:auto;scrollbar-gutter:stable;overscroll-behavior-y:auto}
 body{
   background:var(--paper);color:var(--ink);
@@ -218,9 +229,9 @@ body.night .bubble__cv{box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 0 26px rgb
 .home.is-loop{justify-content:flex-start;padding-top:calc(var(--hdr) + 10vh);padding-bottom:12vh}
 .cats[data-loop] .cat{
   font-size:var(--catfit,clamp(25px,5.8vw,98px));
-  line-height:.94;letter-spacing:-.045em;
+  line-height:.82;letter-spacing:-.03em;
 }
-.cats[data-loop] .row{padding:.012em 0}
+.cats[data-loop] .row{padding:0}
 
 /* ---------- 视图切换：List / Showcase / Gallery ---------- */
 .modes{
@@ -476,10 +487,12 @@ body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,
 .cat{
   display:block;width:100%;text-align:center;white-space:nowrap;
   font-size:var(--catfit,clamp(19px,calc((100svh - 150px)/var(--catrows,9)),112px));
-  line-height:.96;letter-spacing:-.05em;
+  line-height:.86;letter-spacing:-.035em;
 }
 .cat__en{
-  display:inline-block;font-weight:800;text-transform:uppercase;white-space:nowrap;
+  display:inline-block;font-weight:900;text-transform:uppercase;white-space:nowrap;
+  font-family:'Archivo Black','Archivo','Helvetica Neue',Helvetica,'PingFang SC','Microsoft YaHei',sans-serif;
+  letter-spacing:-.028em;
   transform-origin:50% 55%;
   transition:filter .5s var(--ease);
 }
@@ -1787,15 +1800,15 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 
   <!-- 动画 -->
   <div class="cv__grid" data-cat="animation" data-en="Animation">
-    <a class="card" href="#" data-name="玩具拉力赛" data-en="RAMPAGE RALLY — Toy Story" data-year="2025" data-role="3D Animation / Blender" data-cat-name="Animation" data-video="iiCIGheoBjM" data-link="https://youtu.be/iiCIGheoBjM" data-linklabel="Watch on YouTube" data-desc="A short film built around a toy car — “a condensed image of childhood, a launching pad for dreams”. A child's room becomes a racetrack: wooden blocks stack into a skyline, a plush car takes the corner, plastic animals watch from the shelves. Modelled, lit and rendered in Blender, submitted to the 3D Community Challenge (10th &amp; 11th edition).">
+    <a class="card" href="#" data-name="玩具拉力赛" data-en="RAMPAGE RALLY — Toy Story" data-year="2025" data-role="3D Animation / Blender" data-cat-name="Animation" data-gallery="assets/anim_01s.webp|assets/anim_01d.webp" data-video="iiCIGheoBjM" data-link="https://youtu.be/iiCIGheoBjM" data-linklabel="Watch on YouTube" data-desc="A short film built around a toy car — “a condensed image of childhood, a launching pad for dreams”. A child's room becomes a racetrack: wooden blocks stack into a skyline, a plush car takes the corner, plastic animals watch from the shelves. Modelled, lit and rendered in Blender, submitted to the 3D Community Challenge (10th &amp; 11th edition).">
       <span class="card__img"><img loading="lazy" decoding="async" src="assets/thumbs/anim_01.webp" srcset="assets/gal/anim_01.webp 420w, assets/thumbs/anim_01.webp 900w" sizes="(max-width:900px) 92vw, (max-width:1400px) 46vw, 32vw" alt="RAMPAGE RALLY — Toy Story"></span>
       <span class="card__meta"><span class="card__name">RAMPAGE RALLY — Toy Story</span><span class="card__year">2025</span></span>
     </a>
-    <a class="card" href="#" data-name="山旅人" data-en="Chasm's Call — Mountain Traveler" data-year="2025" data-role="3D Environment / Character" data-cat-name="Animation" data-video="kDZi4S_25nc" data-link="https://youtu.be/kDZi4S_25nc" data-linklabel="Watch on YouTube" data-desc="Entry for the 10th World 3D Render Challenge (Chasm's Call), made in about two weeks. A climber hangs from a rope bridge between limestone cliffs, backlit by dust and jungle light; the scene went through three major revisions before the character and the story behind the frame made sense. Maya and Blender for modelling, Substance for textures, After Effects for compositing, rendered on Renderbus.">
+    <a class="card" href="#" data-name="山旅人" data-en="Chasm's Call — Mountain Traveler" data-year="2025" data-role="3D Environment / Character" data-cat-name="Animation" data-gallery="assets/anim_02s.webp|assets/anim_02d.webp" data-video="kDZi4S_25nc" data-link="https://youtu.be/kDZi4S_25nc" data-linklabel="Watch on YouTube" data-desc="Entry for the 10th World 3D Render Challenge (Chasm's Call), made in about two weeks. A climber hangs from a rope bridge between limestone cliffs, backlit by dust and jungle light; the scene went through three major revisions before the character and the story behind the frame made sense. Maya and Blender for modelling, Substance for textures, After Effects for compositing, rendered on Renderbus.">
       <span class="card__img"><img loading="lazy" decoding="async" src="assets/thumbs/anim_02.webp" srcset="assets/gal/anim_02.webp 420w, assets/thumbs/anim_02.webp 900w" sizes="(max-width:900px) 92vw, (max-width:1400px) 46vw, 32vw" alt="Chasm's Call — Mountain Traveler"></span>
       <span class="card__meta"><span class="card__name">Chasm's Call — Mountain Traveler</span><span class="card__year">2025</span></span>
     </a>
-    <a class="card" href="#" data-name="厨房里的秘密世界" data-en="The Secret World in the Kitchen" data-year="2026" data-role="3D Animation / Blender" data-cat-name="Animation" data-video="3aexgUjf6HY" data-link="https://www.renderbus.com/rc2026.html" data-linklabel="Renderbus Render Animation Competition 2026 — Third Prize" data-desc="Warm sunlight spills into a kitchen and colourful toys are scattered across the table — her own secret world, full of curiosity and imagination. A short animation about the purest moments of childhood: simple, warm, and still full of dreams. Modelled and rendered in Blender; awarded Third Prize in the Renderbus Render Animation Competition 2026.">
+    <a class="card" href="#" data-name="厨房里的秘密世界" data-en="The Secret World in the Kitchen" data-year="2026" data-role="3D Animation / Blender" data-cat-name="Animation" data-gallery="assets/anim_03s.webp|assets/anim_03d.webp" data-video="3aexgUjf6HY" data-link="https://www.renderbus.com/rc2026.html" data-linklabel="Renderbus Render Animation Competition 2026 — Third Prize" data-desc="Warm sunlight spills into a kitchen and colourful toys are scattered across the table — her own secret world, full of curiosity and imagination. A short animation about the purest moments of childhood: simple, warm, and still full of dreams. Modelled and rendered in Blender; awarded Third Prize in the Renderbus Render Animation Competition 2026.">
       <span class="card__img"><img loading="lazy" decoding="async" src="assets/thumbs/anim_03.webp" srcset="assets/gal/anim_03.webp 420w, assets/thumbs/anim_03.webp 900w" sizes="(max-width:900px) 92vw, (max-width:1400px) 46vw, 32vw" alt="The Secret World in the Kitchen"></span>
       <span class="card__meta"><span class="card__name">The Secret World in the Kitchen</span><span class="card__year">2026</span></span>
     </a>
@@ -3295,7 +3308,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       const row=rows[i];
       if(Math.abs(row.cy-ly)>reach) continue;
       ctx.font=row.weight+' '+row.size.toFixed(2)+'px '+row.fam;
-      if('letterSpacing' in ctx) ctx.letterSpacing=(-0.05*row.size).toFixed(2)+'px';
+      if('letterSpacing' in ctx) ctx.letterSpacing=(-0.028*row.size).toFixed(2)+'px';
       ctx.fillText(row.t,row.cx,row.cy);
     }
     ctx.restore();
