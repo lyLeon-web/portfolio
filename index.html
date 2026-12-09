@@ -503,6 +503,10 @@ html.is-cjk .cats .cat{line-height:1.18}
 @media (hover:hover){
   .cat__en:hover{filter:blur(3.5px)}
 }
+/* 手机竖屏：字放大后长条目会略微出血，把字距再收一点，尽量少裁字 */
+@media (max-width:760px){
+  .cats .cat__en{letter-spacing:-.048em}
+}
 
 /* 右下角悬停预览：尺寸跟随作品图本身的比例，不做固定框 */
 .preview{
@@ -2656,21 +2660,20 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       }
       if(window.__bubbleMeasure) window.__bubbleMeasure();
     }
-    /* 循环列表模式：只按宽度收敛字号，让最长的一条也不出屏 */
+    /* 循环列表模式：按宽度定字号——桌面刚好最长一条不出屏；
+       手机竖屏若也按宽度定，字会小到一屏塞进两轮列表，所以放大一档，
+       允许最长的一两条略微出血（海报式），换来接近桌面的大字视觉 */
     function fitLoop(){
       cats.style.removeProperty('--catfit');
-      let guard=0;
-      while(guard<8){
-        const availW=cats.clientWidth-2;
-        let widest=0;
-        $$('.cat__en',cats).forEach(el=>{ widest=Math.max(widest,el.getBoundingClientRect().width); });
-        if(!widest||widest<=availW) break;
-        const cur=parseFloat(getComputedStyle($('.cat',cats)).fontSize);
-        const next=Math.max(14,cur*(availW/widest)*0.99);
-        if(next>=cur) break;
-        cats.style.setProperty('--catfit',next.toFixed(2)+'px');
-        guard++;
-      }
+      const availW=cats.clientWidth-2;
+      let widest=0;
+      $$('.cat__en',cats).forEach(el=>{ widest=Math.max(widest,el.getBoundingClientRect().width); });
+      const cur=parseFloat(getComputedStyle($('.cat',cats)).fontSize);
+      if(!widest||!cur) return;
+      const narrow=window.innerWidth<=760;
+      const scale=narrow?1.25:1;
+      const next=Math.max(14,cur*(availW/widest)*scale);
+      cats.style.setProperty('--catfit',next.toFixed(2)+'px');
     }
     fit();
     window.__fitCats=fit;
