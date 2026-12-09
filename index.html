@@ -31,6 +31,7 @@
 })();
 </script>
 <title>LI YANG — 李飏</title>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/ArchivoBlack-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Archivo-400-normal-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexMono-400-normal-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
@@ -502,10 +503,6 @@ body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,
 .cats.is-cjk .cat{line-height:1.18}
 @media (hover:hover){
   .cat__en:hover{filter:blur(3.5px)}
-}
-/* 手机竖屏：字放大后长条目会略微出血，把字距再收一点，尽量少裁字 */
-@media (max-width:760px){
-  .cats .cat__en{letter-spacing:-.048em}
 }
 
 /* 右下角悬停预览：尺寸跟随作品图本身的比例，不做固定框 */
@@ -2671,7 +2668,9 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       const cur=parseFloat(getComputedStyle($('.cat',cats)).fontSize);
       if(!widest||!cur) return;
       const narrow=window.innerWidth<=760;
-      const scale=narrow?1.25:1;
+      /* 桌面留一点左右呼吸（0.93），手机上比桌面再松一点（0.97），
+         字不再顶到画幅边缘，也不会像放大 1.25 时那样出血裁字 */
+      const scale=narrow?0.97:0.93;
       /* 只缩不放：宽裕时保持基准字号（中文条目很短，不能被按比例放大多倍） */
       const fit=Math.min(1,availW/widest);
       const next=Math.max(14,cur*fit*scale);
@@ -3592,6 +3591,11 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     appendBlock();
     appendBlock();
     appendBlock();
+
+    /* 4 段克隆装好之后立刻重排一次字号：脚本早先算字号时列表只有 11 行，
+       会按“铺满一屏”算出一个偏大的字号，等循环接上再缩回去，页面就会闪一下变大再变小。
+       这里同步重算，浏览器根本来不及画那一帧，所以看不到跳变。 */
+    if(window.__fitCats) window.__fitCats();
 
     /* 只会往后接：ABOUT 永远是列表顶端，往上滑到底就停住，
        不插入、不删除，滚动时字不会自己位移，也不会闪 */
