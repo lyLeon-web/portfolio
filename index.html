@@ -1214,9 +1214,9 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
 <main>
 <!-- ================= 视图切换条 ================= -->
 <nav class="modes" id="modes" aria-label="View mode">
-  <button type="button" data-mode="list" class="on">List</button>
-  <button type="button" data-mode="showcase">Teaser</button>
-  <button type="button" data-mode="gallery">Gallery</button>
+  <button type="button" data-mode="list" data-i18n="mList" class="on">List</button>
+  <button type="button" data-mode="showcase" data-i18n="mTeaser">Teaser</button>
+  <button type="button" data-mode="gallery" data-i18n="mGallery">Gallery</button>
 </nav>
 
 <!-- ================= Teaser：全屏大图预览（作品待公开） ================= -->
@@ -2916,14 +2916,17 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     const DICT={
       en:{work:'Work',about:'About',contact:'Contact',night:'Night',light:'Light',
           back:'Back',prev:'Prev',next:'Next',workDown:'Work',
+          mList:'List',mTeaser:'Teaser',mGallery:'Gallery',
           year:'Year',role:'Role',category:'Category',materials:'Materials',shown:'Shown',
           selected:'Selected work',soon:'Coming soon',intro:'welcome to my world'},
       zh:{work:'作品',about:'关于',contact:'联系',night:'夜间',light:'日间',
           back:'返回',prev:'上一件',next:'下一件',workDown:'作品',
+          mList:'列表',mTeaser:'预告',mGallery:'全部',
           year:'年份',role:'角色',category:'类别',materials:'材料',shown:'展出',
           selected:'精选作品',soon:'即将公开',intro:'欢迎来到我的世界'},
       yue:{work:'作品',about:'關於',contact:'聯絡',night:'夜間',light:'日間',
           back:'返回',prev:'上一件',next:'下一件',workDown:'作品',
+          mList:'列表',mTeaser:'預告',mGallery:'全部',
           year:'年份',role:'角色',category:'類別',materials:'材料',shown:'展出',
           selected:'精選作品',soon:'即將公開',intro:'歡迎嚟到我嘅世界'}
     };
