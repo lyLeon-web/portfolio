@@ -498,8 +498,8 @@ body.night .totop{background:rgba(24,24,24,.72);box-shadow:0 10px 26px rgba(0,0,
 }
 .cat__cn{display:none}
 /* 中文/粤语字形比英文高，字号略收一点，避免行与行贴到一起 */
-html.is-cjk .cats .cat__en{font-size:.82em;line-height:1;letter-spacing:0}
-html.is-cjk .cats .cat{line-height:1.18}
+.cats.is-cjk .cat__en{font-size:.82em;line-height:1;letter-spacing:0}
+.cats.is-cjk .cat{line-height:1.18}
 @media (hover:hover){
   .cat__en:hover{filter:blur(3.5px)}
 }
@@ -2672,7 +2672,9 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       if(!widest||!cur) return;
       const narrow=window.innerWidth<=760;
       const scale=narrow?1.25:1;
-      const next=Math.max(14,cur*(availW/widest)*scale);
+      /* 只缩不放：宽裕时保持基准字号（中文条目很短，不能被按比例放大多倍） */
+      const fit=Math.min(1,availW/widest);
+      const next=Math.max(14,cur*fit*scale);
       cats.style.setProperty('--catfit',next.toFixed(2)+'px');
     }
     fit();
@@ -2946,13 +2948,21 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     const REV={};
     Object.keys(ZH).forEach(function(k){ const v=norm(ZH[k]); if(v&&!REV[v]) REV[v]=k; });
     Object.keys(YUE).forEach(function(k){ const v=norm(YUE[k]); if(v&&!REV[v]) REV[v]=k; });
+    let trCache=new Map();
     window.__tr=function(s){
+      const hit=trCache.get(s);
+      if(hit!==undefined) return hit;
       const t=norm(s);
-      if(!t) return s;
-      const en=REV[t]||t;
-      if(lang==='en') return en;
-      const d=(lang==='yue'?YUE:ZH)[en];
-      return d===undefined?en:d;
+      let out;
+      if(!t) out=s;
+      else{
+        const en=REV[t]||t;
+        if(lang==='en') out=en;
+        else{ const d=(lang==='yue'?YUE:ZH)[en]; out=(d===undefined?en:d); }
+      }
+      /* 首页类别列表是 4 段重复克隆，同一句会被翻译几十次，缓存一下省掉大半开销 */
+      if(trCache.size<4000) trCache.set(s,out);
+      return out;
     };
     /* 带内联标签（<i>、<span>）的长段落：整段映射，避免按文本节点切开 */
     window.__trHtml=function(s){
@@ -2988,13 +2998,30 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       });
     };
 
+    let heavyTimer=0;
     function paint(){
+      /* 第一段：只动“用户马上能看到”的东西，保证点击立刻有反馈 */
       document.documentElement.lang = lang==='yue' ? 'zh-HK' : (lang==='zh' ? 'zh-CN' : 'en');
-      document.documentElement.classList.toggle('is-cjk',lang!=='en');
+      /* CJK 排版只影响首页类别列表，class 只挂到 .cats 上，
+         避免在 <html> 上改 class 触发整页 4000+ 节点的样式重算 */
+      const catsEl=document.querySelector('.cats');
+      if(catsEl) catsEl.classList.toggle('is-cjk',lang!=='en');
       document.querySelectorAll('[data-i18n]').forEach(function(el){
         if(el.dataset.i18n==='night') return;   /* 主题按钮由主题模块按当前明暗写文案 */
         el.textContent=__t(el.dataset.i18n);
       });
+      const box=$('#lang');
+      if(box) box.querySelectorAll('button').forEach(function(b){
+        const on=b.dataset.lang===lang;
+        b.classList.toggle('is-on',on);
+        b.setAttribute('aria-pressed',on?'true':'false');
+      });
+
+      /* 第二段：整页文本替换 + 各视图重绘，放到下一帧，先把上面的状态画出来 */
+      clearTimeout(heavyTimer);
+      heavyTimer=setTimeout(paintContent,16);
+    }
+    function paintContent(){
       document.querySelectorAll('#dtFacts dt[data-k]').forEach(function(dt){
         dt.textContent=__t(dt.dataset.k);
       });
@@ -3004,12 +3031,6 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       if(window.__catRefresh) window.__catRefresh();
       if(window.__dtRerender) window.__dtRerender();
       if(window.__heroRefresh) window.__heroRefresh();
-      const box=$('#lang');
-      if(box) box.querySelectorAll('button').forEach(function(b){
-        const on=b.dataset.lang===lang;
-        b.classList.toggle('is-on',on);
-        b.setAttribute('aria-pressed',on?'true':'false');
-      });
       if(window.__applyTheme) window.__applyTheme(document.body.classList.contains('night'));
       /* 放大镜泡泡里的文字是 canvas 按测量结果重绘的，语言换了必须重新量一次；
          中文/粤语字宽和英文不同，字号也要重新收敛一遍 */
@@ -3023,6 +3044,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     window.__setLang=function(l){
       if(!DICT[l]) return;
       lang=l;
+      trCache=new Map();
       try{ localStorage.setItem('ly-lang',l); }catch(e){}
       paint();
     };
@@ -3270,9 +3292,15 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       b.el.style.height=(nr*2)+'px';
       const dpr=Math.min(2,window.devicePixelRatio||1);
       b.dpr=dpr;
-      b.cv.width=Math.round(nr*2*dpr);
-      b.cv.height=Math.round(nr*2*dpr);
-      b.ctx=b.cv.getContext('2d');
+      /* canvas 只有在尺寸真的变了才重设，重设会清空画布并重新分配显存，
+         语言切换这种高频重绘路径上不能每次都来一遍 */
+      const cw=Math.round(nr*2*dpr), ch=Math.round(nr*2*dpr);
+      if(b.cv.width!==cw||b.cv.height!==ch){
+        b.cv.width=cw; b.cv.height=ch;
+        b.ctx=b.cv.getContext('2d');
+      }else if(!b.ctx){
+        b.ctx=b.cv.getContext('2d');
+      }
     });
     ready=true;
   }
