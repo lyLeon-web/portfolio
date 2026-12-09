@@ -2812,7 +2812,6 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       toTopBtn.classList.toggle('on',on);
     }
     window.addEventListener('scroll',syncTopBtn,{passive:true});
-    setInterval(syncTopBtn,200);
     syncTopBtn();
 
     /* 手机上 WORK 是固定定位，滑离首屏要淡出，免得盖在类别清单上 */
@@ -2820,7 +2819,6 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
       document.body.classList.toggle('isScrolled', window.scrollY>40);
     }
     window.addEventListener('scroll',syncDownBtn,{passive:true});
-    setInterval(syncDownBtn,300);
     syncDownBtn();
 
     /* 只在 Showcase 可见时轮播 */
@@ -3253,7 +3251,7 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     };
   });
 
-  let W=0,H=0,OX=0,OY=0,ready=false,rows=[];
+  let W=0,H=0,OX=0,OY=0,ready=false,rows=[],catDocTop=0;
 
   function measure(){
     const hb=homeEl.getBoundingClientRect();
@@ -3262,18 +3260,28 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     W=window.innerWidth; H=window.innerHeight;
     const cb=catsEl.getBoundingClientRect();
     OX=cb.left; OY=cb.top;
+    /* 缓存列表在文档里的绝对顶边：之后每帧用 顶边-scrollY 算原点，
+       不再每帧读 getBoundingClientRect（读一次就要同步一次布局，行数越多越慢） */
+    catDocTop=cb.top+window.scrollY;
 
-    rows=$$('.cat__en',catsEl).map(n=>{
-      const r=n.getBoundingClientRect(), cs=getComputedStyle(n);
-      return {
-        t:(n.textContent||'').trim().toUpperCase(),
-        cx:r.left-cb.left+r.width/2,
-        cy:r.top-cb.top+r.height/2,
-        size:parseFloat(cs.fontSize)||60,
-        weight:cs.fontWeight||'800',
-        fam:cs.fontFamily||'Archivo, sans-serif'
-      };
-    });
+    /* 行高/字体这些样式只取一次：之前每行都 getComputedStyle，
+       44 行就是 44 次强制样式计算，列表一长就顶不住 */
+    const enList=$$('.cat__en',catsEl);
+    rows=[];
+    if(enList.length){
+      const cs=getComputedStyle(enList[0]);
+      const size=parseFloat(cs.fontSize)||60, weight=cs.fontWeight||'800', fam=cs.fontFamily||'Archivo, sans-serif';
+      for(let i=0;i<enList.length;i++){
+        const n=enList[i], r=n.getBoundingClientRect();
+        rows.push({
+          el:n,
+          t:(n.textContent||'').trim().toUpperCase(),
+          cx:r.left-cb.left+r.width/2,
+          cy:r.top-cb.top+r.height/2,
+          size, weight, fam
+        });
+      }
+    }
 
     const base=Math.min(W,H);
     bubs.forEach((b,i)=>{
@@ -3349,13 +3357,18 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     /* 镜面边缘柔化：让字体在圆形边界处自然淡出，避免生硬截断 */
     ctx.save();
     ctx.scale(dpr,dpr);
-    const g=ctx.createRadialGradient(r,r,r*0.78,r,r,r-0.5);
-    g.addColorStop(0,'rgba('+cPaperRGB+',0)');
-    g.addColorStop(0.55,'rgba('+cPaperRGB+',.35)');
-    g.addColorStop(1,'rgba('+cPaperRGB+',1)');
+    /* 渐变色每帧都新建会持续制造垃圾对象，尺寸/主题没变就复用同一个 */
+    const gk=cPaperRGB+'|'+Math.round(r)+'|'+dpr;
+    if(b.gradKey!==gk||!b.grad){
+      const g=ctx.createRadialGradient(r,r,r*0.78,r,r,r-0.5);
+      g.addColorStop(0,'rgba('+cPaperRGB+',0)');
+      g.addColorStop(0.55,'rgba('+cPaperRGB+',.35)');
+      g.addColorStop(1,'rgba('+cPaperRGB+',1)');
+      b.grad=g; b.gradKey=gk;
+    }
     ctx.beginPath();
     ctx.arc(r,r,r-0.5,0,Math.PI*2);
-    ctx.fillStyle=g;
+    ctx.fillStyle=b.grad;
     ctx.fill();
     ctx.restore();
   }
@@ -3372,9 +3385,9 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     if(!pageEl.classList.contains('on')){last=now;return;}
     if(!ready||W<10||H<10){measure(); last=now; return;}
 
-    /* 滚动时文字原点在变，每帧同步一次，镜片里的字才对得上底下真实的字 */
-    const cbr=catsEl.getBoundingClientRect();
-    OX=cbr.left; OY=cbr.top;
+    /* 滚动时文字原点在变：用缓存的文档坐标减 scrollY 得出，纯计算、不碰布局。
+       以前每帧都 getBoundingClientRect，等于每帧强制一次同步布局，页面越长越卡 */
+    OY=catDocTop-window.scrollY;
 
     let dt=(now-last)/1000; last=now;
     if(!isFinite(dt)||dt<=0) dt=0.016;
@@ -3449,7 +3462,17 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
   ro.observe(homeEl);
   measure();
   last=performance.now();
-  setInterval(()=>step(performance.now()),24);
+  /* 用 rAF 驱动，标签页在后台时浏览器自己就停掉；再叠一个 ~40fps 的上限，
+     旧版 setInterval(24) 不管前台后台都在跑，长时间开着 CPU 一直烧 */
+  let __bRaf=0, __bLast=0;
+  function __bTick(t){
+    __bRaf=requestAnimationFrame(__bTick);
+    if(document.hidden) return;
+    if(t-__bLast<21) return;
+    __bLast=t;
+    step(t);
+  }
+  __bRaf=requestAnimationFrame(__bTick);
 
   window.addEventListener('resize',measure);
   window.addEventListener('load',()=>{measure();setTimeout(measure,260);});
@@ -3582,10 +3605,31 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
     if(homeEl) homeEl.classList.add('is-loop');
 
     const cloneBlock=()=>base.map(r=>r.cloneNode(true));
+    /* DOM 里最多留 12 段（132 行）。到上限之后不再往后加，而是把第 2 段整段挪到末尾、
+       同时把滚动条回退同样的高度，视觉上完全不动，但节点数永远封顶。
+       旧版只往后接、永不回收，一直往下滑 DOM 会无限膨胀，越用越卡。 */
+    const MAX_ROWS=N*12;
     function appendBlock(){
       const frag=document.createDocumentFragment();
       cloneBlock().forEach(n=>frag.appendChild(n));
       cats.appendChild(frag);
+    }
+    function recycleBlock(){
+      const before=cats.getBoundingClientRect().height;
+      const frag=document.createDocumentFragment();
+      for(let i=0;i<N;i++){
+        const el=cats.children[N];            /* 第一段 ABOUT 永远不动 */
+        if(!el) break;
+        frag.appendChild(el);
+      }
+      const mid=cats.getBoundingClientRect().height;
+      cats.appendChild(frag);
+      const lost=before-mid;
+      if(lost>0) window.scrollBy(0,-lost);
+      if(window.__bubbleMeasure) window.__bubbleMeasure();
+    }
+    function grow(){
+      if(cats.children.length>=MAX_ROWS) recycleBlock(); else appendBlock();
     }
 
     appendBlock();
@@ -3597,9 +3641,10 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
        这里同步重算，浏览器根本来不及画那一帧，所以看不到跳变。 */
     if(window.__fitCats) window.__fitCats();
 
-    /* 只会往后接：ABOUT 永远是列表顶端，往上滑到底就停住，
-       不插入、不删除，滚动时字不会自己位移，也不会闪 */
-    let lastY=window.scrollY, pend=false;
+    /* ABOUT 永远在列表顶端，往上滑到顶就停住。
+       续接有闸门：必须再往下真的滑动半屏，才允许再接一段 —— 否则补完之后
+       元素还在触发阈值里，会一帧接一段地无限续下去（这就是之前卡死的根因）。 */
+    let lastY=window.scrollY, pend=false, gateY=window.scrollY;
     function watch(){
       if(pend) return;
       pend=true;
@@ -3608,9 +3653,12 @@ body.night .panel__sub,body.night .pub__sub{color:#A8A8A8}
         const y=window.scrollY;
         const down=y>=lastY;
         lastY=y;
-        if(!down) return;
+        if(!down||y<gateY) return;
         const bottom=document.documentElement.scrollHeight-y-window.innerHeight;
-        if(bottom<window.innerHeight*1.2) appendBlock();
+        if(bottom<window.innerHeight*1.2){
+          grow();
+          gateY=window.scrollY+window.innerHeight*0.5;
+        }
       });
     }
     window.addEventListener('scroll',watch,{passive:true});
