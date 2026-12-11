@@ -956,6 +956,13 @@ body.night .cv__yr,body.night .cv__hd,body.night .cv__t span{color:#9A9A9A}
 body.night .dt__note{color:#FF6B70;border-left-color:#FF6B70;background:rgba(255,107,112,.08)}
 .dt__link{display:inline-block;margin-top:clamp(20px,3vh,32px);font-size:15px;border-bottom:1px solid currentColor;padding-bottom:4px}
 .dt__link:hover{opacity:.5}
+.dt__links{display:flex;flex-wrap:wrap;column-gap:22px;row-gap:4px;margin-top:clamp(20px,3vh,32px)}
+.dt__links .dt__link{margin-top:0}
+.dt__links:not(:has(a:not([hidden]))){display:none}
+.dt__awards{list-style:none;margin:0;padding:0}
+.dt__awards li{position:relative;padding-left:14px;line-height:1.7}
+.dt__awards li+li{margin-top:5px}
+.dt__awards li::before{content:"·";position:absolute;left:2px;font-weight:700;opacity:.5}
 .dt__link[hidden]{display:none}
 .dt__nav{
   margin:clamp(46px,9vh,110px) var(--pad) 0;padding-top:24px;border-top:1px solid var(--line);
@@ -1866,11 +1873,11 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
       <span class="card__img"><img loading="lazy" decoding="async" src="assets/thumbs/gs_lyw_01.webp" srcset="assets/gal/gs_lyw_01.webp 420w, assets/thumbs/gs_lyw_01.webp 900w" sizes="(max-width:900px) 92vw, (max-width:1400px) 46vw, 32vw" alt="Lychee Bowl Shipyard — VR"></span>
       <span class="card__meta"><span class="card__name">Lychee Bowl Shipyard — VR</span><span class="card__year">2026</span></span>
     </a>
-    <a class="card" href="#" data-name="别让大鹅逮住你" data-en="Don't Let the Big Goose Catch You" data-year="2026" data-role="VR Game · Concept, Level, Enemy AI &amp; Build" data-cat-name="Game Design" data-tpl="goose" data-medium="Unity, C#, NavMesh AI, Animator state machine, FMOD, Meta Quest 2/3" data-credit="Rookie Awards 2026 — Game of the Year, Immersive Media · Aniwow! 21st Beijing Student Animation Festival, Game Competition — Official Selection · Macao Polytechnic University" data-link="https://www.therookies.co/entries/46259" data-linklabel="The Rookies — entry 46259" data-desc="A VR escape game played at the height of a child. Lin Xi wakes inside her own childhood home with the proportions slightly wrong — corridors too narrow, ceilings too low, furniture built for someone larger — and something white and enormous is walking the same halls. Collect the memory fragments, find the keys, and get out before the goose catches you. <i>Team project — Li Yang 李飏, Zheng Qiao 郑乔, Chen Nuo 陈诺, Cui Zhuque 崔朱雀.</i>">
+    <a class="card" href="#" data-name="别让大鹅逮住你" data-en="Don't Let the Big Goose Catch You" data-year="2026" data-role="VR Game · Concept, Level, Enemy AI &amp; Build" data-cat-name="Game Design" data-tpl="goose" data-gallery="assets/gs_go_01.webp|assets/gs_go_02.webp|assets/gs_go_03.webp|assets/gs_go_04.webp" data-medium="Unity, C#, NavMesh AI, Animator state machine, FMOD, Meta Quest 2/3" data-credit="Game Production — final project, Macao Polytechnic University, 2026" data-awards="Rookie Awards 2026 — Game of the Year, Immersive Media|Aniwow! 21st Beijing Student Animation Festival, Game Competition — Official Selection" data-link="https://www.therookies.co/entries/46259" data-linklabel="The Rookies — entry 46259" data-link2="https://youtu.be/i-1NluqiRC0" data-linklabel2="Watch the game film" data-desc="A VR escape game played at the height of a child. Lin Xi wakes inside her own childhood home with the proportions slightly wrong — corridors too narrow, ceilings too low, furniture built for someone larger — and something white and enormous is walking the same halls. Collect the memory fragments, find the keys, and get out before the goose catches you. <i>Team project — Li Yang 李飏, Zheng Qiao 郑乔, Chen Nuo 陈诺, Cui Zhuque 崔朱雀.</i>">
       <span class="card__img"><img loading="lazy" decoding="async" src="assets/thumbs/gs_cover.webp" srcset="assets/gal/gs_cover.webp 420w, assets/thumbs/gs_cover.webp 643w" sizes="(max-width:900px) 92vw, (max-width:1400px) 46vw, 32vw" alt="Don't Let the Big Goose Catch You"></span>
       <span class="card__meta"><span class="card__name">Don't Let the Big Goose Catch You</span><span class="card__year">2026</span></span>
     </a>
-    <a class="card" href="#" data-name="澳门声音拼图" data-en="Sounds from Macao — AR Puzzle" data-year="2026" data-role="AR Puzzle / Interaction, Illustration &amp; Build" data-cat-name="Game Design" data-tpl="ar" data-medium="Unity, AR Foundation, printed puzzle cards, phone-on-stand tracking" data-credit="Digital Media — Macao Polytechnic University, 2026 · National Young Designer Competition 2026, Third Prize · Xinzhidian Design Award, Bronze · 10th CIB National Illustration Biennial, Selected" data-link="https://youtu.be/0KgmvNwlHgY" data-linklabel="Watch the demo film" data-desc="A jigsaw played on a tabletop. Six printed cards of Macao's districts are pushed together by hand; a phone on a stand watches the table and, as the pieces align, lifts the city off the paper in 3D — blocks, trees, traffic and rooftops rising out of the printed map. Complete a district and its landmark leans in with a short note and the sound of that part of the city.">
+    <a class="card" href="#" data-name="澳门声音拼图" data-en="Sounds from Macao — AR Puzzle" data-year="2026" data-role="AR Puzzle / Interaction, Illustration &amp; Build" data-cat-name="Game Design" data-tpl="ar" data-medium="Unity, AR Foundation, printed puzzle cards, phone-on-stand tracking" data-credit="Digital Media — Macao Polytechnic University, 2026" data-awards="National Young Designer Competition 2026, Third Prize|Xinzhidian Design Award, Bronze|10th CIB National Illustration Biennial, Selected" data-link="https://youtu.be/0KgmvNwlHgY" data-linklabel="Watch the demo film" data-desc="A jigsaw played on a tabletop. Six printed cards of Macao's districts are pushed together by hand; a phone on a stand watches the table and, as the pieces align, lifts the city off the paper in 3D — blocks, trees, traffic and rooftops rising out of the printed map. Complete a district and its landmark leans in with a short note and the sound of that part of the city.">
       <span class="card__img"><img loading="lazy" decoding="async" src="assets/thumbs/ar_cover.webp" srcset="assets/gal/ar_cover.webp 420w, assets/thumbs/ar_cover.webp 900w" sizes="(max-width:900px) 92vw, (max-width:1400px) 46vw, 32vw" alt="Sounds from Macao — AR Puzzle"></span>
       <span class="card__meta"><span class="card__name">Sounds from Macao — AR Puzzle</span><span class="card__year">2026</span></span>
     </a>
@@ -2075,7 +2082,7 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
   <div class="dt">
     <div class="dt__hero" id="dtHero">
       <img loading="eager" decoding="async" fetchpriority="high" id="dtImg" src="assets/type.webp" alt="">
-      <div class="dt__video" id="dtVideo" hidden><iframe id="dtIframe" src="" title="Project film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="dt__video" id="dtVideo" hidden><iframe id="dtIframe" src="" loading="lazy" title="Project film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     </div>
     <div class="dt__head">
       <div class="dt__titlerow">
@@ -2093,7 +2100,10 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
       <dl class="dt__facts" id="dtFacts"></dl>
       <div>
         <p class="dt__desc" id="dtDesc"></p>
-        <a class="dt__link" id="dtLink" href="#" target="_blank" rel="noopener" hidden>View project ↗</a>
+        <div class="dt__links">
+          <a class="dt__link" id="dtLink" href="#" target="_blank" rel="noopener" hidden>View project ↗</a>
+          <a class="dt__link" id="dtLink2" href="#" target="_blank" rel="noopener" hidden>Watch ↗</a>
+        </div>
       </div>
     </div>
     <div class="dtx" id="dtRich"></div>
@@ -2718,7 +2728,7 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
   <img loading="lazy" decoding="async" id="pvImg" src="assets/identity.webp" alt="">
 </div>
 
-<script src="assets/i18n.js?v=20261211c"></script>
+<script src="assets/i18n.js?v=20261211d"></script>
 <script>
 (function(){
   const $=(s,c=document)=>c.querySelector(s);
@@ -3028,17 +3038,17 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
       en:{work:'Work',about:'About',contact:'Contact',night:'Night',light:'Light',
           back:'Back',prev:'Prev',next:'Next',workDown:'Work',
           mList:'List',mTeaser:'Teaser',mGallery:'Gallery',
-          year:'Year',role:'Role',category:'Category',materials:'Materials',shown:'Shown',venue:'Venue',
+          year:'Year',role:'Role',category:'Category',materials:'Materials',shown:'Shown',venue:'Venue',awards:'Awards',
           selected:'Selected work',soon:'Coming soon',intro:'welcome to my world'},
       zh:{work:'作品',about:'关于',contact:'联系',night:'夜间',light:'日间',
           back:'返回',prev:'上一件',next:'下一件',workDown:'作品',
           mList:'列表',mTeaser:'预告',mGallery:'全部',
-          year:'年份',role:'角色',category:'类别',materials:'材料',shown:'展出',venue:'展出地点',
+          year:'年份',role:'角色',category:'类别',materials:'材料',shown:'展出',venue:'展出地点',awards:'荣誉',
           selected:'精选作品',soon:'即将公开',intro:'欢迎来到我的世界'},
       yue:{work:'作品',about:'關於',contact:'聯絡',night:'夜間',light:'日間',
           back:'返回',prev:'上一件',next:'下一件',workDown:'作品',
           mList:'列表',mTeaser:'預告',mGallery:'全部',
-          year:'年份',role:'角色',category:'類別',materials:'材料',shown:'展出',venue:'展出地點',
+          year:'年份',role:'角色',category:'類別',materials:'材料',shown:'展出',venue:'展出地點',awards:'榮譽',
           selected:'精選作品',soon:'即將公開',intro:'歡迎嚟到我嘅世界'}
     };
     let lang='en';
@@ -3809,7 +3819,7 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
 
   /* ---------- 项目详情 ---------- */
   const dtImg=$('#dtImg'), dtTitle=$('#dtTitle'), dtDesc=$('#dtDesc'), dtFacts=$('#dtFacts'),
-        dtCat=$('#dtCat'), dtIdx=$('#dtIdx'), dtSub=$('#dtSub'), dtLink=$('#dtLink'),
+        dtCat=$('#dtCat'), dtIdx=$('#dtIdx'), dtSub=$('#dtSub'), dtLink=$('#dtLink'), dtLink2=$('#dtLink2'),
         dtVideo=$('#dtVideo'), dtIframe=$('#dtIframe'), dtHero=$('#dtHero'), dtRich=$('#dtRich');
   let cards=[], idx=0;
 
@@ -3880,14 +3890,20 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
     delete dtImg.dataset.fbDone;
     dtImg.dataset.fallback=thumb;
     dtImg.onerror=null;
-    dtImg.src=thumb.indexOf('assets/thumbs/')===0 ? thumb.replace('assets/thumbs/','assets/') : thumb;
+    /* 窄屏直接取 900w 版本，避免手机上拉 1600w 原图 */
+    const small=window.matchMedia('(max-width:900px)').matches;
+    dtImg.src=thumb.indexOf('assets/thumbs/')===0 && !small ? thumb.replace('assets/thumbs/','assets/') : thumb;
+    dtImg.setAttribute('fetchpriority','high');
+    dtImg.decoding='async';
     dtImg.alt=c.dataset.en||c.dataset.name;
     $$('.dt__hero img[data-extra]').forEach(n=>n.remove());
     dtHero.classList.toggle('ar169', c.dataset.ar==='169');
     const gal=(c.dataset.gallery||'').split('|').filter(Boolean);
     gal.forEach(src=>{
       const im=document.createElement('img');
-      im.dataset.extra='1'; im.src=src; im.alt=dtImg.alt; im.className='dt__extra';
+      im.dataset.extra='1';
+      im.src=(small&&src.indexOf('assets/')===0&&src.indexOf('assets/thumbs/')!==0)?src.replace('assets/','assets/thumbs/'):src;
+      im.alt=dtImg.alt; im.className='dt__extra';
       im.loading='lazy'; im.decoding='async';
       im.addEventListener('load',()=>{
         if(im.naturalHeight>im.naturalWidth*1.02) im.classList.add('dt__extra--tall');
@@ -3900,11 +3916,17 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
     }else{
       dtVideo.hidden=true; dtImg.hidden=false; dtIframe.src='';
     }
-    if(c.dataset.link){
-      dtLink.href=c.dataset.link;
-      dtLink.textContent=(window.__tr?window.__tr(c.dataset.linklabel||'View project'):(c.dataset.linklabel||'View project'))+' ↗';
-      dtLink.hidden=false;
-    }else{ dtLink.hidden=true; dtLink.removeAttribute('href'); }
+    function setLink(el,href,label){
+      if(!el) return;
+      if(href){
+        el.href=href;
+        const t=label||'View project';
+        el.textContent=(window.__tr?window.__tr(t):t)+' ↗';
+        el.hidden=false;
+      }else{ el.hidden=true; el.removeAttribute('href'); }
+    }
+    setLink(dtLink,c.dataset.link,c.dataset.linklabel);
+    setLink(dtLink2,c.dataset.link2,c.dataset.linklabel2);
     dtTitle.textContent=c.dataset.en||c.dataset.name;
     likeInit(c);
     dtDesc.innerHTML=window.__trHtml?window.__trHtml(c.dataset.desc||''):(c.dataset.desc||'');
@@ -3919,6 +3941,7 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
       fact('category',catLoc||'—')+
       (c.dataset.medium?fact('materials',c.dataset.medium):'')+
       (c.dataset.credit?fact('shown',c.dataset.credit):'')+
+      (c.dataset.awards?fact('awards','<ul class="dt__awards">'+c.dataset.awards.split('|').filter(Boolean).map(function(a){return '<li>'+a+'</li>';}).join('')+'</ul>'):'')+
       (c.dataset.venue?fact('venue',c.dataset.venue):'');
 
     /* 长文模板：有 data-tpl 的项目渲染深页正文 */
