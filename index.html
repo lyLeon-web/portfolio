@@ -35,7 +35,183 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ArchivoBlack-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Archivo-400-normal-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/IBMPlexMono-400-normal-latin.woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="preload" as="image" href="assets/banner/bn_02.webp" imagesrcset="assets/banner/m/bn_02.webp 960w, assets/banner/bn_02.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<style>
+/* latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 900;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-display: swap;
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 900;
+  font-stretch: 100%;
+  src: url(assets/fonts/Archivo-400-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 300;
+  src: url(assets/fonts/IBMPlexMono-300-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 300;
+  src: url(assets/fonts/IBMPlexMono-300-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(assets/fonts/IBMPlexMono-400-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(assets/fonts/IBMPlexMono-400-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  src: url(assets/fonts/IBMPlexMono-500-normal-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-display: swap;
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  src: url(assets/fonts/IBMPlexMono-500-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <style>
 /* ============ 基础 ============ */
 :root{
@@ -1131,6 +1307,9 @@ body.night .dtx__fig img{background:#151515}
   box-shadow:0 28px 66px -30px rgba(0,0,0,.9);
 }
 body.introing{overflow:hidden}
+/* 兜底：脚本万一没执行（网络断开 / JS 报错），开场层 4 秒后自行消失，不会一直压着页面 */
+@keyframes introKill{to{opacity:0;visibility:hidden}}
+.intro{animation:introKill 1ms 4s forwards}
 body.introing .hdr{visibility:hidden}
 /* 开场黑屏期间，视图切换条和声音提示都不该冒出来 */
 body.introing .modes,
@@ -1314,7 +1493,7 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
 <div class="page" id="showcase">
   <section class="hero" id="hero" aria-label="Upcoming works">
     <div class="hero__stage" aria-hidden="true">
-      <img class="hero__img" id="heroA" alt="" decoding="async">
+      <img class="hero__img" id="heroA" alt="" decoding="async" fetchpriority="high">
       <img class="hero__img" id="heroB" alt="" decoding="async">
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
@@ -2741,7 +2920,6 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
   <img loading="lazy" decoding="async" id="pvImg" width="1100" height="1466" src="assets/identity.webp" alt="">
 </div>
 
-<script src="assets/i18n.js?v=20261211e"></script>
 <script>
 (function(){
   const $=(s,c=document)=>c.querySelector(s);
@@ -2828,6 +3006,17 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
        以前是 9 张全屏图各自一个合成层，切换时会重建图层，看起来就是整体一明一暗地闪。 */
     const SRC=['02','01','03','04','05','06','07','08','09','10','11','12','13'].map(n=>'assets/banner/bn_'+n+'.webp');
     const A=$('#heroA'), B=$('#heroB');
+    /* 手机/窄屏只取 960w 版本，宽屏才取 1920w 原图：首屏少下一半字节 */
+    const MSRC=SRC.map(function(s){ return s.replace('assets/banner/','assets/banner/m/'); });
+    const NARROW=window.matchMedia('(max-width:960px)').matches;
+    function put(im,k){
+      if(!im) return;
+      if(im.setAttribute){
+        im.setAttribute('sizes','100vw');
+        im.setAttribute('srcset',MSRC[k]+' 960w, '+SRC[k]+' 1920w');
+      }
+      im.src=SRC[k];
+    }
     let i=0, timer=null, busy=false, front=A, back=B;
 
     /* 首屏左上角玻璃卡：与 SRC 顺序一一对应（为空则只显示序号） */
@@ -2870,16 +3059,17 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
        以前是一次性把剩下 12 张（约 1MB）全灌下去，手机上会和正在看的缩略图抢带宽 */
     const warmed={}; warmed[SRC[0]]=1;
     function preloadAt(k){
-      const s=SRC[((k%SRC.length)+SRC.length)%SRC.length];
+      const idx=((k%SRC.length)+SRC.length)%SRC.length;
+      const s=SRC[idx];
       if(!s||warmed[s]) return; warmed[s]=1;
-      try{ const im=new Image(); im.decoding='async'; im.src=s; if(im.decode) im.decode().catch(function(){}); }catch(e){}
+      try{ const im=new Image(); im.decoding='async'; im.src=NARROW?MSRC[idx]:s; if(im.decode) im.decode().catch(function(){}); }catch(e){}
     }
     const saveData=!!(navigator.connection&&navigator.connection.saveData);
     function warmAhead(){ if(saveData) return; preloadAt(i+1); preloadAt(i+2); }
     if(document.readyState==='complete') setTimeout(warmAhead,400);
     else window.addEventListener('load',function(){ setTimeout(warmAhead,300); },{once:true});
     setTimeout(warmAhead,2600);   /* 兜底：load 事件迟迟不来时也不会断档 */
-    if(A){ A.src=SRC[0]; A.style.zIndex='2'; A.style.opacity='1'; }
+    if(A){ put(A,0); A.style.zIndex='2'; A.style.opacity='1'; }
     if(B){ B.style.zIndex='1'; B.style.opacity='0'; }
 
     /* 刷新时不要沿用上次的滚动位置，首屏始终从图片层开始 */
@@ -2894,7 +3084,7 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
       setGlass(k);
       const out=front, into=back;
       busy=true;
-      into.src=SRC[k];
+      put(into,k);
       let ran=false;
       const run=function(){
         if(ran) return; ran=true;
@@ -3002,7 +3192,7 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
     if(shotEl&&shotImg){
       /* 只用 260px 的极小图做快闪，开场这几秒不再拉几十张 900px 缩略图 */
       const TINY=[];
-      for(let i=1;i<=16;i++){ TINY.push('assets/tiny/t'+(i<10?'0':'')+i+'.webp'); }
+      for(let i=1;i<=8;i++){ TINY.push('assets/tiny/t'+(i<10?'0':'')+i+'.webp'); }
       pool=TINY.slice();
       for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
       const imgs=pool.map(function(s){ const im=new Image(); im.src=s; return im; });
@@ -3070,13 +3260,35 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
     window.__t=function(k){ return (DICT[lang][k]!==undefined)?DICT[lang][k]:DICT.en[k]; };
     window.__lang=function(){ return lang; };
 
-    /* ---- 内容层三语词典（assets/i18n.js 生成） ---- */
-    const ZH=(window.I18N&&window.I18N.zh)||{};
-    const YUE=(window.I18N&&window.I18N.yue)||{};
+    /* ---- 内容层三语词典：默认英文，中/粤语词库按需加载（首屏不再先下载两份 100KB 词库） ---- */
+    const ZH={}, YUE={};
+    const DFLAG={en:1,zh:0,yue:0}, DLOAD={}, DCBS={zh:[],yue:[]};
     function norm(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim(); }
-    const REV={};
-    Object.keys(ZH).forEach(function(k){ const v=norm(ZH[k]); if(v&&!REV[v]) REV[v]=k; });
-    Object.keys(YUE).forEach(function(k){ const v=norm(YUE[k]); if(v&&!REV[v]) REV[v]=k; });
+    let REV=null;
+    function buildRev(){
+      REV={};
+      Object.keys(ZH).forEach(function(k){ const v=norm(ZH[k]); if(v&&!REV[v]) REV[v]=k; });
+      Object.keys(YUE).forEach(function(k){ const v=norm(YUE[k]); if(v&&!REV[v]) REV[v]=k; });
+    }
+    window.__loadDict=function(l,cb){
+      if(!l||l==='en'||DFLAG[l]){ if(cb) cb(); return; }
+      if(cb) DCBS[l].push(cb);
+      if(DLOAD[l]) return;
+      DLOAD[l]=1;
+      const sc=document.createElement('script');
+      sc.src='assets/i18n.'+l+'.js';
+      sc.async=true;
+      sc.onload=function(){
+        const src=(window.__DICT&&window.__DICT[l])||null;
+        const tgt=(l==='yue')?YUE:ZH;
+        if(src) Object.keys(src).forEach(function(k){ tgt[k]=src[k]; });
+        DFLAG[l]=1; DLOAD[l]=0; buildRev(); trCache=new Map();
+        const arr=DCBS[l]; DCBS[l]=[];
+        arr.forEach(function(f){ try{ f(); }catch(e){} });
+      };
+      sc.onerror=function(){ DLOAD[l]=0; };
+      (document.head||document.documentElement).appendChild(sc);
+    };
     let trCache=new Map();
     window.__tr=function(s){
       const hit=trCache.get(s);
@@ -3085,6 +3297,7 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
       let out;
       if(!t) out=s;
       else{
+        if(!REV) buildRev();
         const en=REV[t]||t;
         if(lang==='en') out=en;
         else{ const d=(lang==='yue'?YUE:ZH)[en]; out=(d===undefined?en:d); }
@@ -3176,12 +3389,16 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
       trCache=new Map();
       try{ localStorage.setItem('ly-lang',l); }catch(e){}
       paint();
+      /* 词库是懒加载的：加载完再重绘一次，切换语言时先给反馈、中文随后补上 */
+      window.__loadDict(l,function(){ trCache=new Map(); paint(); });
     };
     const box=$('#lang');
     if(box) box.addEventListener('click',function(e){
       const b=e.target.closest('button[data-lang]');
       if(b) window.__setLang(b.dataset.lang);
     });
+    /* 回访时如果上次选的是中文/粤语，先把词库取回来再重绘一次 */
+    if(lang!=='en') window.__loadDict(lang,function(){ trCache=new Map(); paint(); });
     paint();
   })();
 
