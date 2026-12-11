@@ -999,6 +999,9 @@ body.night .cv__yr,body.night .cv__hd,body.night .cv__t span{color:#9A9A9A}
 .rs__facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.38;margin-bottom:3px}
 .rs__facts dd{font-size:15px}
 .rs__note{font-size:clamp(14px,1.05vw,17px);line-height:1.75;max-width:64ch}
+/* 小字行里的中文姓名：单独用中文字体并放开字距，避免西文字体的挤压 */
+.cjk{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  letter-spacing:0;font-size:1.08em;font-weight:400}
 
 .exhgrid{columns:3;column-gap:clamp(8px,1.2vw,14px);margin-top:clamp(40px,7vh,90px)}
 .exhgrid a{display:block;margin:0 0 clamp(8px,1.2vw,14px);overflow:hidden;break-inside:avoid;page-break-inside:avoid}
@@ -2193,6 +2196,23 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
 
   <!-- 研究 -->
   <div class="cv__grid cv__list" data-cat="research" data-en="Research">
+    <div class="rs">
+      <button class="rs__row" type="button" aria-expanded="false">
+        <span class="rs__y">2027</span>
+        <span class="rs__t">Self-Visual Feedback in Iterative Image Generation by Generative AI</span>
+        <span class="rs__meta">Sole author · Supervisor: David Chung</span>
+        <span class="rs__tag">In progress</span>
+      </button>
+      <div class="rs__body" hidden>
+        <dl class="rs__facts">
+          <div><dt>Year</dt><dd>2027</dd></div>
+          <div><dt>Role</dt><dd>Sole author</dd></div>
+          <div><dt>Supervisor</dt><dd>David <span class="cjk">鍾兆榮</span></dd></div>
+          <div><dt>Status</dt><dd>In progress</dd></div>
+        </dl>
+        <p class="rs__note">A 2×2 study of how a generative model re-reads its own earlier output. Historical material is either fixed up front or added round by round, and prior generated images are either fed back into the prompt or withheld; forty images across two stages, set against an 18th-century painted view of Macao held by the Hong Kong Maritime Museum, feed directly into the graduation project.</p>
+      </div>
+    </div>
     <div class="rs">
       <button class="rs__row" type="button" aria-expanded="false">
         <span class="rs__y">2026</span>
