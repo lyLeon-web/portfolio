@@ -1718,6 +1718,20 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
         <button class="fold__hd" type="button" aria-expanded="false"><span class="fold__t">Press</span><span class="fold__i">+</span></button>
         <div class="fold__body">
           <div class="press">
+          <a class="press__item" href="https://xhslink.com/o/5OEVa7H6Qtn" target="_blank" rel="noopener">
+            <span class="press__main">
+              <span class="press__out">RedNote 小红书</span>
+              <span class="press__ttl">「新质点设计铜奖」澳门 AR 城市拼图互动设计</span>
+            </span>
+            <span class="press__date">2026<i>↗</i></span>
+          </a>
+          <a class="press__item" href="https://www.instagram.com/p/DhPvAa-HzH5/" target="_blank" rel="noopener">
+            <span class="press__main">
+              <span class="press__out">World Illustration Awards</span>
+              <span class="press__ttl">DO YOU AI ME? — WIA 2027 新锐广告类入选</span>
+            </span>
+            <span class="press__date">2026<i>↗</i></span>
+          </a>
           <a class="press__item" href="https://www.gov.mo/zh-hans/news/851206/" target="_blank" rel="noopener">
             <span class="press__main">
               <span class="press__out">Macao SAR Government Portal</span>
@@ -3475,9 +3489,8 @@ body.night .galfold__hd{border-top-color:rgba(255,255,255,.18)}
       if(btn) btn.textContent=night?__t('light'):__t('night');
       try{localStorage.setItem('ly-theme',night?'night':'light');}catch(e){}
     }
-    let saved='light';
-    try{ saved=localStorage.getItem('ly-theme')||'light'; }catch(e){}
-    apply(saved==='night');
+    // 每次打开页面都从白天开始（不沿用上次记忆），访客仍可手动切到黑夜
+    apply(false);
     if(btn){ btn.addEventListener('click',()=>apply(!document.body.classList.contains('night'))); }
     window.__applyTheme=apply;
   })();
